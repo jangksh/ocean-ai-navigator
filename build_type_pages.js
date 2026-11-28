@@ -893,14 +893,26 @@ function buildTypePages() {
 const BLOG_POSTS = [
   {
     lang: 'ko',
+    path: '/blog/bigfive-job-seeker-resume-strengths/',
+    lastmod: '2026-11-28',
+    datePublished: '2026-11-28',
+  },
+  {
+    lang: 'ko',
+    path: '/blog/extraversion-introversion-careers-bigfive/',
+    lastmod: '2026-11-28',
+    datePublished: '2026-11-28',
+  },
+  {
+    lang: 'ko',
     path: '/blog/job-aptitude-test-vs-bigfive/',
-    lastmod: '2026-11-25',
+    lastmod: '2026-11-28',
     datePublished: '2026-11-25',
   },
   {
     lang: 'ko',
     path: '/blog/sbti-vs-bigfive-ocean/',
-    lastmod: '2026-11-26',
+    lastmod: '2026-11-28',
     datePublished: '2026-11-17',
   },
   {
@@ -912,13 +924,23 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/mbti-vs-bigfive-ocean/',
-    lastmod: '2026-11-25',
+    lastmod: '2026-11-28',
     datePublished: '2026-11-14',
   },
   {
     lang: 'en',
+    path: '/en/blog/ocean-personality-types-explained/',
+    lastmod: '2026-11-28',
+    datePublished: '2026-11-28',
+    dateLabel: 'November 28, 2026',
+    kicker: 'Guide',
+    title: 'The 32 OCEAN Types, Explained: What the Five-Digit Code Actually Means',
+    excerpt: 'Your AI-OCEAN result includes a five-digit code such as 10101. Learn how it is built from five percentages, what each digit means, where the 50% cutoff can mislead, and how the 32 types relate.',
+  },
+  {
+    lang: 'en',
     path: '/en/blog/conscientiousness-at-work-job-search/',
-    lastmod: '2026-11-27',
+    lastmod: '2026-11-28',
     datePublished: '2026-11-27',
     dateLabel: 'November 27, 2026',
     kicker: 'Guide',
@@ -928,7 +950,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/interpret-big-five-scores/',
-    lastmod: '2026-11-27',
+    lastmod: '2026-11-28',
     datePublished: '2026-11-18',
     dateLabel: 'November 18, 2026',
     kicker: 'Guide',
@@ -938,7 +960,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/big-five-personality-test-for-careers/',
-    lastmod: '2026-11-27',
+    lastmod: '2026-11-28',
     datePublished: '2026-11-14',
     dateLabel: 'November 14, 2026',
     kicker: 'Career guide',
@@ -948,9 +970,9 @@ const BLOG_POSTS = [
 ];
 
 const BLOG_URLS = [
-  { loc: SITE + '/blog/', lastmod: '2026-11-25', pair: SITE + '/en/blog/' },
+  { loc: SITE + '/blog/', lastmod: '2026-11-28', pair: SITE + '/en/blog/' },
   ...BLOG_POSTS.map((p) => ({ loc: SITE + p.path, lastmod: p.lastmod })),
-  { loc: SITE + '/en/blog/', lastmod: '2026-11-27', pairKo: SITE + '/blog/' },
+  { loc: SITE + '/en/blog/', lastmod: '2026-11-28', pairKo: SITE + '/blog/' },
 ];
 
 function buildSitemap() {
