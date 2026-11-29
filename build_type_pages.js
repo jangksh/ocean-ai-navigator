@@ -893,26 +893,32 @@ function buildTypePages() {
 const BLOG_POSTS = [
   {
     lang: 'ko',
+    path: '/blog/openness-careers-bigfive/',
+    lastmod: '2026-11-29',
+    datePublished: '2026-11-29',
+  },
+  {
+    lang: 'ko',
     path: '/blog/bigfive-job-seeker-resume-strengths/',
-    lastmod: '2026-11-28',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-28',
   },
   {
     lang: 'ko',
     path: '/blog/extraversion-introversion-careers-bigfive/',
-    lastmod: '2026-11-28',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-28',
   },
   {
     lang: 'ko',
     path: '/blog/job-aptitude-test-vs-bigfive/',
-    lastmod: '2026-11-28',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-25',
   },
   {
     lang: 'ko',
     path: '/blog/sbti-vs-bigfive-ocean/',
-    lastmod: '2026-11-28',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-17',
   },
   {
@@ -924,7 +930,7 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/mbti-vs-bigfive-ocean/',
-    lastmod: '2026-11-28',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-14',
   },
   {
@@ -970,9 +976,9 @@ const BLOG_POSTS = [
 ];
 
 const BLOG_URLS = [
-  { loc: SITE + '/blog/', lastmod: '2026-11-28', pair: SITE + '/en/blog/' },
+  { loc: SITE + '/blog/', lastmod: '2026-11-29', pair: SITE + '/en/blog/' },
   ...BLOG_POSTS.map((p) => ({ loc: SITE + p.path, lastmod: p.lastmod })),
-  { loc: SITE + '/en/blog/', lastmod: '2026-11-28', pairKo: SITE + '/blog/' },
+  { loc: SITE + '/en/blog/', lastmod: '2026-11-29', pairKo: SITE + '/blog/' },
 ];
 
 function buildSitemap() {
