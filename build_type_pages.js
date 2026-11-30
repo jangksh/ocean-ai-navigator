@@ -924,7 +924,7 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/free-personality-test-career-bigfive/',
-    lastmod: '2026-11-28',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-16',
   },
   {
@@ -935,8 +935,18 @@ const BLOG_POSTS = [
   },
   {
     lang: 'en',
+    path: '/en/blog/is-a-free-big-five-test-accurate/',
+    lastmod: '2026-11-29',
+    datePublished: '2026-11-29',
+    dateLabel: 'November 29, 2026',
+    kicker: 'Guide',
+    title: 'Is a Free Big Five Test Accurate? What IPIP Research Says',
+    excerpt: 'Free Big Five tests range from careful to careless. See what accurate means, what IPIP research reports about test length and reliability, where a 25-item test fits, and how to judge any free test.',
+  },
+  {
+    lang: 'en',
     path: '/en/blog/ocean-personality-types-explained/',
-    lastmod: '2026-11-28',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-28',
     dateLabel: 'November 28, 2026',
     kicker: 'Guide',
@@ -946,7 +956,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/conscientiousness-at-work-job-search/',
-    lastmod: '2026-11-28',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-27',
     dateLabel: 'November 27, 2026',
     kicker: 'Guide',
@@ -956,7 +966,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/interpret-big-five-scores/',
-    lastmod: '2026-11-28',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-18',
     dateLabel: 'November 18, 2026',
     kicker: 'Guide',
@@ -966,7 +976,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/big-five-personality-test-for-careers/',
-    lastmod: '2026-11-28',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-14',
     dateLabel: 'November 14, 2026',
     kicker: 'Career guide',
