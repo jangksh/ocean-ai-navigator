@@ -900,7 +900,7 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/bigfive-job-seeker-resume-strengths/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-11-30',
     datePublished: '2026-11-28',
   },
   {
