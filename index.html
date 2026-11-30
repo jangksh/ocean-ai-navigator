@@ -4085,6 +4085,12 @@ const ENTRY_SOURCE = /[?&]start=1(&|$)/.test(location.search) ? 'type_page' : 'd
 function track(name, params) {
   try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {}
 }
+// test_start: 홈 CTA 등 실제 시작 클릭에서는 즉시 1회만 보낸다.
+// ?start=1 자동 오픈(유형 페이지·친구 비교·링크 미리보기)은 퀴즈 화면의
+// 첫 실제 입력(pointerdown/keydown) 때만 보낸다. 미리보기·fbclid 무관심 방문은 제외.
+let _testStartFiredForRun = false;
+let _pendingTestStartParams = null;
+let _quizStartBind = null;
 function initFriendRefFromUrl() {
   try {
     const q = new URLSearchParams(location.search);
@@ -4548,12 +4554,76 @@ function confirmJobAndContinue() {
   startQuiz();
 }
 
-function startQuiz() {
+function unbindQuizStartInteraction() {
+  if (!_quizStartBind) return;
+  const { root, handler } = _quizStartBind;
+  root.removeEventListener('pointerdown', handler, true);
+  root.removeEventListener('keydown', handler, true);
+  _quizStartBind = null;
+}
+
+function isTrustedQuizStartEvent(e) {
+  if (!e || e.isTrusted === false) return false;
+  if (e.target && e.target.closest && e.target.closest('.friend-banner-close')) return false;
+  if (e.type === 'keydown') {
+    if (e.metaKey || e.ctrlKey || e.altKey) return false;
+    const k = e.key;
+    if (k === 'Shift' || k === 'Control' || k === 'Alt' || k === 'Meta' || k === 'Tab' || k === 'Escape' || k === 'CapsLock') return false;
+  }
+  return true;
+}
+
+function flushPendingTestStart() {
+  if (_testStartFiredForRun || !_pendingTestStartParams) {
+    if (_testStartFiredForRun) {
+      _pendingTestStartParams = null;
+      unbindQuizStartInteraction();
+    }
+    return;
+  }
+  _testStartFiredForRun = true;
+  const params = _pendingTestStartParams;
+  _pendingTestStartParams = null;
+  unbindQuizStartInteraction();
+  track('test_start', params);
+}
+
+function bindQuizStartInteraction() {
+  unbindQuizStartInteraction();
+  const root = document.getElementById('screen-quiz');
+  if (!root) return;
+  const handler = function (e) {
+    if (!isTrustedQuizStartEvent(e)) return;
+    flushPendingTestStart();
+  };
+  root.addEventListener('pointerdown', handler, true);
+  root.addEventListener('keydown', handler, true);
+  _quizStartBind = { root, handler };
+}
+
+function emitTestStart(params, defer) {
+  if (defer) {
+    _pendingTestStartParams = params;
+    bindQuizStartInteraction();
+    return;
+  }
+  if (_testStartFiredForRun) return;
+  _testStartFiredForRun = true;
+  _pendingTestStartParams = null;
+  unbindQuizStartInteraction();
+  track('test_start', params);
+}
+
+function startQuiz(opts) {
+  const deferTrack = !!(opts && opts.deferTrack);
   const _scr = document.getElementById('screen-results');
   const isRetake = !!(_scr && _scr.classList.contains('active'));
   if (isRetake) {
     clearFriendRef();
     window._lastFriendRef = null;
+    _testStartFiredForRun = false;
+    _pendingTestStartParams = null;
+    unbindQuizStartInteraction();
   }
   const activeRef = getActiveFriendRef();
   const startParams = Object.assign({
@@ -4561,7 +4631,6 @@ function startQuiz() {
     is_retake: isRetake
   }, jobParams());
   if (activeRef) startParams.has_ref = 1;
-  track('test_start', startParams);
   if (typeof updateFriendBanners === 'function') updateFriendBanners();
   clearResultHash();
   currentQ = 0;
@@ -4569,6 +4638,7 @@ function startQuiz() {
   answers = new Array(shuffledQuestions.length).fill(null);
   showScreen('quiz');
   renderQuestion();
+  emitTestStart(startParams, deferTrack && !isRetake);
 }
 
 function renderQuestion() {
@@ -4607,6 +4677,7 @@ function getDimEmoji(dim) {
 
 function selectAnswer(val) {
   answers[currentQ] = val;
+  flushPendingTestStart();
   document.querySelectorAll('.likert-option').forEach((opt, i) => {
     opt.classList.toggle('selected', LIKERT[i].value === val);
   });
@@ -6152,13 +6223,14 @@ function shareTiktok() {
   if (await restoreLangSwitchState()) { hideLangHint(); return; }
   if (await restoreStoredResult()) { hideLangHint(); return; }
   // 유형 페이지의 '테스트 시작' 버튼이 /?start=1, /en/?start=1 또는 /es/?start=1 로 들어오면 바로 1번 문항을 연다.
+  // 화면은 바로 열되, test_start는 퀴즈에서의 첫 실제 입력 때만 보낸다 (미리보기·무관심 방문 제외).
   // /?start=1&job=04 : 직업군을 미리 선택한 채로 시작한다 (홍보 링크용). 결과는 문항이 끝난 뒤 확정한다.
   if (/[?&]start=1(&|$)/.test(location.search)) {
     try {
       const j = parseInt(new URLSearchParams(location.search).get('job'), 10);
       if (j >= 1 && j <= 15) selectJob(j);
     } catch (e) {}
-    startQuiz();
+    startQuiz({ deferTrack: true });
   }
 })();
 </script>
