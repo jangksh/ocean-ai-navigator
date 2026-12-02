@@ -5247,7 +5247,7 @@ function reportCtaCardHTML(code, typeName) {
                 'Keep an 8–12 page PDF with your full OCEAN breakdown, job-matched AI game plan, synergy strategy, daily AI routine, and copy-paste prompt pack.',
                 'Llévate un PDF de 8 a 12 páginas con tu perfil OCEAN completo, tu plan de IA por sector, estrategia de sinergia, rutina diaria y prompts listos para copiar.');
   const btn = L('전체 리포트 PDF 받기 ($3)', 'Get full PDF report ($3)', 'Obtener informe PDF ($3)');
-  const note = L('Stripe 안전 결제 · 1회 결제 (정기 구독 아님)', 'Secure checkout via Stripe · One-time payment', 'Pago seguro con Stripe · Pago único (sin suscripción)');
+  const note = L('Stripe 안전 결제 · 1회 결제 (정기 구독 아님) · 디지털 상품 특성상 환불 불가', 'Secure checkout via Stripe · One-time payment · Digital product, no refunds', 'Pago seguro con Stripe · Pago único (sin suscripción) · Producto digital, no reembolsable');
   const evParams = Object.assign({ persona_code: code, price_usd: 3, preview: REPORT_PREVIEW ? 1 : 0 }, jobParams());
   setTimeout(() => track('report_cta_view', evParams), 0);
   return `<div class="report-cta-card fade-up-d2" id="reportCtaCard">
