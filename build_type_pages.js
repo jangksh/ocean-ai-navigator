@@ -26,7 +26,7 @@ const ROOT = __dirname;
 const SITE = 'https://thepersonalityai.com';
 const GA_ID = 'G-180ERLEMSE';
 const TODAY = new Date().toISOString().slice(0, 10);
-const TYPE_UPDATED = { ko: '2026-11-26', en: '2026-11-26', es: '2026-11-26' };
+const TYPE_UPDATED = { ko: '2026-11-26', en: '2026-12-03', es: '2026-12-03' };
 const HOME_UPDATED = '2026-11-25';
 const PRIVACY_UPDATED = '2026-11-19';
 
@@ -712,10 +712,69 @@ function pageFor(code, lang) {
   const typeUpdated = TYPE_UPDATED[lang] || TYPE_UPDATED.ko;
   const updatedLabel = isEs ? 'Última actualización' : isEn ? 'Last updated' : '최종 업데이트';
 
+  const lcFirst = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  const enFaqs = [
+    {
+      q: `What is the ${String(name).replace(/^The\s+/i, '')} (${code}) type like?`,
+      a: `The short version: “${stripEnd(lead)}.” Here is how the Big Five (OCEAN) pattern breaks down. ${structureLine} Two people with the same five-digit code can still work differently, because the exact percentage on each dimension matters.`,
+    },
+    {
+      q: 'What is this test based on, and how accurate is it?',
+      a: 'It is built on the Big Five (OCEAN) five-factor model, which is widely used in personality psychology. The 25 questions draw on the IPIP (International Personality Item Pool), a public item bank used in academic research. It is a short screener for self-reflection and AI guidance, not a medical or psychological diagnosis.',
+    },
+    {
+      q: 'Is the test free, and how long does it take?',
+      a: 'Yes. It is free, with no sign-up or payment. There are 25 questions and it usually takes about 3 minutes. At the end you choose your job group and see your OCEAN scores and tailored AI recommendations right away.',
+    },
+    {
+      q: 'How is the Big Five (OCEAN) different from MBTI?',
+      a: `MBTI sorts people into 16 either/or types. The Big Five instead scores five dimensions (Openness, Conscientiousness, Extraversion, Agreeableness and Emotional Stability), each on a continuous 0–100% scale. The ${code} code on this page only summarizes which side of 50% each dimension falls on; your actual result also shows the detailed percentage for each one.`,
+    },
+  ];
+  const esFaqs = [
+    {
+      q: `¿Cómo es el tipo ${bareName} (${code})?`,
+      a: `En pocas palabras: «${stripEnd(lead)}.» Así se reparte su patrón en el modelo Big Five (OCEAN). ${structureLine} Dos personas con el mismo código de cinco dígitos pueden trabajar de forma distinta, porque lo que cuenta es el porcentaje exacto de cada dimensión.`,
+    },
+    {
+      q: '¿En qué se basa este test y qué tan preciso es?',
+      a: 'Se basa en el modelo Big Five (cinco factores, OCEAN), muy usado en psicología de la personalidad. Las 25 preguntas se apoyan en el IPIP (International Personality Item Pool), un repositorio público de ítems empleado en investigación académica. Es un cuestionario breve para la reflexión personal y la orientación sobre IA, no un diagnóstico médico ni psicológico.',
+    },
+    {
+      q: '¿El test es gratis? ¿Cuánto tarda?',
+      a: 'Sí, es gratis y no necesitas registrarte ni pagar. Tiene 25 preguntas y suele llevar unos 3 minutos. Al final eliges tu área profesional y ves enseguida tus puntajes OCEAN y recomendaciones de IA a tu medida.',
+    },
+    {
+      q: '¿En qué se diferencian el MBTI y el Big Five (OCEAN)?',
+      a: `El MBTI clasifica a las personas en 16 tipos de «uno u otro». El Big Five, en cambio, mide cinco dimensiones (Apertura, Responsabilidad, Extraversión, Amabilidad y Estabilidad emocional), cada una en una escala continua de 0 a 100%. El código ${code} de esta página solo resume de qué lado del 50% queda cada dimensión; en tu resultado real también verás el porcentaje detallado de cada una.`,
+    },
+  ];
+  const faqH2 = isEs ? `Preguntas frecuentes sobre ${lcFirst(name)}` : isEn ? `Frequently asked questions about ${name}` : `${nameKo} 자주 묻는 질문`;
+  const evidence = isEs
+    ? {
+        h: 'Fuentes y referencias',
+        p: 'La estructura de esta página se apoya en el modelo de cinco factores de la personalidad (Big Five / OCEAN). No es un diagnóstico médico ni clínico; sirve para conocerte mejor y orientar el uso de la IA.',
+        ipip: 'repositorio público de ítems para medir la personalidad, de uso académico',
+        costa: 'NEO-PI-R y el modelo de cinco factores',
+      }
+    : isEn
+      ? {
+          h: 'Evidence and references',
+          p: 'The structure of this page draws on the five-factor model of personality (Big Five / OCEAN). It is not a medical or clinical diagnosis; it is meant for self-understanding and as a guide to using AI.',
+          ipip: 'a public item bank for personality measurement, used in academic research',
+          costa: 'the NEO-PI-R and the five-factor model',
+        }
+      : {
+          h: '근거 및 참고 문헌',
+          p: '본 페이지의 성향 구조는 심리학의 5요인 모델(Big Five / OCEAN)을 참고해 설계했습니다. 의학적·임상적 진단이 아니며 자기 이해와 AI 활용 참고용입니다.',
+          ipip: '학술 연구용 공개 성격 측정 문항 저장소',
+          costa: 'NEO-PI-R 및 5요인 모델',
+        };
+
   let faqSectionHtml = '';
   let faqLdTag = '';
-  if (!isEn && !isEs) {
-    const koFaqs = [
+  {
+    const koFaqs = isEs ? esFaqs : isEn ? enFaqs : [
       {
         q: `${nameKo}(${code}) 유형은 어떤 성향인가요?`,
         a: `${nameKo}(${code})는 ‘${String(lead).replace(/[.。]+$/, "")}’ 특징을 보이는 유형으로, Big Five(OCEAN) 기준으로 ${structureLine} 같은 5자리 코드라도 각 차원 점수(%)의 높낮이에 따라 실제 일하는 방식은 조금씩 달라집니다.`,
@@ -750,16 +809,16 @@ function pageFor(code, lang) {
       </article>`).join('');
     faqSectionHtml = `
   <section aria-labelledby="type-faq-h">
-    <h2 id="type-faq-h">${esc(nameKo)} 자주 묻는 질문</h2>
+    <h2 id="type-faq-h">${esc(faqH2)}</h2>
     <div class="faq-list">${faqCards}
     </div>
     <aside class="card evidence-box">
-      <h3>근거 및 참고 문헌</h3>
-      <p>본 페이지의 성향 구조는 심리학의 5요인 모델(Big Five / OCEAN)을 참고해 설계했습니다. 의학적·임상적 진단이 아니며 자기 이해와 AI 활용 참고용입니다.</p>
+      <h3>${evidence.h}</h3>
+      <p>${evidence.p}</p>
       <ul>
-        <li><a href="https://ipip.ori.org/" target="_blank" rel="noopener noreferrer">IPIP (International Personality Item Pool)</a> — 학술 연구용 공개 성격 측정 문항 저장소</li>
+        <li><a href="https://ipip.ori.org/" target="_blank" rel="noopener noreferrer">IPIP (International Personality Item Pool)</a> — ${evidence.ipip}</li>
         <li><a href="https://eric.ed.gov/?id=EJ495688" target="_blank" rel="noopener noreferrer">Goldberg, L. R. (1992)</a>, “The development of markers for the Big-Five factor structure,” <em>Psychological Assessment</em>, 4(1), 26–42</li>
-        <li><a href="https://doi.org/10.1016/0191-8869(92)90236-I" target="_blank" rel="noopener noreferrer">Costa, P. T. Jr., &amp; McCrae, R. R. (1992)</a>, “Four ways five factors are basic,” <em>Personality and Individual Differences</em>, 13(6), 653–665 (NEO-PI-R 및 5요인 모델)</li>
+        <li><a href="https://doi.org/10.1016/0191-8869(92)90236-I" target="_blank" rel="noopener noreferrer">Costa, P. T. Jr., &amp; McCrae, R. R. (1992)</a>, “Four ways five factors are basic,” <em>Personality and Individual Differences</em>, 13(6), 653–665 (${evidence.costa})</li>
       </ul>
     </aside>
   </section>
