@@ -893,26 +893,32 @@ function buildTypePages() {
 const BLOG_POSTS = [
   {
     lang: 'ko',
+    path: '/blog/emotional-stability-careers-bigfive/',
+    lastmod: '2026-12-03',
+    datePublished: '2026-12-03',
+  },
+  {
+    lang: 'ko',
     path: '/blog/openness-careers-bigfive/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-03',
     datePublished: '2026-11-29',
   },
   {
     lang: 'ko',
     path: '/blog/bigfive-job-seeker-resume-strengths/',
-    lastmod: '2026-11-30',
+    lastmod: '2026-12-03',
     datePublished: '2026-11-28',
   },
   {
     lang: 'ko',
     path: '/blog/extraversion-introversion-careers-bigfive/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-03',
     datePublished: '2026-11-28',
   },
   {
     lang: 'ko',
     path: '/blog/job-aptitude-test-vs-bigfive/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-03',
     datePublished: '2026-11-25',
   },
   {
@@ -924,13 +930,13 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/free-personality-test-career-bigfive/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-03',
     datePublished: '2026-11-16',
   },
   {
     lang: 'ko',
     path: '/blog/mbti-vs-bigfive-ocean/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-03',
     datePublished: '2026-11-14',
   },
   {
@@ -966,7 +972,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/interpret-big-five-scores/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-03',
     datePublished: '2026-11-18',
     dateLabel: 'November 18, 2026',
     kicker: 'Guide',
@@ -976,7 +982,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/big-five-personality-test-for-careers/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-03',
     datePublished: '2026-11-14',
     dateLabel: 'November 14, 2026',
     kicker: 'Career guide',
@@ -986,7 +992,7 @@ const BLOG_POSTS = [
 ];
 
 const BLOG_URLS = [
-  { loc: SITE + '/blog/', lastmod: '2026-11-29', pair: SITE + '/en/blog/' },
+  { loc: SITE + '/blog/', lastmod: '2026-12-03', pair: SITE + '/en/blog/' },
   ...BLOG_POSTS.map((p) => ({ loc: SITE + p.path, lastmod: p.lastmod })),
   { loc: SITE + '/en/blog/', lastmod: '2026-11-29', pairKo: SITE + '/blog/' },
 ];
