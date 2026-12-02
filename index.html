@@ -5935,7 +5935,7 @@ function goHome() {
 
 function copyResult(personaName, code, scores) {
   const text = window.LANG === 'ko'
-    ? `🌊 AI-OCEAN 성향 분석 결과\n\n페르소나: ${personaName} (${code})\n개방성: ${scores.O}% | 성실성: ${scores.C}% | 외향성: ${scores.E}% | 친화성: ${scores.A}% | 안정성: ${scores.N}%\n\n나만의 AI 처방전을 받아보세요! ${shareResultUrl('copy')}`
+    ? `🌊 AI-OCEAN 성향 분석 결과\n\n페르소나: ${personaName} (${code})\n개방성: ${scores.O}% | 성실성: ${scores.C}% | 외향성: ${scores.E}% | 친화성: ${scores.A}% | 정서안정성: ${scores.N}%\n\n나만의 AI 처방전을 받아보세요! ${shareResultUrl('copy')}`
     : window.LANG === 'es'
     ? `🌊 Resultado de personalidad AI-OCEAN\n\nPersona: ${personaName} (${code})\nApertura: ${scores.O}% | Responsabilidad: ${scores.C}% | Extraversión: ${scores.E}% | Amabilidad: ${scores.A}% | Estabilidad: ${scores.N}%\n\nObtén tu propia receta de IA: ${shareResultUrl('copy')}`
     : `🌊 AI-OCEAN personality result\n\nPersona: ${personaName} (${code})\nOpenness: ${scores.O}% | Conscientiousness: ${scores.C}% | Extraversion: ${scores.E}% | Agreeableness: ${scores.A}% | Stability: ${scores.N}%\n\nGet your own AI prescription: ${shareResultUrl('copy')}`;
@@ -6072,7 +6072,7 @@ function _shareText() {
       + (U.tags || '#AIPersonality #OCEANTest #BigFive #MyAIPrescription');
   }
   return '방금 AI-OCEAN 테스트 해봤는데, 나는 "' + name + '" 유형이래요. (' + code + ')\n'
-    + '개방성 ' + (scores.O||0) + '% · 성실성 ' + (scores.C||0) + '% · 외향성 ' + (scores.E||0) + '% · 친화성 ' + (scores.A||0) + '% · 안정성 ' + (scores.N||0) + '%\n'
+    + '개방성 ' + (scores.O||0) + '% · 성실성 ' + (scores.C||0) + '% · 외향성 ' + (scores.E||0) + '% · 친화성 ' + (scores.A||0) + '% · 정서안정성 ' + (scores.N||0) + '%\n'
     + '3분 테스트하고 나랑 OCEAN 성향 비교해 볼래요?\n\n'
     + '#AI성향분석 #OCEAN테스트 #빅파이브 #나의AI처방전';
 }
@@ -6111,7 +6111,7 @@ function copyInstagram() {
   var name = d.name || '', code = d.code || '', scores = d.scores || {};
   var text;
   if (window.LANG === 'ko') {
-    text = '🌊 AI-OCEAN 성향 분석 결과\n\n✨ "' + name + '" (' + code + ')\n\n📊 나의 OCEAN 지수\n🔮 개방성: ' + (scores.O||0) + '%\n📐 성실성: ' + (scores.C||0) + '%\n⚡ 외향성: ' + (scores.E||0) + '%\n💚 친화성: ' + (scores.A||0) + '%\n🌊 안정성: ' + (scores.N||0) + '%\n\n🔗 ' + shareResultUrl('instagram') + '\n\n#AI성향분석 #OCEAN테스트 #빅파이브 #나의AI처방전 #성격테스트';
+    text = '🌊 AI-OCEAN 성향 분석 결과\n\n✨ "' + name + '" (' + code + ')\n\n📊 나의 OCEAN 지수\n🔮 개방성: ' + (scores.O||0) + '%\n📐 성실성: ' + (scores.C||0) + '%\n⚡ 외향성: ' + (scores.E||0) + '%\n💚 친화성: ' + (scores.A||0) + '%\n🌊 정서안정성: ' + (scores.N||0) + '%\n\n🔗 ' + shareResultUrl('instagram') + '\n\n#AI성향분석 #OCEAN테스트 #빅파이브 #나의AI처방전 #성격테스트';
   } else if (window.LANG === 'es') {
     text = '🌊 Resultado de personalidad AI-OCEAN\n\n✨ "' + name + '" (' + code + ')\n\n📊 Mis puntajes OCEAN\n🔮 Apertura: ' + (scores.O||0) + '%\n📐 Responsabilidad: ' + (scores.C||0) + '%\n⚡ Extraversión: ' + (scores.E||0) + '%\n💚 Amabilidad: ' + (scores.A||0) + '%\n🌊 Estabilidad: ' + (scores.N||0) + '%\n\n🔗 ' + shareResultUrl('instagram') + '\n\n#PersonalidadIA #TestOCEAN #BigFive #TestDePersonalidad';
   } else {
