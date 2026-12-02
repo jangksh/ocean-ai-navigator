@@ -85,6 +85,7 @@ window.ES = {
     profile: 'Mi perfil de fortalezas OCEAN', strengthBadge: 'Fortaleza', growBadge: 'A crecer',
     strengths: 'Fortalezas clave', growth: 'Áreas para crecer',
     shareTitle: 'Compara tu OCEAN con un amigo', shareSub: 'Cuando termine el test gratis (unos 3 min), ambos verán sus perfiles lado a lado.',
+    feedbackLink: '¿Te describe bien? Envíanos un comentario',
     copyIG: 'Copiar para Instagram', kakao: 'KakaoTalk',
     aiTitle: 'Tu plan de juego con IA', aiHint: 'Toca un encabezado para ver la rutina matutina y los usos avanzados · toca un nombre para ir al sitio',
     main: 'MOTOR PRINCIPAL', specialist: 'ESPECIALISTA', specialistTool: 'Herramienta especialista',

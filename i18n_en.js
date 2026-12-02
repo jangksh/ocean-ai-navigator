@@ -106,6 +106,7 @@ window.EN = {
     profile: 'My OCEAN strength profile', strengthBadge: 'Strength', growBadge: 'Grow',
     strengths: 'Key strengths', growth: 'Areas to grow',
     shareTitle: 'Compare your OCEAN with a friend', shareSub: 'When they finish the free test — about 3 min — you both get a side-by-side profile.',
+    feedbackLink: 'Does this fit you? Send us a quick note',
     copyIG: 'Copy for Instagram', kakao: 'KakaoTalk',
     aiTitle: 'Your AI game plan', aiHint: 'Tap a header to open the morning routine & power-use tips · tap a name to visit the site',
     main: 'MAIN ENGINE', specialist: 'SPECIALIST', specialistTool: 'Specialist tool',
