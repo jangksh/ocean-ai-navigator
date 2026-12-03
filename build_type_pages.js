@@ -893,6 +893,12 @@ function buildTypePages() {
 const BLOG_POSTS = [
   {
     lang: 'ko',
+    path: '/blog/bigfive-job-aptitude-test-3min/',
+    lastmod: '2026-12-03',
+    datePublished: '2026-12-03',
+  },
+  {
+    lang: 'ko',
     path: '/blog/emotional-stability-careers-bigfive/',
     lastmod: '2026-12-03',
     datePublished: '2026-12-03',
