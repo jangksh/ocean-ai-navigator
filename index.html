@@ -6068,10 +6068,10 @@ function goHome() {
 
 function copyResult(personaName, code, scores) {
   const text = window.LANG === 'ko'
-    ? `🌊 AI-OCEAN 성향 분석 결과\n\n페르소나: ${personaName} (${code})\n개방성: ${scores.O}% | 성실성: ${scores.C}% | 외향성: ${scores.E}% | 친화성: ${scores.A}% | 정서안정성: ${scores.N}%\n\n나만의 AI 처방전을 받아보세요! ${shareResultUrl('copy')}`
+    ? `🌊 OCEAN AI Navigator 성향 분석 결과\n\n페르소나: ${personaName} (${code})\n개방성: ${scores.O}% | 성실성: ${scores.C}% | 외향성: ${scores.E}% | 친화성: ${scores.A}% | 정서안정성: ${scores.N}%\n\n나만의 AI 처방전을 받아보세요! ${shareResultUrl('copy')}`
     : window.LANG === 'es'
-    ? `🌊 Resultado de personalidad AI-OCEAN\n\nPersona: ${personaName} (${code})\nApertura: ${scores.O}% | Responsabilidad: ${scores.C}% | Extraversión: ${scores.E}% | Amabilidad: ${scores.A}% | Estabilidad: ${scores.N}%\n\nObtén tu propia receta de IA: ${shareResultUrl('copy')}`
-    : `🌊 AI-OCEAN personality result\n\nPersona: ${personaName} (${code})\nOpenness: ${scores.O}% | Conscientiousness: ${scores.C}% | Extraversion: ${scores.E}% | Agreeableness: ${scores.A}% | Stability: ${scores.N}%\n\nGet your own AI prescription: ${shareResultUrl('copy')}`;
+    ? `🌊 Resultado de personalidad de OCEAN AI Navigator\n\nPersona: ${personaName} (${code})\nApertura: ${scores.O}% | Responsabilidad: ${scores.C}% | Extraversión: ${scores.E}% | Amabilidad: ${scores.A}% | Estabilidad: ${scores.N}%\n\nObtén tu propia receta de IA: ${shareResultUrl('copy')}`
+    : `🌊 OCEAN AI Navigator personality result\n\nPersona: ${personaName} (${code})\nOpenness: ${scores.O}% | Conscientiousness: ${scores.C}% | Extraversion: ${scores.E}% | Agreeableness: ${scores.A}% | Stability: ${scores.N}%\n\nGet your own AI prescription: ${shareResultUrl('copy')}`;
   navigator.clipboard.writeText(text).then(() => {
     alert(L('결과가 클립보드에 복사되었습니다! 📋', 'Result copied to clipboard! 📋'));
   }).catch(() => {
@@ -6192,19 +6192,19 @@ function _shareText() {
   var name = d.name || '', code = d.code || '', scores = d.scores || {};
   if (window.LANG === 'es') {
     var U = UI();
-    return 'Acabo de hacer el test AI-OCEAN y soy "' + name + '" (' + code + ').\n'
+    return 'Acabo de hacer el test de OCEAN AI Navigator y soy "' + name + '" (' + code + ').\n'
       + 'Apertura ' + (scores.O||0) + '% · Responsabilidad ' + (scores.C||0) + '% · Extraversión ' + (scores.E||0) + '% · Amabilidad ' + (scores.A||0) + '% · Estabilidad ' + (scores.N||0) + '%\n'
       + 'Haz el test gratis (unos 3 min) y compara tu OCEAN conmigo.\n\n'
       + (U.tags || '#PersonalidadIA #TestOCEAN #BigFive');
   }
   if (window.LANG !== 'ko') {
     var U = UI();
-    return 'I just took the AI-OCEAN test and got "' + name + '" (' + code + ').\n'
+    return 'I just took the OCEAN AI Navigator test and got "' + name + '" (' + code + ').\n'
       + 'Openness ' + (scores.O||0) + '% · Conscientiousness ' + (scores.C||0) + '% · Extraversion ' + (scores.E||0) + '% · Agreeableness ' + (scores.A||0) + '% · Stability ' + (scores.N||0) + '%\n'
       + 'Take the 3-min test and compare your OCEAN with mine.\n\n'
       + (U.tags || '#AIPersonality #OCEANTest #BigFive #MyAIPrescription');
   }
-  return '방금 AI-OCEAN 테스트 해봤는데, 나는 "' + name + '" 유형이래요. (' + code + ')\n'
+  return '방금 OCEAN AI Navigator 테스트 해봤는데, 나는 "' + name + '" 유형이래요. (' + code + ')\n'
     + '개방성 ' + (scores.O||0) + '% · 성실성 ' + (scores.C||0) + '% · 외향성 ' + (scores.E||0) + '% · 친화성 ' + (scores.A||0) + '% · 정서안정성 ' + (scores.N||0) + '%\n'
     + '3분 테스트하고 나랑 OCEAN 성향 비교해 볼래요?\n\n'
     + '#AI성향분석 #OCEAN테스트 #빅파이브 #나의AI처방전';
@@ -6244,11 +6244,11 @@ function copyInstagram() {
   var name = d.name || '', code = d.code || '', scores = d.scores || {};
   var text;
   if (window.LANG === 'ko') {
-    text = '🌊 AI-OCEAN 성향 분석 결과\n\n✨ "' + name + '" (' + code + ')\n\n📊 나의 OCEAN 지수\n🔮 개방성: ' + (scores.O||0) + '%\n📐 성실성: ' + (scores.C||0) + '%\n⚡ 외향성: ' + (scores.E||0) + '%\n💚 친화성: ' + (scores.A||0) + '%\n🌊 정서안정성: ' + (scores.N||0) + '%\n\n🔗 ' + shareResultUrl('instagram') + '\n\n#AI성향분석 #OCEAN테스트 #빅파이브 #나의AI처방전 #성격테스트';
+    text = '🌊 OCEAN AI Navigator 성향 분석 결과\n\n✨ "' + name + '" (' + code + ')\n\n📊 나의 OCEAN 지수\n🔮 개방성: ' + (scores.O||0) + '%\n📐 성실성: ' + (scores.C||0) + '%\n⚡ 외향성: ' + (scores.E||0) + '%\n💚 친화성: ' + (scores.A||0) + '%\n🌊 정서안정성: ' + (scores.N||0) + '%\n\n🔗 ' + shareResultUrl('instagram') + '\n\n#AI성향분석 #OCEAN테스트 #빅파이브 #나의AI처방전 #성격테스트';
   } else if (window.LANG === 'es') {
-    text = '🌊 Resultado de personalidad AI-OCEAN\n\n✨ "' + name + '" (' + code + ')\n\n📊 Mis puntajes OCEAN\n🔮 Apertura: ' + (scores.O||0) + '%\n📐 Responsabilidad: ' + (scores.C||0) + '%\n⚡ Extraversión: ' + (scores.E||0) + '%\n💚 Amabilidad: ' + (scores.A||0) + '%\n🌊 Estabilidad: ' + (scores.N||0) + '%\n\n🔗 ' + shareResultUrl('instagram') + '\n\n#PersonalidadIA #TestOCEAN #BigFive #TestDePersonalidad';
+    text = '🌊 Resultado de personalidad de OCEAN AI Navigator\n\n✨ "' + name + '" (' + code + ')\n\n📊 Mis puntajes OCEAN\n🔮 Apertura: ' + (scores.O||0) + '%\n📐 Responsabilidad: ' + (scores.C||0) + '%\n⚡ Extraversión: ' + (scores.E||0) + '%\n💚 Amabilidad: ' + (scores.A||0) + '%\n🌊 Estabilidad: ' + (scores.N||0) + '%\n\n🔗 ' + shareResultUrl('instagram') + '\n\n#PersonalidadIA #TestOCEAN #BigFive #TestDePersonalidad';
   } else {
-    text = '🌊 AI-OCEAN personality result\n\n✨ "' + name + '" (' + code + ')\n\n📊 My OCEAN scores\n🔮 Openness: ' + (scores.O||0) + '%\n📐 Conscientiousness: ' + (scores.C||0) + '%\n⚡ Extraversion: ' + (scores.E||0) + '%\n💚 Agreeableness: ' + (scores.A||0) + '%\n🌊 Stability: ' + (scores.N||0) + '%\n\n🔗 ' + shareResultUrl('instagram') + '\n\n#AIPersonality #OCEANTest #BigFive #PersonalityTest';
+    text = '🌊 OCEAN AI Navigator personality result\n\n✨ "' + name + '" (' + code + ')\n\n📊 My OCEAN scores\n🔮 Openness: ' + (scores.O||0) + '%\n📐 Conscientiousness: ' + (scores.C||0) + '%\n⚡ Extraversion: ' + (scores.E||0) + '%\n💚 Agreeableness: ' + (scores.A||0) + '%\n🌊 Stability: ' + (scores.N||0) + '%\n\n🔗 ' + shareResultUrl('instagram') + '\n\n#AIPersonality #OCEANTest #BigFive #PersonalityTest';
   }
   navigator.clipboard.writeText(text).then(function() {
     showShareToast(L('📸 인스타그램용 텍스트 복사 완료! 앱 열고 새 게시물에 붙여넣으세요.', UI().igCopied));
@@ -6334,7 +6334,7 @@ function shareTiktok() {
   var name = d.name || '';
   var text = _shareText() + '\n\n👉 ' + shareResultUrl('tiktok') + (window.LANG === 'ko' ? '\n\n#TikTok #성격테스트' : window.LANG === 'es' ? '\n\n#TikTok #TestDePersonalidad' : '\n\n#TikTok #PersonalityTest');
   if (navigator.share) {
-    navigator.share({ title: L('AI-OCEAN 성향 분석 — ', 'AI-OCEAN Personality Result — ', 'Resultado de personalidad AI-OCEAN — ') + name, text: text, url: shareResultUrl('tiktok') })
+    navigator.share({ title: L('OCEAN AI Navigator 성향 분석 — ', 'OCEAN AI Navigator Personality Result — ', 'Resultado de personalidad de OCEAN AI Navigator — ') + name, text: text, url: shareResultUrl('tiktok') })
       .catch(function() {
         navigator.clipboard.writeText(text).then(function() {
           showShareToast(L('🎵 텍스트 복사 완료! TikTok 앱에서 게시물 작성 후 붙여넣으세요.', UI().tiktokCopied));
