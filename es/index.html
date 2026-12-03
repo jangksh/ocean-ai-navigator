@@ -2109,6 +2109,40 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
 }
 .fc-loop-btn:hover { background: var(--wave-2); }
 .fc-loop-note { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.fc-similarity { text-align: center; margin: 0 0 12px; }
+.fc-similarity-pct {
+  display: block; font-size: 28px; font-weight: 800; color: var(--wave-1);
+  letter-spacing: -0.5px; line-height: 1.2;
+}
+.fc-talk {
+  margin: 0 0 16px; padding: 14px 14px 10px;
+  background: var(--ocean-deep); border-radius: 14px;
+}
+.fc-talk-title {
+  font-size: 13.5px; font-weight: 800; color: var(--text-primary);
+  margin: 0 0 10px; letter-spacing: -0.2px;
+}
+.fc-talk-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.fc-talk-list li {
+  background: #fff; border: 1px solid var(--card-border);
+  border-radius: 12px; padding: 10px 12px;
+}
+.fc-talk-dim {
+  font-size: 11px; font-weight: 800; color: var(--wave-1);
+  margin: 0 0 4px;
+}
+.fc-talk-q {
+  font-size: 13.5px; font-weight: 600; color: var(--text-primary);
+  line-height: 1.45; margin: 0; word-break: keep-all;
+}
+@media (max-width: 480px) {
+  .fc-similarity-pct { font-size: 24px; }
+  .fc-talk { padding: 12px 12px 8px; }
+  .fc-talk-q { font-size: 13px; }
+}
 </style>
 </head>
 <body>
@@ -3230,6 +3264,18 @@ const STRINGS = {
     disclaimer: 'Big Five(OCEAN) 모델 기반 — IPIP 공개 프레임워크 참조, 한국어 문항 자체 제작. 본 테스트는 의학적 진단이 아니며, AI 활용을 돕기 위한 성향 참고용입니다.',
     shareTitle: '친구도 해보고 OCEAN 비교하기', shareSub: '링크를 받은 친구가 테스트를 마치면, 두 사람의 성향을 나란히 볼 수 있어요. 무료 · 약 3분.',
     feedbackLink: '결과가 맞나요? 한 줄 의견 보내기',
+    compareSimilarity: '닮은 정도 {n}%',
+    compareTalkTitle: '이런 얘기, 같이 해보면 어때요?',
+    compareQ_O_gap: '최근에 새로 해보고 싶었던 일, 서로 얘기해 볼까요?',
+    compareQ_C_gap: '할 일을 미리 정리하는 편이에요, 아니면 그때그때 하는 편이에요?',
+    compareQ_E_gap: '사람 많은 자리, 서로 얼마나 다르게 느껴요?',
+    compareQ_A_gap: '의견이 다를 때, 보통 어떻게 풀어 가요?',
+    compareQ_N_gap: '스트레스가 올 때, 서로에게 도움이 되는 말은 뭐예요?',
+    compareQ_O_similar: '둘이 같이 빠져볼 만한 새로운 관심사, 뭐가 떠오르나요?',
+    compareQ_C_similar: '둘이 함께하면 잘 해내는 일, 최근에 뭐가 있었어요?',
+    compareQ_E_similar: '이번 주말에 둘이 같이 하고 싶은 건 뭐예요?',
+    compareQ_A_similar: '서로 편하게 기대게 되는 순간은 언제예요?',
+    compareQ_N_similar: '마음이 비슷할 때, 요즘 둘 다 편한 점은 뭐예요?',
     about_back: '← 테스트로 돌아가기',
     about_hero_label: '📖 심리학 기반 신뢰 지표',
     about_h2: 'Big 5 OCEAN이란<br>무엇인가?',
@@ -5483,7 +5529,9 @@ function renderResults(scores) {
       gap: Math.abs((scores[dm.key] || 0) - (peerRef.scores[dm.key] || 0))
     }));
     const maxDimGap = Math.max.apply(null, diffs.map(x => x.gap));
+    const similarityPct = computeSimilarityPct(scores, peerRef.scores);
     const compareSummary = buildCompareSummary(diffs);
+    const talkHTML = buildCompareTalkHTML(diffs);
     const friendRoleLabel = L('친구', 'Friend', 'Amigo');
     const selfRoleLabel = L('나', 'You', 'Tú');
     const compareBarsHTML = compareDimMeta.map(dm => {
@@ -5511,9 +5559,10 @@ function renderResults(scores) {
           </div>
         </div>`;
     }).join('');
-    compareMeta = { peerCode, maxDimGap };
+    compareMeta = { peerCode, maxDimGap, similarityPct };
     compareSectionHTML = `
       <div class="friend-compare-section fade-up" id="friendCompareSection">
+        <div class="fc-similarity"><span class="fc-similarity-pct">${escapeCompareHtml(compareCopy('compareSimilarity', { n: similarityPct }))}</span></div>
         <div class="fc-eyebrow">🤝 ${L('친구와 OCEAN 비교', 'Friend OCEAN Compare', 'Comparación OCEAN')}</div>
         <h2 class="fc-title">${L('두 사람의 OCEAN 비교', 'Your OCEAN, side by side', 'Sus perfiles OCEAN lado a lado')}</h2>
         <div class="fc-pair-grid">
@@ -5538,6 +5587,7 @@ function renderResults(scores) {
           </div>
           <canvas id="compareRadarChart" width="340" height="280"></canvas>
         </div>
+        ${talkHTML}
         <div class="fc-bars">${compareBarsHTML}</div>
         <div class="fc-footer">
           <button type="button" class="fc-loop-btn" data-share-method="copy" onclick="copyCompareLink()">🔗 ${L('다른 친구와도 비교하기', 'Compare with another friend', 'Comparar con otro amigo')}</button>
@@ -5641,6 +5691,7 @@ function renderResults(scores) {
       persona_code_self: code,
       persona_code_peer: compareMeta.peerCode,
       max_dim_gap: compareMeta.maxDimGap,
+      similarity_pct: compareMeta.similarityPct,
       language: window.LANG
     });
   }
@@ -5736,6 +5787,87 @@ function peerPersonaName(code) {
   if (m && m.name) return m.name;
   const f = (typeof FEATURED_PERSONAS !== 'undefined') && FEATURED_PERSONAS.find(p => p.code === code);
   return (f && f.name) || code;
+}
+
+function escapeCompareHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Similarity: N = round(100 - mean(|self_i - peer_i|)) over O,C,E,A,N (0–100 scales).
+function computeSimilarityPct(selfScores, peerScores) {
+  const dims = ['O', 'C', 'E', 'A', 'N'];
+  let sum = 0;
+  for (const k of dims) {
+    const a = Number(selfScores && selfScores[k]);
+    const b = Number(peerScores && peerScores[k]);
+    const sa = Number.isFinite(a) ? a : 0;
+    const sb = Number.isFinite(b) ? b : 0;
+    sum += Math.abs(sa - sb);
+  }
+  return Math.round(100 - (sum / dims.length));
+}
+
+function compareCopy(key, vars) {
+  let s;
+  if (isLoc()) {
+    const u = UI();
+    s = (u && u[key] != null) ? u[key] : ((STRINGS.ko && STRINGS.ko[key]) || '');
+  } else {
+    s = (STRINGS.ko && STRINGS.ko[key]) || '';
+  }
+  if (typeof s === 'function') s = vars ? s(vars) : s({});
+  else if (vars) s = String(s).replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? String(vars[k]) : ''));
+  else s = String(s);
+  return s;
+}
+
+const COMPARE_DIM_ORDER = { O: 0, C: 1, E: 2, A: 3, N: 4 };
+
+// 2 questions from the largest gaps (if gap > 0), plus 1 from the closest dimension.
+// Ties break in OCEAN order. If every gap is 0, three "similar" prompts (O, C, E).
+function pickCompareTalkItems(diffs) {
+  if (!diffs || !diffs.length) return [];
+  const desc = diffs.slice().sort((a, b) => (b.gap - a.gap) || (COMPARE_DIM_ORDER[a.key] - COMPARE_DIM_ORDER[b.key]));
+  const asc = diffs.slice().sort((a, b) => (a.gap - b.gap) || (COMPARE_DIM_ORDER[a.key] - COMPARE_DIM_ORDER[b.key]));
+  const items = [];
+  const used = new Set();
+  for (const d of desc) {
+    if (d.gap <= 0) break;
+    if (items.length >= 2) break;
+    items.push({ dim: d, kind: 'gap' });
+    used.add(d.key);
+  }
+  for (const d of asc) {
+    if (used.has(d.key)) continue;
+    items.push({ dim: d, kind: 'similar' });
+    used.add(d.key);
+    break;
+  }
+  if (items.length < 2) {
+    const ocean = diffs.slice().sort((a, b) => COMPARE_DIM_ORDER[a.key] - COMPARE_DIM_ORDER[b.key]);
+    for (const d of ocean) {
+      if (items.length >= 3) break;
+      if (used.has(d.key)) continue;
+      items.push({ dim: d, kind: 'similar' });
+      used.add(d.key);
+    }
+  }
+  return items;
+}
+
+function buildCompareTalkHTML(diffs) {
+  const items = pickCompareTalkItems(diffs);
+  if (!items.length) return '';
+  const lis = items.map(it => {
+    const key = it.kind === 'gap' ? ('compareQ_' + it.dim.key + '_gap') : ('compareQ_' + it.dim.key + '_similar');
+    const q = compareCopy(key);
+    return '<li><div class="fc-talk-dim">' + escapeCompareHtml(it.dim.label) + '</div><p class="fc-talk-q">' + escapeCompareHtml(q) + '</p></li>';
+  }).join('');
+  return '<div class="fc-talk"><div class="fc-talk-title">' + escapeCompareHtml(compareCopy('compareTalkTitle')) + '</div><ol class="fc-talk-list">' + lis + '</ol></div>';
 }
 
 function buildCompareSummary(diffs) {
