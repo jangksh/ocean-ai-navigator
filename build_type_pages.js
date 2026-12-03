@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * AI-OCEAN — 유형별 정적 페이지 생성기
+ * OCEAN AI Navigator — 유형별 정적 페이지 생성기
  *
  * 실행:  node build_type_pages.js
  *
@@ -548,8 +548,8 @@ function pageFor(code, lang) {
   const title = isEs
     ? `${nameEs} | Test gratuito de 25 preguntas`
     : isEn
-      ? `${nameEn} | Free 25-question test - AI-OCEAN`
-      : `${nameKo} 유형 | 무료 25문항 3분 테스트 - AI-OCEAN`;
+      ? `${nameEn} | Free 25-question test | OCEAN AI Navigator`
+      : `${nameKo} 유형 | 무료 25문항 3분 테스트 | OCEAN AI Navigator`;
   const desc = isEs
     ? `${stripEnd(lead)}. Haz el test gratuito de 25 preguntas (unos 3 minutos).`
     : isEn
@@ -557,10 +557,10 @@ function pageFor(code, lang) {
       : `${stripEnd(m.summary)}. 무료 25문항, 약 3분이면 내 유형과 어울리는 AI를 알 수 있어요.`;
   // Facebook/Twitter preview (keep <title> SEO-oriented; og:title is written for the share card)
   const ogTitle = isEs
-    ? `${emoji} Soy «${nameEs}» | Mi resultado AI-OCEAN`
+    ? `${emoji} Soy «${nameEs}» | Mi resultado OCEAN AI Navigator`
     : isEn
-      ? `${emoji} I'm ${nameEn} | My AI-OCEAN result`
-      : `${emoji} 나는 ‘${nameKo}’ 유형이에요 | AI-OCEAN`;
+      ? `${emoji} I'm ${nameEn} | My OCEAN AI Navigator result`
+      : `${emoji} 나는 ‘${nameKo}’ 유형이에요 | OCEAN AI Navigator`;
   const ogDesc = isEs
     ? `${stripEnd(lead)}. Haz el test gratuito (25 preguntas, unos 3 minutos) y descubre tu tipo y la IA que mejor te va.`
     : isEn
@@ -572,10 +572,10 @@ function pageFor(code, lang) {
       ? `${SITE}/og/types/${code}.en.png`
       : `${SITE}/og/types/${code}.png`;
   const ogAlt = isEs
-    ? `Resultado AI-OCEAN: ${nameEs} (OCEAN ${code})`
+    ? `Resultado OCEAN AI Navigator: ${nameEs} (OCEAN ${code})`
     : isEn
-      ? `AI-OCEAN result: ${nameEn} (OCEAN ${code})`
-      : `AI-OCEAN 결과: ${nameKo} (OCEAN ${code})`;
+      ? `OCEAN AI Navigator result: ${nameEn} (OCEAN ${code})`
+      : `OCEAN AI Navigator 결과: ${nameKo} (OCEAN ${code})`;
   const url = typeUrl(code, lang);
   const koUrl = typeUrl(code, 'ko');
   const enUrl = typeUrl(code, 'en');
@@ -695,17 +695,17 @@ function pageFor(code, lang) {
   const h2Near = isEs ? 'Tipos vecinos (cambia una sola dimensión)' : isEn ? 'Neighbor types (one dimension flipped)' : '한 차원만 다른 이웃 유형';
   const h2All = isEs ? 'Los 32 tipos OCEAN' : isEn ? 'All 32 OCEAN types' : 'OCEAN 32가지 유형 전체';
   const footer = isEs
-    ? `Esta página sugiere herramientas de IA a partir del modelo Big Five (OCEAN). No es un diagnóstico psicológico. · <a href="${logoHref}">Inicio AI-OCEAN</a> · ${contactMailto('es')}`
+    ? `Esta página sugiere herramientas de IA a partir del modelo Big Five (OCEAN). No es un diagnóstico psicológico. · <a href="${logoHref}">Inicio OCEAN AI Navigator</a> · ${contactMailto('es')}`
     : isEn
-      ? `This page suggests AI tools from the Big Five (OCEAN) model. It is not a psychological diagnosis. · <a href="${logoHref}">AI-OCEAN home</a> · ${contactMailto('en')}`
-      : `이 페이지는 Big Five(OCEAN) 성향 모델을 바탕으로 AI 도구를 제안하는 참고 자료이며, 심리 진단이 아닙니다. · <a href="${logoHref}">AI-OCEAN 홈</a> · ${contactMailto('ko')}`;
+      ? `This page suggests AI tools from the Big Five (OCEAN) model. It is not a psychological diagnosis. · <a href="${logoHref}">OCEAN AI Navigator home</a> · ${contactMailto('en')}`
+      : `이 페이지는 Big Five(OCEAN) 성향 모델을 바탕으로 AI 도구를 제안하는 참고 자료이며, 심리 진단이 아닙니다. · <a href="${logoHref}">OCEAN AI Navigator 홈</a> · ${contactMailto('ko')}`;
   const aliasLine = alias ? `<p class="alias">메인 화면 카드 이름: ‘${esc(alias)}’</p>` : '';
 
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'AI-OCEAN', item: homeUrl(lang) },
+      { '@type': 'ListItem', position: 1, name: 'OCEAN AI Navigator', item: homeUrl(lang) },
       { '@type': 'ListItem', position: 2, name: `${name} (${code})`, item: url },
     ],
   };
@@ -810,7 +810,7 @@ ${ogAlts}
 <style>${CSS}</style>
 </head>
 <body>
-<header class="site-header"><div class="in"><a class="logo" href="${logoHref}">AI-OCEAN</a><nav><a href="${logoHref}">${navHome}</a><a href="${blogHref}">${blogLabel}</a><a href="${hrefHeader}">${navStart}</a>${langSwitch}</nav></div></header>
+<header class="site-header"><div class="in"><a class="logo" href="${logoHref}">OCEAN AI Navigator</a><nav><a href="${logoHref}">${navHome}</a><a href="${blogHref}">${blogLabel}</a><a href="${hrefHeader}">${navStart}</a>${langSwitch}</nav></div></header>
 <main>
   <nav class="crumbs" aria-label="breadcrumb"><a href="${logoHref}">${crumbHome}</a> › ${crumbTypes} › ${esc(name)}</nav>
 
@@ -957,7 +957,7 @@ const BLOG_POSTS = [
     dateLabel: 'November 28, 2026',
     kicker: 'Guide',
     title: 'The 32 OCEAN Types, Explained: What the Five-Digit Code Actually Means',
-    excerpt: 'Your AI-OCEAN result includes a five-digit code such as 10101. Learn how it is built from five percentages, what each digit means, where the 50% cutoff can mislead, and how the 32 types relate.',
+    excerpt: 'Your OCEAN AI Navigator result includes a five-digit code such as 10101. Learn how it is built from five percentages, what each digit means, where the 50% cutoff can mislead, and how the 32 types relate.',
   },
   {
     lang: 'en',
@@ -1251,7 +1251,7 @@ function buildEsHome() {
 }
 
 function buildEnBlogIndex() {
-  const title = 'AI-OCEAN Blog | Big Five (OCEAN) personality and AI guides';
+  const title = 'OCEAN AI Navigator Blog | Big Five (OCEAN) personality and AI guides';
   const desc = 'Guides on the Big Five (OCEAN) personality model, careers, and choosing AI tools that fit your type.';
   const posts = BLOG_POSTS
     .filter((p) => p.lang === 'en')
@@ -1303,10 +1303,10 @@ ${hreflangTags(SITE + '/blog/', SITE + '/en/blog/')}
 <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'AI-OCEAN Blog',
+    name: 'OCEAN AI Navigator Blog',
     url: SITE + '/en/blog/',
     inLanguage: 'en',
-    publisher: { '@type': 'Organization', name: 'AI-OCEAN', url: SITE + '/' },
+    publisher: { '@type': 'Organization', name: 'OCEAN AI Navigator', url: SITE + '/' },
     blogPost: posts.map((p) => ({
       '@type': 'BlogPosting',
       headline: p.title,
@@ -1339,12 +1339,12 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:va
 </style>
 </head>
 <body>
-<header class="site-header"><div class="in"><a class="logo" href="/en/">AI-OCEAN</a><nav><a href="/en/blog/">Blog</a><a href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=en-blog-index&amp;utm_content=header">Start the test</a><a class="lang-switch" href="/blog/" hreflang="ko" lang="ko">KO</a></nav></div></header>
+<header class="site-header"><div class="in"><a class="logo" href="/en/">OCEAN AI Navigator</a><nav><a href="/en/blog/">Blog</a><a href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=en-blog-index&amp;utm_content=header">Start the test</a><a class="lang-switch" href="/blog/" hreflang="ko" lang="ko">KO</a></nav></div></header>
 <main>
   <nav class="crumbs" aria-label="breadcrumb"><a href="/en/">Home</a> › Blog</nav>
   <header class="hero">
-    <p class="eyebrow">AI-OCEAN Blog</p>
-    <h1>AI-OCEAN Blog</h1>
+    <p class="eyebrow">OCEAN AI Navigator Blog</p>
+    <h1>OCEAN AI Navigator Blog</h1>
     <p class="meta">Big Five (OCEAN) personality, careers, and AI tools that fit your type.</p>
   </header>
   <section style="margin-top:28px">
@@ -1356,7 +1356,7 @@ ${cards}
     <a class="btn" href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=en-blog-index&amp;utm_content=blog_index">Start the test →</a>
   </div>
 </main>
-<footer>This is a reference based on the Big Five (OCEAN) model, not a psychological diagnosis. MBTI is a trademark of its owners; AI-OCEAN is not affiliated with the official Myers-Briggs Type Indicator. · <a href="/en/">AI-OCEAN home</a> · <a href="/en/blog/">Blog</a> · <a href="/en/privacy/">Privacy</a> · ${contactMailto('en')}</footer>
+<footer>This is a reference based on the Big Five (OCEAN) model, not a psychological diagnosis. MBTI is a trademark of its owners; OCEAN AI Navigator is not affiliated with the official Myers-Briggs Type Indicator. · <a href="/en/">OCEAN AI Navigator home</a> · <a href="/en/blog/">Blog</a> · <a href="/en/privacy/">Privacy</a> · ${contactMailto('en')}</footer>
 </body>
 </html>
 `;
@@ -1386,7 +1386,7 @@ function buildPrivacy() {
   })();`
   );
 
-  const titles = { ko: '개인정보 안내 — AI-OCEAN', en: 'Privacy — AI-OCEAN', es: 'Privacidad — AI-OCEAN' };
+  const titles = { ko: '개인정보 안내 | OCEAN AI Navigator', en: 'Privacy | OCEAN AI Navigator', es: 'Privacidad | OCEAN AI Navigator' };
   const canons = { ko: SITE + '/privacy/', en: SITE + '/en/privacy/', es: SITE + '/es/privacy/' };
   const homes = { ko: '/', en: '/en/', es: '/es/' };
 
