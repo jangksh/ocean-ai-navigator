@@ -26,8 +26,8 @@ const ROOT = __dirname;
 const SITE = 'https://thepersonalityai.com';
 const GA_ID = 'G-180ERLEMSE';
 const TODAY = new Date().toISOString().slice(0, 10);
-const TYPE_UPDATED = { ko: '2026-11-26', en: '2026-11-26', es: '2026-11-26' };
-const HOME_UPDATED = '2026-11-25';
+const TYPE_UPDATED = { ko: '2026-12-03', en: '2026-12-03', es: '2026-11-26' };
+const HOME_UPDATED = '2026-12-03';
 const PRIVACY_UPDATED = '2026-11-19';
 
 // 공개 유형 페이지에서 빼 둘 직업군. 지금은 없음.
@@ -121,6 +121,12 @@ function startHref(lang, utm = {}) {
 
 function typeStartHref(lang, content) {
   return startHref(lang, { utm_source: 'type', utm_medium: 'page', utm_content: content });
+}
+
+// Internal compare-entry links. Use src=, never ref= — ref is reserved for
+// friend-compare score payloads and would misfire referral_land.
+function compareEntryHref(lang) {
+  return startHref(lang, { src: 'type_compare' });
 }
 
 function startCtaBox(lang, pageType, href) {
@@ -366,6 +372,9 @@ h3{font-size:18px;margin:0 0 4px}
 .cta-top{background:linear-gradient(135deg,#EEF1FF,#F3F0FF);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta-top p{margin:0;font-weight:700;font-size:15.5px;line-height:1.45;color:var(--text);flex:1 1 200px}
 .cta-top .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
+.compare-entry-box{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-align:center}
+.compare-entry-box a{font-size:15px;font-weight:600;color:var(--brand2);text-decoration:underline;text-underline-offset:3px;line-height:1.55}
+.compare-entry-box a:hover{color:var(--brand)}
 .near{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .near li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .near a{font-weight:800;text-decoration:none}.near span{display:block;font-size:14px;color:var(--sub)}
@@ -656,7 +665,14 @@ function pageFor(code, lang) {
   const hrefHero = typeStartHref(lang, 'hero');
   const hrefTop = typeStartHref(lang, 'top');
   const hrefBottom = typeStartHref(lang, 'bottom');
+  const hrefCompareEntry = compareEntryHref(lang);
   const topCta = startCtaBox(lang, 'type', hrefTop);
+  const compareEntryBox = isEs ? '' : `
+  <aside class="compare-entry-box">
+    <a href="${hrefCompareEntry}" data-compare-entry="type">${isEn
+      ? 'Curious where your friend lands? Both take the test, then compare.'
+      : '이 유형, 친구는 어떨까? 둘 다 테스트하고 비교해 보세요'}</a>
+  </aside>`;
   const ogLocale = isEs ? 'es_419' : isEn ? 'en_US' : 'ko_KR';
   const ogAlts = (isEs ? ['en_US', 'ko_KR'] : isEn ? ['ko_KR', 'es_419'] : ['en_US', 'es_419'])
     .map((c) => `<meta property="og:locale:alternate" content="${c}">`).join('\n');
@@ -864,7 +880,7 @@ ${faqSectionHtml}
     <h2>${h2All}</h2>
     <ul class="all">${all}</ul>
   </section>
-</main>
+${compareEntryBox}</main>
 <footer>${footer}</footer>
 </body>
 </html>
@@ -1182,6 +1198,10 @@ ${HREFLANG_END}`;
     '<a href="/blog/" style="color:var(--text-secondary)">블로그 · Blog</a>',
     '<a href="/en/blog/" style="color:var(--text-secondary)">Blog</a>'
   );
+  html = html.replace(
+    'href="/?start=1&amp;lang=ko&amp;src=home_compare"',
+    'href="/en/?start=1&amp;lang=en&amp;src=home_compare"'
+  );
   const quizEn = [
     ['id="progressText">질문 1 / 25<', 'id="progressText">Question 1 / 25<'],
     ['id="btnPrev" onclick="prevQuestion()">← 이전<', 'id="btnPrev" onclick="prevQuestion()">← Back<'],
@@ -1237,6 +1257,10 @@ function buildEsHome() {
   html = html.replace(
     '<a href="/blog/" style="color:var(--text-secondary)">블로그 · Blog</a>',
     '<a href="/en/blog/" style="color:var(--text-secondary)">Blog</a>'
+  );
+  html = html.replace(
+    'href="/?start=1&amp;lang=ko&amp;src=home_compare"',
+    'href="/es/?start=1&amp;lang=es&amp;src=home_compare"'
   );
   const quizEs = [
     ['id="progressText">질문 1 / 25<', 'id="progressText">Pregunta 1 / 25<'],
