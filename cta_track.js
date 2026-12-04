@@ -36,18 +36,13 @@
     }
     return content || 'unknown';
   }
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var a = t.closest('a[href*="start=1"]');
-    if (!a) return;
-    var params = { cta_position: ctaPosition(a) };
+  function flushAndGo(e, a, eventName, params) {
     // Modifier / middle / new-tab clicks leave this page open, so gtag's
     // ~5s event batch can still be sent. Do not block those navigations.
     var plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
       (!a.target || a.target === '_self') && !e.defaultPrevented;
     if (!plain) {
-      track('cta_click', params);
+      track(eventName, params);
       return;
     }
     // A plain left click navigates away immediately. gtag queues events for
@@ -63,10 +58,24 @@
       done = true;
       location.href = href;
     };
-    track('cta_click', params);
+    track(eventName, params);
     setTimeout(function () {
       try { window.dispatchEvent(new Event('pagehide')); } catch (err) {}
     }, 0);
     setTimeout(go, 200);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var compare = t.closest('a[data-compare-entry]');
+    if (compare) {
+      flushAndGo(e, compare, 'compare_entry_click', {
+        placement: compare.getAttribute('data-compare-entry') || 'type'
+      });
+      return;
+    }
+    var a = t.closest('a[href*="start=1"]');
+    if (!a) return;
+    flushAndGo(e, a, 'cta_click', { cta_position: ctaPosition(a) });
   }, true);
 })();

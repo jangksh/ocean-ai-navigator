@@ -1399,6 +1399,18 @@
   font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;
 }
 .btn-hero-about:hover { border-color: var(--wave-1); color: var(--wave-1); }
+.hero-compare-wrap { margin: -20px 0 28px; }
+.hero-compare-link {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  letter-spacing: -0.2px;
+}
+.hero-compare-link:hover { color: var(--wave-1); }
 .hero-stats-mini { display: flex; gap: 28px; flex-wrap: wrap; }
 .hsm-item { }
 .hsm-num { font-size: 22px; font-weight: 800; color: var(--wave-1); letter-spacing: -0.5px; }
@@ -1430,6 +1442,8 @@
   }
   .hero-char-side { order: 0; display: flex; justify-content: center; }
   .hero-cta-row { justify-content: center; margin-bottom: 16px; flex-direction: column; align-items: center; gap: 10px; }
+  .hero-compare-wrap { margin: -2px 0 16px; text-align: center; }
+  .hero-compare-link { font-size: 13px; }
   .hero-stats-mini { justify-content: center; }
   .hero-badge-new { margin-bottom: 10px; padding: 5px 12px; font-size: 11px; }
   .hero-title-new { font-size: clamp(26px, 7vw, 34px); margin-bottom: 10px; letter-spacing: -0.8px; line-height: 1.2; }
@@ -2191,6 +2205,9 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
           <button class="btn-hero-start" id="btnStartHero" data-cta-position="hero" onclick="startQuiz()" data-i18n="hero_cta1">Start free test · 3 min</button>
           <button class="btn-hero-about" onclick="showScreen('about')" data-i18n="hero_about_btn">About OCEAN</button>
         </div>
+        <p class="hero-compare-wrap">
+          <a class="hero-compare-link" href="/en/?start=1&amp;lang=en&amp;src=home_compare" data-compare-entry="home" data-i18n="hero_compare_link">Compare OCEAN with a friend →</a>
+        </p>
         <div class="hero-stats-mini">
           <div class="hsm-item"><div class="hsm-num">25</div><div class="hsm-label" data-i18n="stat_questions">Questions</div></div>
           <div class="hsm-item"><div class="hsm-num">15</div><div class="hsm-label" data-i18n="stat_jobs">Job Groups</div></div>
@@ -3252,7 +3269,7 @@ const STRINGS = {
     hero_badge: '🌊 OCEAN AI Navigator · 무료 빅파이브 성격·커리어 테스트',
     hero_title: '나의 성향에 맞는<br><span class="hl">AI를 처방받다</span>',
     hero_sub: 'Big 5 심리학(OCEAN) 기반의 25문항 성향 테스트로<br>당신에게 꼭 맞는 AI 파트너와 커리어 인사이트를 찾아드립니다.',
-    hero_cta1: '무료 테스트 시작 · 3분', hero_about_btn: 'OCEAN이란?',
+    hero_cta1: '무료 테스트 시작 · 3분', hero_about_btn: 'OCEAN이란?', hero_compare_link: '친구와 OCEAN 비교하기 →',
     stat_questions: '테스트 문항', stat_jobs: '직업군', stat_types: '성향 유형', stat_tools: 'AI 도구',
     ts_label: 'OCEAN 32가지 유형', ts_title: '나는 어떤 유형일까?',
     ts_sub: '5가지 차원의 조합으로 완전히 다른 32가지 성향 유형이 만들어집니다',
@@ -3368,7 +3385,7 @@ const STRINGS = {
     hero_badge: '🌊 OCEAN AI Navigator · Free Big Five personality & career test',
     hero_title: 'Get AI matched to<br><span class="hl">your personality</span>',
     hero_sub: '25-question personality test based on Big 5 Psychology (OCEAN)<br>to find your perfect AI partner and career insights.',
-    hero_cta1: 'Start free test · 3 min', hero_about_btn: 'About OCEAN',
+    hero_cta1: 'Start free test · 3 min', hero_about_btn: 'About OCEAN', hero_compare_link: 'Compare OCEAN with a friend →',
     stat_questions: 'Questions', stat_jobs: 'Job Groups', stat_types: 'Personality Types', stat_tools: 'AI Tools',
     ts_label: '32 OCEAN Types', ts_title: 'Which type am I?',
     ts_sub: '32 unique personality types emerge from combinations of 5 dimensions',
@@ -3470,7 +3487,7 @@ const STRINGS = {
     hero_badge: '🌊 OCEAN AI Navigator · Test gratis de personalidad y carrera Big Five',
     hero_title: 'Recibe la IA que va con<br><span class="hl">tu personalidad</span>',
     hero_sub: 'Un test de 25 preguntas basado en la psicología Big Five (OCEAN)<br>para encontrar tu aliado de IA y claves para tu carrera.',
-    hero_cta1: 'Empezar test gratis · 3 min', hero_about_btn: '¿Qué es OCEAN?',
+    hero_cta1: 'Empezar test gratis · 3 min', hero_about_btn: '¿Qué es OCEAN?', hero_compare_link: 'Compara tu OCEAN con un amigo →',
     stat_questions: 'Preguntas', stat_jobs: 'Áreas profesionales', stat_types: 'Tipos de personalidad', stat_tools: 'Herramientas de IA',
     ts_label: '32 tipos OCEAN', ts_title: '¿Cuál es mi tipo?',
     ts_sub: 'De la combinación de 5 dimensiones nacen 32 tipos de personalidad distintos',
@@ -3593,6 +3610,12 @@ function setLang(lang, persist) {
   });
   const blogLink = document.getElementById('navBlogLink');
   if (blogLink) blogLink.setAttribute('href', lang === 'ko' ? '/blog/' : '/en/blog/');
+  document.querySelectorAll('a[data-compare-entry]').forEach((a) => {
+    const placement = a.getAttribute('data-compare-entry') || 'home';
+    const src = placement === 'type' ? 'type_compare' : 'home_compare';
+    const base = lang === 'en' ? '/en/' : lang === 'es' ? '/es/' : '/';
+    a.setAttribute('href', base + '?start=1&lang=' + lang + '&src=' + src);
+  });
   renderJobGrid();
   renderPersonaGrid();
   renderLMGuide();
@@ -4059,10 +4082,49 @@ const UTM = (function () {
   } catch (e) {}
   return cur;
 })();
-const ENTRY_SOURCE = /[?&]start=1(&|$)/.test(location.search) ? 'type_page' : 'direct';
+// src=home_compare|type_compare is the internal compare-entry param.
+// Do not use ?ref= for this: ref is reserved for friend-compare scores
+// (v1_o..c..e..a..n..) and any other ref value fires referral_land (ref_valid=false)
+// and clears a stored friend ref.
+const ENTRY_SOURCE = (function () {
+  try {
+    const src = new URLSearchParams(location.search).get('src') || '';
+    if (src === 'home_compare' || src === 'type_compare') return src;
+  } catch (e) {}
+  return /[?&]start=1(&|$)/.test(location.search) ? 'type_page' : 'direct';
+})();
 function track(name, params) {
   try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {}
 }
+// Home compare-entry text link: fire compare_entry_click, then flush before navigate.
+// Type/blog pages use the same event from cta_track.js.
+document.addEventListener('click', function (e) {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const a = t.closest('a[data-compare-entry]');
+  if (!a) return;
+  const placement = a.getAttribute('data-compare-entry') || 'home';
+  const params = { placement: placement };
+  const plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
+    (!a.target || a.target === '_self') && !e.defaultPrevented;
+  if (!plain) {
+    track('compare_entry_click', params);
+    return;
+  }
+  e.preventDefault();
+  const href = a.href;
+  let done = false;
+  const go = function () {
+    if (done) return;
+    done = true;
+    location.href = href;
+  };
+  track('compare_entry_click', params);
+  setTimeout(function () {
+    try { window.dispatchEvent(new Event('pagehide')); } catch (err) {}
+  }, 0);
+  setTimeout(go, 200);
+}, true);
 // test_start: 홈 CTA 등 실제 시작 클릭에서는 즉시 1회만 보낸다.
 // ?start=1 자동 오픈(유형 페이지·친구 비교·링크 미리보기)은 퀴즈 화면의
 // 첫 실제 입력(pointerdown/keydown) 때만 보낸다. 미리보기·fbclid 무관심 방문은 제외.
