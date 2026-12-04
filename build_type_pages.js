@@ -58,7 +58,7 @@ const DIM_META = extractConst('OCEAN_DIM_META');
 const JOBS = extractConst('JOBS');
 
 const i18nWin = {};
-new Function('window', read('i18n_en.js') + '\n' + read('i18n_en_job04.js') + '\n' + read('i18n_es.js') + '\n' + read('i18n_es_job04.js') + '\n' + read('i18n_es_job05.js') + '\n' + read('i18n_es_job09.js') + '\n' + read('i18n_es_job10.js') + '\n' + read('i18n_es_job02.js'))(i18nWin);
+new Function('window', read('i18n_en.js') + '\n' + read('i18n_en_job04.js') + '\n' + read('i18n_en_job06.js') + '\n' + read('i18n_en_job14.js') + '\n' + read('i18n_es.js') + '\n' + read('i18n_es_job04.js') + '\n' + read('i18n_es_job05.js') + '\n' + read('i18n_es_job09.js') + '\n' + read('i18n_es_job10.js') + '\n' + read('i18n_es_job02.js') + '\n' + read('i18n_es_job06.js') + '\n' + read('i18n_es_job14.js'))(i18nWin);
 const EN = i18nWin.EN;
 const ES = i18nWin.ES;
 const ES_NAME = (ES && ES.master)
@@ -1125,7 +1125,7 @@ function patchKoreanHome(html) {
       '<link rel="canonical" href="https://thepersonalityai.com/">\n' + HOME_HREFLANG
     );
   }
-  html = html.replace(/<script src="(ocean-personas\.js|v2_data\.js|i18n_en\.js|i18n_en_job04\.js|subscribe_config\.js)"/g, '<script src="/$1"');
+  html = html.replace(/<script src="(ocean-personas\.js|v2_data\.js|i18n_en\.js|i18n_en_job04\.js|i18n_en_job06\.js|i18n_en_job14\.js|i18n_es_job06\.js|i18n_es_job14\.js|subscribe_config\.js)"/g, '<script src="/$1"');
   return html;
 }
 

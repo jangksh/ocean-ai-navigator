@@ -11,7 +11,11 @@ Big 5(OCEAN) 심리 측정 기반의 성향 분석 웹사이트.
 ├── ocean-personas.js   # 32종 페르소나 데이터 + 직업군별 AI 추천 DB (444개)
 ├── v2_data.js          # 직업군×유형 480개 상세 문장/AI 도구 (약 4MB, 결과 화면에서 로드)
 ├── i18n_en.js          # 영어 문항·결과 화면 문구·32유형 영어 요약
-├── i18n_en_job04.js    # 직군 04(금융/재무/회계) 영어 결과 본문 32개 (다른 직군은 영어 본문 없음 → 유형 요약 + 안내 문구 표시)
+├── i18n_en_job04.js    # 직군 04(금융/재무/회계) 영어 결과 본문 32개
+├── i18n_en_job06.js    # 직군 06(IT/데이터/AI) 영어 결과 본문 32개
+├── i18n_en_job14.js    # 직군 14(1인 창업/프리랜서) 영어 결과 본문 32개
+├── i18n_es_job06.js    # 직군 06 스페인어(라틴아메리카, tú) 결과 본문 32개
+├── i18n_es_job14.js    # 직군 14 스페인어 결과 본문 32개
 ├── i18n_router.js      # / ↔ /en/ 경로·?lang= 클라이언트 리다이렉트 (UTM·start·job 유지)
 ├── subscribe_config.js # 이메일 구독 endpoint (비어 있으면 결과 화면 구독 카드 숨김)
 ├── email/              # 5일 강의 + 주간 팁 원고(copy.js), 생성물 content.json, 발송기 apps_script/Code.gs, README.md(설정)
@@ -84,8 +88,8 @@ python3 scripts/generate_og_images.py  # og/types/ 1200×630 공유 이미지 (�
 - `types/`, `en/types/`, `en/index.html`, `en/blog/index.html`, `en/privacy/`, `sitemap.xml`은 **생성물**이다. 직접 고치지 말고 생성기(또는 원본 데이터)를 수정한 뒤 다시 실행해 함께 커밋한다.
 - `index.html`의 `<!-- TYPE-LINKS:START -->` ~ `<!-- TYPE-LINKS:END -->`와 `<!-- HREFLANG:START -->` 블록도 생성기가 갱신한다.
 - 페이지 이름·요약은 `ocean-personas.js` / `i18n_en.js`, 이모지/영문명/추천 AI 조합/차원 설명은 `index.html` 상수(`PERSONA_EMOJI` 등)를 읽어 재사용한다. 상수 이름을 바꾸면 생성기도 고쳐야 한다.
-- 직업군 섹션 본문은 `ocean-personas.js` 직업군 페르소나를 우선 쓰고, 없는 칸만 `v2_data.js`로 보완한다(코드와 모순되는 문장은 제외). 영어 페이지는 직군 04만 `i18n_en_job04.js` 본문을 쓰고, 나머지는 영어 유형 요약 + AI 이름 + 안내 문구다.
-- 데이터가 화면의 직업군 이름과 맞지 않아 **06, 14번 직업군은 페이지에서 제외**했다 (`EXCLUDED_JOB_GROUPS`). 데이터 정리 후 목록에서 빼면 된다.
+- 직업군 섹션 본문은 `ocean-personas.js` 직업군 페르소나를 우선 쓰고, 없는 칸만 `v2_data.js`로 보완한다(코드와 모순되는 문장은 제외). 영어 페이지는 직군 04·06·14가 `i18n_en_job04.js` / `i18n_en_job06.js` / `i18n_en_job14.js` 본문을 쓰고, 스페인어 페이지는 직군 02·04·05·06·09·10·14가 해당 `i18n_es_jobXX.js` 본문을 쓴다. 본문이 없는 직군은 유형 요약 + AI 이름 + 안내 문구다.
+- `EXCLUDED_JOB_GROUPS`는 현재 비어 있어 06·14번 직업군도 유형 페이지에 포함된다.
 - 테스트 시작 버튼은 한국어 페이지에서 `/?start=1`, 영어 페이지에서 `/en/?start=1`로 연결된다.
 
 ## 언어 (i18n)
@@ -93,7 +97,7 @@ python3 scripts/generate_og_images.py  # og/types/ 1200×630 공유 이미지 (�
 - 경로가 언어의 기준이다. `/?lang=en`은 클라이언트가 `/en/`으로 리다이렉트하고, 다른 쿼리(start, job, utm_*)와 hash는 유지한다. `/en/?lang=ko`는 `/`로 보낸다.
 - 홈 SPA의 KO/EN 버튼은 쌍 URL로 이동한다. 퀴즈 중간이면 sessionStorage에 상태를 저장해 복원한다. 선택은 localStorage `ocean_lang`에도 저장된다. `/`에 처음 온 방문자는 브라우저 언어가 한국어가 아니면 `/en/`으로 보낸다(언어를 알 수 없어도 영어). 한국어 브라우저·`ocean_lang=ko`는 한국어 홈에 머물고, 알려진 크롤러는 요청한 URL에 남겨 한/영 홈이 모두 크롤되게 한다.
 - 번역이 없는 블로그 글은 가짜 hreflang을 붙이지 않는다. `?lang=`은 `/blog/` 또는 `/en/blog/` 목록으로 보낸다. `/blog/` 목록은 한국어 글만, `/en/blog/` 목록은 영어 글만 보여 준다(`BLOG_POSTS.lang`). 영어 `/en/blog/index.html`은 생성기다.
-- 새 직군의 영어 본문은 `window.EN_JOB['<직군>_<코드>']`에 추가한다 (title, mainAI, specialistAIs, v2 구조는 i18n_en_job04.js 참고).
+- 새 직군의 영어 본문은 `window.EN_JOB['<직군>_<코드>']`에, 스페인어 본문은 `window.ES_JOB['<직군>_<코드>']`에 추가한다 (title, mainAI.reason, specialistAIs[].reason, insight, v2 구조는 i18n_en_job06.js / i18n_es_job06.js 참고). 결과 화면이 쓰는 morning_tip·power_use와 AI reason은 비우지 않는다. 도구 type은 `'main'` / `'specialist'`를 쓴다.
 
 ## 이메일 구독 (재방문 장치)
 - 결과 화면 `subscribeCardHTML()` → Google Apps Script 웹앱(`email/apps_script/Code.gs`)으로 POST. 더블 옵트인 후 5일 강의 + 10주 주간 팁 발송.
