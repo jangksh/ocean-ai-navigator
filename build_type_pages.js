@@ -1209,7 +1209,8 @@ ${HREFLANG_END}`;
     'href="/en/?start=1&amp;lang=en&amp;src=home_compare"'
   );
   const quizEn = [
-    ['id="progressText">질문 1 / 25<', 'id="progressText">Question 1 / 25<'],
+    ['id="progressText">질문 1–5 / 25<', 'id="progressText">Questions 1–5 / 25<'],
+    ['id="progressPage">1 / 5 페이지<', 'id="progressPage">Page 1 / 5<'],
     ['id="btnPrev" onclick="prevQuestion()">← 이전<', 'id="btnPrev" onclick="prevQuestion()">← Back<'],
     ['id="btnNext" onclick="nextQuestion()">다음 →<', 'id="btnNext" onclick="nextQuestion()">Next →<'],
     ['id="loadTitle">항로 분석 중...<', 'id="loadTitle">Charting your course…<'],
@@ -1269,7 +1270,8 @@ function buildEsHome() {
     'href="/es/?start=1&amp;lang=es&amp;src=home_compare"'
   );
   const quizEs = [
-    ['id="progressText">질문 1 / 25<', 'id="progressText">Pregunta 1 / 25<'],
+    ['id="progressText">질문 1–5 / 25<', 'id="progressText">Preguntas 1–5 / 25<'],
+    ['id="progressPage">1 / 5 페이지<', 'id="progressPage">Página 1 / 5<'],
     ['id="btnPrev" onclick="prevQuestion()">← 이전<', 'id="btnPrev" onclick="prevQuestion()">← Atrás<'],
     ['id="btnNext" onclick="nextQuestion()">다음 →<', 'id="btnNext" onclick="nextQuestion()">Siguiente →<'],
     ['id="loadTitle">항로 분석 중...<', 'id="loadTitle">Trazando tu rumbo…<'],
