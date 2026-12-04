@@ -2157,6 +2157,23 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
   .fc-talk { padding: 12px 12px 8px; }
   .fc-talk-q { font-size: 13px; }
 }
+
+/* ── 결과지: AI한테 이렇게 물어보세요 (KO) ── */
+.apg-sub { font-size: 13.5px; color: var(--text-secondary); margin: -4px 0 12px; line-height: 1.5; }
+.apg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.apg-chip { flex: 0 0 auto; border: 1px solid var(--card-border); background: #F1F3F5; color: #495057; border-radius: 999px; padding: 7px 12px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.apg-chip.on { background: #7048E8; border-color: #7048E8; color: #fff; }
+.apg-q { font-size: 14.5px; font-weight: 800; margin: 0 0 8px; color: var(--text-primary); }
+.apg-prompt { background: var(--ocean-mid); border-left: 3px solid var(--wave-1); border-radius: 0 10px 10px 0; padding: 12px 14px; font-size: 14.5px; line-height: 1.65; color: var(--text-primary); white-space: pre-line; word-break: keep-all; overflow-wrap: break-word; }
+.apg-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.apg-actions .apg-btn.copy { grid-column: 1 / -1; }
+.apg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 10px 6px; white-space: nowrap; border-radius: 12px; font-size: 14px; font-weight: 800; font-family: inherit; text-decoration: none; cursor: pointer; border: 0; box-shadow: 0 0 0 1px var(--card-border); background: #fff; color: var(--text-primary); }
+.apg-btn.copy { background: #2B7FFF; color: #fff; box-shadow: none; }
+.apg-btn.copy.done { background: var(--mint); }
+.apg-note { margin: 10px 0 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
+.apg-foot { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--card-border); font-size: 13px; color: var(--text-secondary); text-align: center; word-break: keep-all; }
+@media (min-width: 600px) { .apg-actions { grid-template-columns: 1.2fr 1fr 1fr; } .apg-actions .apg-btn.copy { grid-column: auto; } }
+
 </style>
 </head>
 <body>
@@ -5468,6 +5485,106 @@ function fixTraitPctDeep(obj, scores, code) {
   return obj;
 }
 
+// ── 결과지: "AI한테 이렇게 물어보세요" (한국어 전용) ──
+// 상황별 프롬프트에 사용자의 실제 5개 점수를 채워 넣고, 복사 / ChatGPT·Claude 열기 버튼을 제공한다.
+// EN/ES 결과 화면에는 표시하지 않는다 (번역 미적용).
+const APG_PROMPTS = [
+  { id: 'basic', chip: '기본', q: '', body: '내 강점 3개와 주의할 점 2개를 일상 예시로 설명해 줘.' },
+  { id: 'student', chip: '학생·취준생', q: '나한테 맞는 직업이 뭘까?', body: '이 결과를 보고 나한테 맞을 만한 직무 5개를 추천해 줘. 각각 왜 맞는지, 어떤 점이 힘들 수 있는지도 알려 줘. 자기소개서에 쓸 강점 문장도 2개 만들어 줘.' },
+  { id: 'worker', chip: '직장인·이직', q: '지금 일이 나랑 맞나?', body: '나는 지금 ___ 일을 하고 있어. 이 성향이랑 잘 맞는 부분과 스트레스를 받는 부분을 나눠서 설명해 줘. 이직한다면 어떤 환경이 나을지도 알려 줘.' },
+  { id: 'manager', chip: '팀장·관리자', q: '팀원이랑 어떻게 일하지?', body: '내 성향 기준으로 내 리더십 스타일과 맹점을 알려 줘. 외향성이 낮은 팀원에게 피드백을 줄 때 쓸 수 있는 말투 예시도 3개 만들어 줘.' },
+  { id: 'freelance', chip: '프리랜서·창업가', q: '혼자 일할 때 뭘 조심해야 하지?', body: '이 성향으로 혼자 일할 때 생기기 쉬운 문제와 해결 루틴을 알려 줘. 일주일 동안 실천할 계획으로 정리해 줘.' },
+  { id: 'interview', chip: '면접 준비', q: '내 성격을 어떻게 말하지?', body: '이 결과를 바탕으로 "본인의 장단점은?" 질문에 할 30초 답변을 만들어 줘. 단점은 개선 노력이 보이게 써 줘.' },
+  { id: 'relationship', chip: '인간관계', q: '왜 자꾸 부딪히지?', body: '상대는 이런 성향 같아: ___. 우리가 자주 부딪히는 이유와 대화할 때 쓸 수 있는 팁 3개를 알려 줘.' }
+];
+function apgEsc(t) {
+  return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function apgScoreLine(scores) {
+  const p = k => Math.round(Number(scores && scores[k]) || 0) + '%';
+  return `내 빅파이브 결과야: 개방성 ${p('O')}, 성실성 ${p('C')}, 외향성 ${p('E')}, 친화성 ${p('A')}, 정서 안정성 ${p('N')}.`;
+}
+function apgFullPrompt(i) {
+  const item = APG_PROMPTS[i] || APG_PROMPTS[0];
+  return apgScoreLine(window._lastScores || {}) + '\n' + item.body;
+}
+function aiPromptGuideHTML(scores) {
+  if ((window.LANG || 'ko') !== 'ko') return '';
+  const chips = APG_PROMPTS.map((it, i) => `<button type="button" class="apg-chip${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" data-i="${i}" onclick="apgSelect(this)">${it.chip}</button>`).join('');
+  const first = apgFullPrompt(0);
+  const enc = encodeURIComponent(first);
+  return `
+    <div class="ra-card apg-section fade-up-d3" id="aiPromptGuide">
+      <div class="ra-h">💬 AI한테 이렇게 물어보세요</div>
+      <p class="apg-sub">상황을 고르고 <b>복사</b>를 누른 뒤, 자주 쓰는 AI 채팅창에 붙여 넣으세요. 내 점수 다섯 개가 이미 들어가 있어요.</p>
+      <div class="apg-chips" role="tablist" aria-label="상황별 질문">${chips}</div>
+      <div class="apg-q" id="apgQ" hidden></div>
+      <div class="apg-prompt" id="apgPrompt">${apgEsc(first)}</div>
+      <div class="apg-actions">
+        <button type="button" class="apg-btn copy" id="apgCopy" onclick="apgCopy()">📋 복사</button>
+        <a class="apg-btn" id="apgChatGPT" href="https://chatgpt.com/?q=${enc}" target="_blank" rel="noopener noreferrer" onclick="apgOpen('chatgpt')">ChatGPT ↗</a>
+        <a class="apg-btn" id="apgClaude" href="https://claude.ai/new?q=${enc}" target="_blank" rel="noopener noreferrer" onclick="apgOpen('claude')">Claude ↗</a>
+      </div>
+      <p class="apg-note" id="apgNote" hidden>___ 로 비워 둔 곳은 내 상황에 맞게 바꿔 주세요.</p>
+      <p class="apg-foot">AI 답변은 참고용이에요. 일주일 동안 하나만 직접 해&nbsp;보세요.</p>
+    </div>`;
+}
+function apgSelect(btn) {
+  const i = parseInt(btn.dataset.i, 10) || 0;
+  const card = btn.closest('.apg-section'); if (!card) return;
+  card.querySelectorAll('.apg-chip').forEach(b => { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  const item = APG_PROMPTS[i];
+  const q = card.querySelector('#apgQ');
+  if (q) { q.textContent = item.q ? '“' + item.q + '”' : ''; q.hidden = !item.q; }
+  const text = apgFullPrompt(i);
+  const box = card.querySelector('#apgPrompt'); if (box) box.textContent = text;
+  const enc = encodeURIComponent(text);
+  const g = card.querySelector('#apgChatGPT'); if (g) g.href = 'https://chatgpt.com/?q=' + enc;
+  const c = card.querySelector('#apgClaude'); if (c) c.href = 'https://claude.ai/new?q=' + enc;
+  card.dataset.active = String(i);
+  const note = card.querySelector('#apgNote'); if (note) note.hidden = text.indexOf('___') === -1;
+  track('ai_prompt_tab', { prompt_id: item.id });
+}
+function apgCopyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+    return navigator.clipboard.writeText(text).catch(() => apgLegacyCopy(text));
+  }
+  return apgLegacyCopy(text);
+}
+function apgLegacyCopy(text) {
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    ok ? resolve() : reject(new Error('copy failed'));
+  });
+}
+function apgCopy() {
+  const card = document.getElementById('aiPromptGuide'); if (!card) return;
+  const i = parseInt(card.dataset.active || '0', 10) || 0;
+  const text = apgFullPrompt(i);
+  const btn = document.getElementById('apgCopy');
+  apgCopyText(text).then(() => {
+    if (btn) { btn.textContent = '✓ 복사됨'; btn.classList.add('done'); clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = '📋 복사'; btn.classList.remove('done'); }, 2000); }
+    showShareToast('프롬프트를 복사했어요. AI 채팅창에 붙여 넣어 보세요.');
+    track('ai_prompt_copy', { prompt_id: APG_PROMPTS[i].id, method: 'copy' });
+  }).catch(() => {
+    showShareToast('복사하지 못했어요. 위 문장을 길게 눌러 직접 복사해 주세요.');
+  });
+}
+function apgOpen(tool) {
+  const card = document.getElementById('aiPromptGuide');
+  const i = card ? (parseInt(card.dataset.active || '0', 10) || 0) : 0;
+  track('ai_prompt_open', { prompt_id: APG_PROMPTS[i].id, tool: tool });
+}
+
 // 결과지 A안 UI 토글
 function raTab(btn) {
   const card = btn.closest('.ra-card'); if (!card) return;
@@ -5789,6 +5906,9 @@ function renderResults(scores) {
 
     <!-- AI -->
     ${prescriptionHTML}
+
+    <!-- AI한테 이렇게 물어보세요 (KO) -->
+    ${aiPromptGuideHTML(scores)}
 
     <!-- 상세 (접힘) -->
     ${foldsHTML}
