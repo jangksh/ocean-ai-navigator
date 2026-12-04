@@ -909,6 +909,12 @@ function buildTypePages() {
 const BLOG_POSTS = [
   {
     lang: 'ko',
+    path: '/blog/ocean-test/',
+    lastmod: '2026-12-04',
+    datePublished: '2026-12-04',
+  },
+  {
+    lang: 'ko',
     path: '/blog/bigfive-job-aptitude-test-3min/',
     lastmod: '2026-12-03',
     datePublished: '2026-12-03',
