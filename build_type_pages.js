@@ -909,6 +909,12 @@ function buildTypePages() {
 const BLOG_POSTS = [
   {
     lang: 'ko',
+    path: '/blog/ocean-test/',
+    lastmod: '2026-12-04',
+    datePublished: '2026-12-04',
+  },
+  {
+    lang: 'ko',
     path: '/blog/bigfive-job-aptitude-test-3min/',
     lastmod: '2026-12-03',
     datePublished: '2026-12-03',
@@ -928,13 +934,14 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/bigfive-job-seeker-resume-strengths/',
-    lastmod: '2026-12-03',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-28',
   },
   {
     lang: 'ko',
     path: '/blog/extraversion-introversion-careers-bigfive/',
-    lastmod: '2026-12-03',
+    pairPath: '/en/blog/extraversion-introversion-at-work-careers/',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-28',
   },
   {
@@ -963,6 +970,17 @@ const BLOG_POSTS = [
   },
   {
     lang: 'en',
+    path: '/en/blog/extraversion-introversion-at-work-careers/',
+    pairPath: '/blog/extraversion-introversion-careers-bigfive/',
+    lastmod: '2026-12-05',
+    datePublished: '2026-12-05',
+    dateLabel: 'December 5, 2026',
+    kicker: 'Guide',
+    title: 'Introvert or Extravert at Work? What Your Big Five Score Says About Careers',
+    excerpt: 'Extraversion is a score from 0 to 100%, not an E or I label. Learn how to turn your Big Five extraversion score into questions about a job’s people time, communication style, and quiet focus.',
+  },
+  {
+    lang: 'en',
     path: '/en/blog/is-a-free-big-five-test-accurate/',
     lastmod: '2026-11-29',
     datePublished: '2026-11-29',
@@ -974,7 +992,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/ocean-personality-types-explained/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-28',
     dateLabel: 'November 28, 2026',
     kicker: 'Guide',
@@ -984,7 +1002,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/conscientiousness-at-work-job-search/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-27',
     dateLabel: 'November 27, 2026',
     kicker: 'Guide',
@@ -994,7 +1012,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/interpret-big-five-scores/',
-    lastmod: '2026-12-03',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-18',
     dateLabel: 'November 18, 2026',
     kicker: 'Guide',
@@ -1004,7 +1022,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/big-five-personality-test-for-careers/',
-    lastmod: '2026-12-03',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-14',
     dateLabel: 'November 14, 2026',
     kicker: 'Career guide',
@@ -1015,8 +1033,15 @@ const BLOG_POSTS = [
 
 const BLOG_URLS = [
   { loc: SITE + '/blog/', lastmod: '2026-12-03', pair: SITE + '/en/blog/' },
-  ...BLOG_POSTS.map((p) => ({ loc: SITE + p.path, lastmod: p.lastmod })),
-  { loc: SITE + '/en/blog/', lastmod: '2026-11-29', pairKo: SITE + '/blog/' },
+  ...BLOG_POSTS.map((p) => {
+    const u = { loc: SITE + p.path, lastmod: p.lastmod };
+    if (p.pairPath) {
+      u.ko = SITE + (p.lang === 'ko' ? p.path : p.pairPath);
+      u.en = SITE + (p.lang === 'en' ? p.path : p.pairPath);
+    }
+    return u;
+  }),
+  { loc: SITE + '/en/blog/', lastmod: '2026-12-05', pairKo: SITE + '/blog/' },
 ];
 
 function buildSitemap() {
@@ -1036,6 +1061,7 @@ function buildSitemap() {
   ];
   const blogEntries = BLOG_URLS.map((u) => {
     if (u.pair) return { loc: u.loc, lastmod: u.lastmod, ko: u.loc, en: u.pair };
+    if (u.ko && u.en) return { loc: u.loc, lastmod: u.lastmod, ko: u.ko, en: u.en };
     if (u.pairKo) return { loc: u.loc, lastmod: u.lastmod, ko: u.pairKo, en: u.loc };
     return { loc: u.loc, lastmod: u.lastmod };
   });
@@ -1203,7 +1229,8 @@ ${HREFLANG_END}`;
     'href="/en/?start=1&amp;lang=en&amp;src=home_compare"'
   );
   const quizEn = [
-    ['id="progressText">질문 1 / 25<', 'id="progressText">Question 1 / 25<'],
+    ['id="progressText">질문 1–5 / 25<', 'id="progressText">Questions 1–5 / 25<'],
+    ['id="progressPage">1 / 5 페이지<', 'id="progressPage">Page 1 / 5<'],
     ['id="btnPrev" onclick="prevQuestion()">← 이전<', 'id="btnPrev" onclick="prevQuestion()">← Back<'],
     ['id="btnNext" onclick="nextQuestion()">다음 →<', 'id="btnNext" onclick="nextQuestion()">Next →<'],
     ['id="loadTitle">항로 분석 중...<', 'id="loadTitle">Charting your course…<'],
@@ -1263,7 +1290,8 @@ function buildEsHome() {
     'href="/es/?start=1&amp;lang=es&amp;src=home_compare"'
   );
   const quizEs = [
-    ['id="progressText">질문 1 / 25<', 'id="progressText">Pregunta 1 / 25<'],
+    ['id="progressText">질문 1–5 / 25<', 'id="progressText">Preguntas 1–5 / 25<'],
+    ['id="progressPage">1 / 5 페이지<', 'id="progressPage">Página 1 / 5<'],
     ['id="btnPrev" onclick="prevQuestion()">← 이전<', 'id="btnPrev" onclick="prevQuestion()">← Atrás<'],
     ['id="btnNext" onclick="nextQuestion()">다음 →<', 'id="btnNext" onclick="nextQuestion()">Siguiente →<'],
     ['id="loadTitle">항로 분석 중...<', 'id="loadTitle">Trazando tu rumbo…<'],
