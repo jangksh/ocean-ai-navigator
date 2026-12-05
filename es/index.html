@@ -1584,6 +1584,8 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 .sub-msg { font-size: 14px; line-height: 1.6; margin-top: 10px; }
 .sub-msg.ok { color: #1B7F4B; font-weight: 600; }
 .sub-msg.err { color: #C92A2A; }
+.sub-resend { margin-top: 6px; font-weight: 400; font-size: 13px; }
+.sub-resend a { color: inherit; text-decoration: underline; }
 /* ── 유료 전체 PDF 리포트 CTA 카드 ── */
 .report-cta-card {
   background: linear-gradient(135deg, #F5F3FF 0%, #FFFFFF 100%); border: 1.5px solid #D0BFFF;
@@ -5124,14 +5126,12 @@ function subscribeCardHTML(code, typeName) {
   }, 0);
   if (subDone()) {
     const doneMsg = saveOn
-      ? L('✅ 이 기기에서 이미 결과 저장 메일을 신청했습니다.', '✅ You already requested your saved result link on this device.', '✅ Ya solicitaste el enlace de tu resultado en este dispositivo.')
-      : L('✅ 이 기기에서 이미 신청 완료되었습니다.', '✅ You\'re already subscribed on this device.', '✅ En este dispositivo ya estás suscrito.');
-    const resetLabel = saveOn
-      ? L('다른 이메일로 다시 보내기', 'Send to a different email', 'Enviar a otro correo')
-      : L('다른 이메일로 다시 신청', 'Use a different email', 'Usar otro correo');
+      ? L('확인 메일을 이미 보냈어요. 메일함(스팸함 포함)에서 확인 버튼을 눌러야 결과 링크가 저장돼요.', 'We already sent you a confirmation email. Open it (check spam too) and click confirm to save your result link.', 'Ya te enviamos el correo de confirmación. Ábrelo (revisa también spam) y haz clic en confirmar para guardar el enlace.')
+      : L('확인 메일을 이미 보냈어요. 메일함(스팸함 포함)에서 확인 버튼을 눌러야 시작돼요.', 'We already sent you a confirmation email. Open it (check spam too) and click confirm to start.', 'Ya te enviamos el correo de confirmación. Ábrelo (revisa también spam) y haz clic en confirmar para empezar.');
+    const otherLabel = L('다른 이메일로 다시 보내기', 'Use a different email', 'Usar otro correo');
     return `<div class="sub-card fade-up-d2" id="subCard" data-offer="${saveOn ? 'save_result' : 'guide'}"><div class="sub-title">${title}</div>
       <div class="sub-msg ok">${doneMsg}</div>
-      <div class="sub-fine"><a href="#" onclick="subReset();return false">${resetLabel}</a></div></div>`;
+      <div class="sub-fine"><a href="#" onclick="subResend();return false">${subResendLabel()}</a> · <a href="#" onclick="subReset();return false">${otherLabel}</a></div></div>`;
   }
   return `<div class="sub-card fade-up-d2" id="subCard" data-offer="${saveOn ? 'save_result' : 'guide'}">
     <div class="sub-title">${title}</div>
@@ -5189,6 +5189,23 @@ function reportCtaCardHTML(code, typeName) {
     <div class="report-cta-note">${note}</div>
   </div>`;
 }
+function subResendLabel() { return L('메일이 안 왔나요? 다시 받기', 'Didn\'t get it? Resend the email', '¿No te llegó? Reenviar el correo'); }
+// '다시 받기': 완료 표시를 지우고 같은 자리에서 폼을 다시 연다(입력한 이메일은 그대로). 서버는 10분이 지나면 같은 확인 링크로 다시 보낸다.
+function subResend() {
+  try { localStorage.removeItem('ocean_sub'); } catch (e) {}
+  track('subscribe_resend_click', Object.assign({ persona_code: window._shareData && window._shareData.code }, jobParams()));
+  const card = document.getElementById('subCard'), f = card && card.querySelector('.sub-form'), msg = document.getElementById('subMsg');
+  if (!f) { subReset(); return; }
+  f.style.display = '';
+  const b = f.querySelector('button'); if (b) b.disabled = false;
+  const i = f.querySelector('input[type=email]'); if (i) i.focus();
+  if (msg) {
+    msg.className = 'sub-msg';
+    msg.textContent = L('같은 이메일을 다시 입력하고 보내 주세요. 먼저 받은 메일의 링크도 계속 쓸 수 있어요. (직전 발송 후 10분 안에는 다시 보내지 않아요. 스팸함도 확인해 주세요.)',
+                        'Enter the same email and send again. The link in the earlier email still works. (We can\'t resend within 10 minutes of the last one. Please check spam too.)',
+                        'Escribe el mismo correo y envía de nuevo. El enlace del correo anterior sigue funcionando. (No reenviamos antes de 10 minutos del último envío. Revisa también spam.)');
+  }
+}
 function subReset() { try { localStorage.removeItem('ocean_sub'); } catch (e) {} if (window._lastScores) renderResults(window._lastScores); }
 async function submitSubscribe(ev) {
   ev.preventDefault();
@@ -5214,13 +5231,19 @@ async function submitSubscribe(ev) {
     f.style.display = 'none';
     msg.classList.add('ok');
     const okMsg = saveOn
-      ? L('✅ 확인 메일을 보내드렸어요! 받은편지함(스팸함 포함)에서 메일을 열어 확인 버튼을 누르면 내 결과 링크가 저장됩니다.',
-          '✅ Sent! Check your inbox (and spam) and click confirm to save your result link.',
-          '✅ ¡Enviado! Revisa tu bandeja (y spam) y haz clic en confirmar para guardar el enlace de tu resultado.')
-      : L('✅ 신청 완료! 확인 메일을 보내드렸어요. 받은편지함(스팸함 포함)을 확인한 뒤, 링크를 눌러 구독을 완료해 주세요.',
-          '✅ You\'re subscribed! We sent a confirmation email. Check your inbox (and spam) and click the link to confirm.',
-          '✅ ¡Listo, estás suscrito! Te enviamos un correo de confirmación. Revisa tu bandeja (y el spam) y haz clic en el enlace para confirmar.');
+      ? L('거의 다 됐어요! 메일함(스팸함 포함)에서 확인 버튼을 눌러야 내 결과 링크가 저장돼요.',
+          'Almost done! Open the email we just sent (check spam too) and click the confirm button to save your result link.',
+          '¡Casi listo! Abre el correo que te enviamos (revisa también spam) y haz clic en el botón de confirmar para guardar el enlace de tu resultado.')
+      : L('거의 다 됐어요! 메일함(스팸함 포함)에서 확인 버튼을 눌러야 시작돼요.',
+          'Almost done! Open the email we just sent (check spam too) and click the confirm button to start your guide.',
+          '¡Casi listo! Abre el correo que te enviamos (revisa también spam) y haz clic en el botón de confirmar para empezar.');
     msg.textContent = isPreview ? L('(미리보기) 실제 전송은 하지 않았습니다.', '(Preview) Nothing was sent.', '(Vista previa) No se envió nada.') : okMsg;
+    if (!isPreview) {
+      const rs = document.createElement('div');
+      rs.className = 'sub-resend';
+      rs.innerHTML = '<a href="#" onclick="subResend();return false">' + subResendLabel() + '</a>';
+      msg.appendChild(rs);
+    }
   } catch (e) {
     track('subscribe_error', p);
     if (saveOn) track('save_result_error', p);
