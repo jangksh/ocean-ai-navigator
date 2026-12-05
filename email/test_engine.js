@@ -4,15 +4,16 @@ const content = require('./content.json');
 
 // ── Apps Script 서비스 가짜 구현 ──
 let rows = [], sent = [], props = {};
-const fakeRange = (r0, c0, nr) => ({
-  getValues: () => rows.slice(r0 - 1, r0 - 1 + nr).map(r => r.slice()),
+const fakeRange = (r0, c0, nr, nc) => ({
+  getValues: () => rows.slice(r0 - 1, r0 - 1 + nr).map(r => nc ? r.slice(c0 - 1, c0 - 1 + nc) : r.slice()),
   setValue: v => { rows[r0 - 1][c0 - 1] = v; },
   setNumberFormat: () => {},
+  setValues: vs => { vs.forEach((v, i) => { rows[r0 - 1 + i][c0 - 1] = v[0]; }); },
 });
 const sheet = {
   getLastRow: () => rows.length, getMaxRows: () => 1000,
   appendRow: r => rows.push(r),
-  getRange: (r, c, nr, nc) => (nr ? fakeRange(r, c, nr) : fakeRange(r, c, 1)),
+  getRange: (r, c, nr, nc) => (nr ? fakeRange(r, c, nr, nc) : fakeRange(r, c, 1)),
 };
 const ctx = {
   console, Date, JSON, Math, String, Number, RegExp, Object, Array,
@@ -25,7 +26,7 @@ const ctx = {
   ContentService: { createTextOutput: s => ({ text: s }) },
   HtmlService: { createHtmlOutput: h => ({ html: h, setTitle() { return this; } }) },
   MailApp: { sendEmail: (to, subject, text, o) => sent.push({ to, subject, text, html: o.htmlBody }), getRemainingDailyQuota: () => 100 },
-  PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] }) },
+  PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k], setProperty: (k, v) => { props[k] = v; } }) },
   Session: { getEffectiveUser: () => ({ getEmail: () => 'me@example.com' }) },
 };
 vm.createContext(ctx);
@@ -81,7 +82,7 @@ post({ email: 'A@Example.com', code: '01101', job: '4', lang: 'ko' });
 assert.strictEqual(rows.length, 2); assert.strictEqual(rows[1][3], 'pending'); assert.strictEqual(rows[1][1], 'a@example.com'); assert.strictEqual(rows[1][5], '04');
 assert.strictEqual(sent.length, 1); assert.ok(sent[0].subject.includes('확인'));
 const token = rows[1][2];
-post({ email: 'a@example.com', code: '01101', lang: 'ko' });                   // 24시간 안 재신청 → 무시
+post({ email: 'a@example.com', code: '01101', lang: 'ko' });                   // 10분 안 재신청 → 무시
 assert.strictEqual(sent.length, 1);
 post({ email: 'bot@example.com', code: '01101', lang: 'en', company: 'x' });   // 허니팟
 post({ email: 'not-an-email', code: '01101' }); post({ email: 'b@example.com', code: '999' });
@@ -110,6 +111,32 @@ assert.strictEqual(rows[1][10], 'youtube|shorts|tc04_w1|e01_11010');
 post({ email: 'u2@example.com', code: '11010', lang: 'en', utm: '<script>' });
 assert.strictEqual(rows[2][10], '');
 console.log('utm recorded / unsafe utm dropped OK');
+
+// 4c) 확인 메일 다시 받기: 10분 지나면 같은 토큰으로 재발송, 이전 링크도 유효, 만료는 30일
+rows = []; sent = [];
+post({ email: 'r@example.com', code: '01101', job: '5', lang: 'es' });
+const tokR = rows[1][2];
+post({ email: 'r@example.com', code: '01101', job: '5', lang: 'es' }); assert.strictEqual(sent.length, 1);   // 바로 다시 → 무시
+rows[1][0] = new Date(Date.now() - 11 * 60e3);
+post({ email: 'r@example.com', code: '01101', job: '5', lang: 'es' });
+assert.strictEqual(sent.length, 2); assert.strictEqual(rows.length, 2); assert.strictEqual(rows[1][2], tokR);   // 같은 토큰
+assert.ok(sent[1].html.includes(tokR) && sent[0].html.includes(tokR));
+assert.ok(Date.now() - new Date(rows[1][0]).getTime() < 5000);                                              // 유효기간 다시 시작
+rows[1][0] = new Date(Date.now() - 20 * D);                                                                  // 14일 넘었지만 30일 안 → 아직 유효
+run('doGet({parameter:{a:"confirm",t:"' + tokR + '"}})'); assert.strictEqual(rows[1][3], 'active');
+rows = []; sent = [];
+post({ email: 'x30@example.com', code: '01101', lang: 'en' });
+rows[1][0] = new Date(Date.now() - 31 * D);
+const pageOld = run('doGet({parameter:{a:"confirm",t:"' + rows[1][2] + '"}})'); assert.strictEqual(rows[1][3], 'pending'); // 31일 → 만료
+post({ email: 'x30@example.com', code: '01101', lang: 'en' }); assert.strictEqual(sent.length, 2);              // 다시 신청하면 살아남
+console.log('resend with same token / 30-day expiry OK');
+
+// 4d) 시트 서식: 앞자리 0이 사라진 code·job 복원, 한 번만 실행
+rows = [['created_at', 'email', 'token', 'status', 'code', 'job', 'lang', 'confirmed_at', 'sent_count', 'last_sent_at', 'utm'], [new Date(), 'f@example.com', 'a'.repeat(32), 'pending', 1101, 5, 'es', '', 0, '', '']];
+props = {};
+run('fixFormats_(sheet_())');
+assert.strictEqual(rows[1][4], '01101'); assert.strictEqual(rows[1][5], '05'); assert.strictEqual(props.FORMATS_V2, '1');
+console.log('sheet code/job formats repaired OK');
 
 // 4b) 한도 부족 시 신규 신청 보류
 rows = []; sent = [];
