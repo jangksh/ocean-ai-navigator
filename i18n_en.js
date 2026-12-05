@@ -102,7 +102,7 @@ window.EN = {
     prev: '← Back', next: 'Next →', seeResult: 'See my result ✨',
     loadTitle: 'Charting your course…', loadSub: 'OCEAN Navigator is exploring your personality',
     ls: ['Measuring 5 OCEAN dimensions', 'Plotting your course & generating persona', 'Matching AI tools', 'Completing your navigation chart'],
-    done: 'AI-OCEAN analysis complete', radar: 'My OCEAN radar', insight: 'Your personality report',
+    done: 'OCEAN AI Navigator analysis complete', radar: 'My OCEAN radar', insight: 'Your personality report',
     profile: 'My OCEAN strength profile', strengthBadge: 'Strength', growBadge: 'Grow',
     strengths: 'Key strengths', growth: 'Areas to grow',
     shareTitle: 'Compare your OCEAN with a friend', shareSub: 'When they finish the free test — about 3 min — you both get a side-by-side profile.',
@@ -143,7 +143,7 @@ window.EN = {
     clipFail: 'Copy failed — please allow clipboard permission in your browser settings.',
     linkCopied: '🔗 Link copied! Paste it into your chat.', shareFail: 'Share failed — please copy the link manually: ',
     tiktokCopied: '🎵 Text copied! Open TikTok, start a post and paste it.',
-    shareHead: '🌊 AI-OCEAN personality result!', typeWord: 'type',
+    shareHead: '🌊 OCEAN AI Navigator personality result!', typeWord: 'type',
     openness: 'Openness', conscientiousness: 'Conscientiousness', extraversion: 'Extraversion', agreeableness: 'Agreeableness', stability: 'Stability',
     tags: '#AIPersonality #OCEANTest #BigFive #MyAIPrescription'
   }

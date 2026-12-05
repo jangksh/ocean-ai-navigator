@@ -212,9 +212,9 @@ def draw_card(meta: dict, lang: str) -> Image.Image:
 
     # Wordmark
     f_word = font(FONT_BLACK, 28)
-    draw.text((80, 72), "AI-OCEAN", font=f_word, fill=BRAND)
+    draw.text((80, 72), "OCEAN AI Navigator", font=f_word, fill=BRAND)
     f_sub = font(FONT_MED, 16)
-    sub_x = 80 + draw.textlength("AI-OCEAN", font=f_word) + 14
+    sub_x = 80 + draw.textlength("OCEAN AI Navigator", font=f_word) + 14
     draw.text((sub_x, 82), copy["wordmark_sub"], font=f_sub, fill=SUB)
 
     # Type code pill
