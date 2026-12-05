@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * AI-OCEAN — 유형별 정적 페이지 생성기
+ * OCEAN AI Navigator — 유형별 정적 페이지 생성기
  *
  * 실행:  node build_type_pages.js
  *
@@ -26,12 +26,13 @@ const ROOT = __dirname;
 const SITE = 'https://thepersonalityai.com';
 const GA_ID = 'G-180ERLEMSE';
 const TODAY = new Date().toISOString().slice(0, 10);
+const TYPE_UPDATED = { ko: '2026-12-03', en: '2026-12-03', es: '2026-12-03' };
+const HOME_UPDATED = '2026-12-03';
+const PRIVACY_UPDATED = '2026-11-19';
 
-// 데이터의 직업군 내용이 사이트에 표시되는 직업군 이름과 맞지 않아 공개 페이지에서는 제외한다.
-//  06: 데이터는 '건설/채굴' 내용인데 퀴즈 화면의 6번 직업군은 'IT 개발/데이터/AI'
-//  14: v2는 대부분 '1인 창업/프리랜서'인데 일부(14_11111, 14_01001)와 직업군 페르소나는 '설치/정비/수리' 내용
-// 데이터가 정리되면 이 목록에서 빼면 된다.
-const EXCLUDED_JOB_GROUPS = new Set(['06', '14']);
+// 공개 유형 페이지에서 빼 둘 직업군. 지금은 없음.
+// 06(IT 개발/데이터/AI)과 14(1인 창업/프리랜서)는 PR #24 한국어 문구 반영 후 다시 넣었다.
+const EXCLUDED_JOB_GROUPS = new Set();
 
 // ───────────────────────── 데이터 로드 ─────────────────────────
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -111,8 +112,7 @@ const startPath = (lang) => lang === 'en' ? '/en/?start=1' : lang === 'es' ? '/e
 
 function startHref(lang, utm = {}) {
   // ?lang=ko|en|es is an explicit language choice: i18n_router.js saves it to
-  // ocean_lang, and the home language chooser (shouldShowLangChooser) stays hidden.
-  // The URL path alone does not suppress the popup for first-time visitors.
+  // ocean_lang, and the home language-mismatch banner will not offer a switch.
   const parts = [['lang', lang], ...Object.entries(utm)]
     .filter(([, v]) => v)
     .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`);
@@ -121,6 +121,12 @@ function startHref(lang, utm = {}) {
 
 function typeStartHref(lang, content) {
   return startHref(lang, { utm_source: 'type', utm_medium: 'page', utm_content: content });
+}
+
+// Internal compare-entry links. Use src=, never ref= — ref is reserved for
+// friend-compare score payloads and would misfire referral_land.
+function compareEntryHref(lang) {
+  return startHref(lang, { src: 'type_compare' });
 }
 
 function startCtaBox(lang, pageType, href) {
@@ -366,12 +372,24 @@ h3{font-size:18px;margin:0 0 4px}
 .cta-top{background:linear-gradient(135deg,#EEF1FF,#F3F0FF);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta-top p{margin:0;font-weight:700;font-size:15.5px;line-height:1.45;color:var(--text);flex:1 1 200px}
 .cta-top .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
+.compare-entry-box{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-align:center}
+.compare-entry-box a{font-size:15px;font-weight:600;color:var(--brand2);text-decoration:underline;text-underline-offset:3px;line-height:1.55}
+.compare-entry-box a:hover{color:var(--brand)}
 .near{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .near li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .near a{font-weight:800;text-decoration:none}.near span{display:block;font-size:14px;color:var(--sub)}
 .all{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .all a,.all .cur{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;text-decoration:none;color:var(--text)}
 .all a:hover{border-color:var(--brand)}.all .cur{background:#EEF1FF;border-color:var(--brand);color:var(--brand2)}
+.updated-meta{margin:-10px auto 16px;font-size:12.5px;color:var(--sub)}
+.faq-list{display:grid;gap:12px}
+.faq-list h3{font-size:16.5px;margin:0 0 6px}
+.faq-list p{margin:0;font-size:15px;color:var(--sub)}
+.evidence-box{margin-top:16px}
+.evidence-box h3{font-size:15.5px;margin:0 0 6px}
+.evidence-box p{margin:0 0 8px;font-size:14px;color:var(--sub)}
+.evidence-box ul{margin:0;padding-left:1.25em;font-size:13.5px;color:var(--sub)}
+.evidence-box li{margin:0 0 4px}
 footer{max-width:880px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:var(--sub)}
 @media(max-width:560px){.hero{padding:28px 18px}.card{padding:18px}.site-header .in{padding:12px 16px}.site-header nav a,.site-header nav .lang-switch{margin-left:10px}.cta-top{padding:14px;text-align:center;justify-content:center}.cta-top p{flex-basis:100%}.cta-top .btn{width:100%;text-align:center;white-space:normal}}
 `;
@@ -539,8 +557,8 @@ function pageFor(code, lang) {
   const title = isEs
     ? `${nameEs} | Test gratuito de 25 preguntas`
     : isEn
-      ? `${nameEn} | Free 25-question test - AI-OCEAN`
-      : `${nameKo} 유형 | 무료 25문항 3분 테스트 - AI-OCEAN`;
+      ? `${nameEn} | Free 25-question test | OCEAN AI Navigator`
+      : `${nameKo} 유형 | 무료 25문항 3분 테스트 | OCEAN AI Navigator`;
   const desc = isEs
     ? `${stripEnd(lead)}. Haz el test gratuito de 25 preguntas (unos 3 minutos).`
     : isEn
@@ -548,10 +566,10 @@ function pageFor(code, lang) {
       : `${stripEnd(m.summary)}. 무료 25문항, 약 3분이면 내 유형과 어울리는 AI를 알 수 있어요.`;
   // Facebook/Twitter preview (keep <title> SEO-oriented; og:title is written for the share card)
   const ogTitle = isEs
-    ? `${emoji} Soy «${nameEs}» | Mi resultado AI-OCEAN`
+    ? `${emoji} Soy «${nameEs}» | Mi resultado OCEAN AI Navigator`
     : isEn
-      ? `${emoji} I'm ${nameEn} | My AI-OCEAN result`
-      : `${emoji} 나는 ‘${nameKo}’ 유형이에요 | AI-OCEAN`;
+      ? `${emoji} I'm ${nameEn} | My OCEAN AI Navigator result`
+      : `${emoji} 나는 ‘${nameKo}’ 유형이에요 | OCEAN AI Navigator`;
   const ogDesc = isEs
     ? `${stripEnd(lead)}. Haz el test gratuito (25 preguntas, unos 3 minutos) y descubre tu tipo y la IA que mejor te va.`
     : isEn
@@ -563,10 +581,10 @@ function pageFor(code, lang) {
       ? `${SITE}/og/types/${code}.en.png`
       : `${SITE}/og/types/${code}.png`;
   const ogAlt = isEs
-    ? `Resultado AI-OCEAN: ${nameEs} (OCEAN ${code})`
+    ? `Resultado OCEAN AI Navigator: ${nameEs} (OCEAN ${code})`
     : isEn
-      ? `AI-OCEAN result: ${nameEn} (OCEAN ${code})`
-      : `AI-OCEAN 결과: ${nameKo} (OCEAN ${code})`;
+      ? `OCEAN AI Navigator result: ${nameEn} (OCEAN ${code})`
+      : `OCEAN AI Navigator 결과: ${nameKo} (OCEAN ${code})`;
   const url = typeUrl(code, lang);
   const koUrl = typeUrl(code, 'ko');
   const enUrl = typeUrl(code, 'en');
@@ -647,7 +665,14 @@ function pageFor(code, lang) {
   const hrefHero = typeStartHref(lang, 'hero');
   const hrefTop = typeStartHref(lang, 'top');
   const hrefBottom = typeStartHref(lang, 'bottom');
+  const hrefCompareEntry = compareEntryHref(lang);
   const topCta = startCtaBox(lang, 'type', hrefTop);
+  const compareEntryBox = isEs ? '' : `
+  <aside class="compare-entry-box">
+    <a href="${hrefCompareEntry}" data-compare-entry="type">${isEn
+      ? 'Curious where your friend lands? Both take the test, then compare.'
+      : '이 유형, 친구는 어떨까? 둘 다 테스트하고 비교해 보세요'}</a>
+  </aside>`;
   const ogLocale = isEs ? 'es_419' : isEn ? 'en_US' : 'ko_KR';
   const ogAlts = (isEs ? ['en_US', 'ko_KR'] : isEn ? ['ko_KR', 'es_419'] : ['en_US', 'es_419'])
     .map((c) => `<meta property="og:locale:alternate" content="${c}">`).join('\n');
@@ -686,20 +711,135 @@ function pageFor(code, lang) {
   const h2Near = isEs ? 'Tipos vecinos (cambia una sola dimensión)' : isEn ? 'Neighbor types (one dimension flipped)' : '한 차원만 다른 이웃 유형';
   const h2All = isEs ? 'Los 32 tipos OCEAN' : isEn ? 'All 32 OCEAN types' : 'OCEAN 32가지 유형 전체';
   const footer = isEs
-    ? `Esta página sugiere herramientas de IA a partir del modelo Big Five (OCEAN). No es un diagnóstico psicológico. · <a href="${logoHref}">Inicio AI-OCEAN</a> · ${contactMailto('es')}`
+    ? `Esta página sugiere herramientas de IA a partir del modelo Big Five (OCEAN). No es un diagnóstico psicológico. · <a href="${logoHref}">Inicio OCEAN AI Navigator</a> · ${contactMailto('es')}`
     : isEn
-      ? `This page suggests AI tools from the Big Five (OCEAN) model. It is not a psychological diagnosis. · <a href="${logoHref}">AI-OCEAN home</a> · ${contactMailto('en')}`
-      : `이 페이지는 Big Five(OCEAN) 성향 모델을 바탕으로 AI 도구를 제안하는 참고 자료이며, 심리 진단이 아닙니다. · <a href="${logoHref}">AI-OCEAN 홈</a> · ${contactMailto('ko')}`;
+      ? `This page suggests AI tools from the Big Five (OCEAN) model. It is not a psychological diagnosis. · <a href="${logoHref}">OCEAN AI Navigator home</a> · ${contactMailto('en')}`
+      : `이 페이지는 Big Five(OCEAN) 성향 모델을 바탕으로 AI 도구를 제안하는 참고 자료이며, 심리 진단이 아닙니다. · <a href="${logoHref}">OCEAN AI Navigator 홈</a> · ${contactMailto('ko')}`;
   const aliasLine = alias ? `<p class="alias">메인 화면 카드 이름: ‘${esc(alias)}’</p>` : '';
 
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'AI-OCEAN', item: homeUrl(lang) },
+      { '@type': 'ListItem', position: 1, name: 'OCEAN AI Navigator', item: homeUrl(lang) },
       { '@type': 'ListItem', position: 2, name: `${name} (${code})`, item: url },
     ],
   };
+  const typeUpdated = TYPE_UPDATED[lang] || TYPE_UPDATED.ko;
+  const updatedLabel = isEs ? 'Última actualización' : isEn ? 'Last updated' : '최종 업데이트';
+
+  const lcFirst = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  const enFaqs = [
+    {
+      q: `What is the ${String(name).replace(/^The\s+/i, '')} (${code}) type like?`,
+      a: `The short version: “${stripEnd(lead)}.” Here is how the Big Five (OCEAN) pattern breaks down. ${structureLine} Two people with the same five-digit code can still work differently, because the exact percentage on each dimension matters.`,
+    },
+    {
+      q: 'What is this test based on, and how accurate is it?',
+      a: 'It is built on the Big Five (OCEAN) five-factor model, which is widely used in personality psychology. The 25 questions draw on the IPIP (International Personality Item Pool), a public item bank used in academic research. It is a short screener for self-reflection and AI guidance, not a medical or psychological diagnosis.',
+    },
+    {
+      q: 'Is the test free, and how long does it take?',
+      a: 'Yes. It is free, with no sign-up or payment. There are 25 questions and it usually takes about 3 minutes. At the end you choose your job group and see your OCEAN scores and tailored AI recommendations right away.',
+    },
+    {
+      q: 'How is the Big Five (OCEAN) different from MBTI?',
+      a: `MBTI sorts people into 16 either/or types. The Big Five instead scores five dimensions (Openness, Conscientiousness, Extraversion, Agreeableness and Emotional Stability), each on a continuous 0–100% scale. The ${code} code on this page only summarizes which side of 50% each dimension falls on; your actual result also shows the detailed percentage for each one.`,
+    },
+  ];
+  const esFaqs = [
+    {
+      q: `¿Cómo es el tipo ${bareName} (${code})?`,
+      a: `En pocas palabras: «${stripEnd(lead)}.» Así se reparte su patrón en el modelo Big Five (OCEAN). ${structureLine} Dos personas con el mismo código de cinco dígitos pueden trabajar de forma distinta, porque lo que cuenta es el porcentaje exacto de cada dimensión.`,
+    },
+    {
+      q: '¿En qué se basa este test y qué tan preciso es?',
+      a: 'Se basa en el modelo Big Five (cinco factores, OCEAN), muy usado en psicología de la personalidad. Las 25 preguntas se apoyan en el IPIP (International Personality Item Pool), un repositorio público de ítems empleado en investigación académica. Es un cuestionario breve para la reflexión personal y la orientación sobre IA, no un diagnóstico médico ni psicológico.',
+    },
+    {
+      q: '¿El test es gratis? ¿Cuánto tarda?',
+      a: 'Sí, es gratis y no necesitas registrarte ni pagar. Tiene 25 preguntas y suele llevar unos 3 minutos. Al final eliges tu área profesional y ves enseguida tus puntajes OCEAN y recomendaciones de IA a tu medida.',
+    },
+    {
+      q: '¿En qué se diferencian el MBTI y el Big Five (OCEAN)?',
+      a: `El MBTI clasifica a las personas en 16 tipos de «uno u otro». El Big Five, en cambio, mide cinco dimensiones (Apertura, Responsabilidad, Extraversión, Amabilidad y Estabilidad emocional), cada una en una escala continua de 0 a 100%. El código ${code} de esta página solo resume de qué lado del 50% queda cada dimensión; en tu resultado real también verás el porcentaje detallado de cada una.`,
+    },
+  ];
+  const faqH2 = isEs ? `Preguntas frecuentes sobre ${lcFirst(name)}` : isEn ? `Frequently asked questions about ${name}` : `${nameKo} 자주 묻는 질문`;
+  const evidence = isEs
+    ? {
+        h: 'Fuentes y referencias',
+        p: 'La estructura de esta página se apoya en el modelo de cinco factores de la personalidad (Big Five / OCEAN). No es un diagnóstico médico ni clínico; sirve para conocerte mejor y orientar el uso de la IA.',
+        ipip: 'repositorio público de ítems para medir la personalidad, de uso académico',
+        costa: 'NEO-PI-R y el modelo de cinco factores',
+      }
+    : isEn
+      ? {
+          h: 'Evidence and references',
+          p: 'The structure of this page draws on the five-factor model of personality (Big Five / OCEAN). It is not a medical or clinical diagnosis; it is meant for self-understanding and as a guide to using AI.',
+          ipip: 'a public item bank for personality measurement, used in academic research',
+          costa: 'the NEO-PI-R and the five-factor model',
+        }
+      : {
+          h: '근거 및 참고 문헌',
+          p: '본 페이지의 성향 구조는 심리학의 5요인 모델(Big Five / OCEAN)을 참고해 설계했습니다. 의학적·임상적 진단이 아니며 자기 이해와 AI 활용 참고용입니다.',
+          ipip: '학술 연구용 공개 성격 측정 문항 저장소',
+          costa: 'NEO-PI-R 및 5요인 모델',
+        };
+
+  let faqSectionHtml = '';
+  let faqLdTag = '';
+  {
+    const koFaqs = isEs ? esFaqs : isEn ? enFaqs : [
+      {
+        q: `${nameKo}(${code}) 유형은 어떤 성향인가요?`,
+        a: `${nameKo}(${code})는 ‘${String(lead).replace(/[.。]+$/, "")}’ 특징을 보이는 유형으로, Big Five(OCEAN) 기준으로 ${structureLine} 같은 5자리 코드라도 각 차원 점수(%)의 높낮이에 따라 실제 일하는 방식은 조금씩 달라집니다.`,
+      },
+      {
+        q: '이 검사는 어떤 근거를 바탕으로 하며 얼마나 정확한가요?',
+        a: '현대 성격심리학에서 널리 검증된 Big Five(5요인) 모델을 바탕으로, 학술 연구에 쓰이는 공개 문항 저장소 IPIP(International Personality Item Pool) 프레임워크를 참조해 한국어 25문항으로 구성했습니다. 다만 본 검사는 의학적·심리적 진단이 아니라 성향 경향과 AI 도구 활용 방향을 살펴보는 참고용 검사입니다.',
+      },
+      {
+        q: '테스트는 무료인가요? 소요 시간은 얼마나 걸리나요?',
+        a: '네, 회원가입이나 결제 없이 무료로 이용할 수 있습니다. 총 25문항으로 이루어져 있어 보통 약 3분이면 완료되며, 마지막에 직업군을 선택하면 내 OCEAN 점수와 맞춤 AI 추천을 바로 확인할 수 있습니다.',
+      },
+      {
+        q: 'MBTI와 OCEAN(빅파이브) 유형은 무엇이 다른가요?',
+        a: `MBTI가 성향을 양자택일형 16가지 유형으로 분류한다면, 빅파이브(OCEAN)는 개방성(O)·성실성(C)·외향성(E)·친화성(A)·정서안정성(N) 다섯 가지 차원을 각각 연속 점수(0~100%)로 측정합니다. 이 페이지의 ${code} 코드는 50% 기준을 요약한 안내표이며, 실제 검사 결과에서는 각 차원의 세부 퍼센트를 함께 확인할 수 있습니다.`,
+      },
+    ];
+    const faqLd = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: koFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    };
+    faqLdTag = `\n<script type="application/ld+json">${JSON.stringify(faqLd)}</script>`;
+    const faqCards = koFaqs.map((item) => `
+      <article class="card">
+        <h3>${esc(item.q)}</h3>
+        <p>${esc(item.a)}</p>
+      </article>`).join('');
+    faqSectionHtml = `
+  <section aria-labelledby="type-faq-h">
+    <h2 id="type-faq-h">${esc(faqH2)}</h2>
+    <div class="faq-list">${faqCards}
+    </div>
+    <aside class="card evidence-box">
+      <h3>${evidence.h}</h3>
+      <p>${evidence.p}</p>
+      <ul>
+        <li><a href="https://ipip.ori.org/" target="_blank" rel="noopener noreferrer">IPIP (International Personality Item Pool)</a> — ${evidence.ipip}</li>
+        <li><a href="https://eric.ed.gov/?id=EJ495688" target="_blank" rel="noopener noreferrer">Goldberg, L. R. (1992)</a>, “The development of markers for the Big-Five factor structure,” <em>Psychological Assessment</em>, 4(1), 26–42</li>
+        <li><a href="https://doi.org/10.1016/0191-8869(92)90236-I" target="_blank" rel="noopener noreferrer">Costa, P. T. Jr., &amp; McCrae, R. R. (1992)</a>, “Four ways five factors are basic,” <em>Personality and Individual Differences</em>, 13(6), 653–665 (${evidence.costa})</li>
+      </ul>
+    </aside>
+  </section>
+`;
+  }
 
   return `<!DOCTYPE html>
 <html lang="${htmlLang}">
@@ -721,7 +861,7 @@ ${hreflangTags(koUrl, enUrl, esUrl)}
 <meta property="og:type" content="article">
 <meta property="og:locale" content="${ogLocale}">
 ${ogAlts}
-<meta property="og:site_name" content="AI-OCEAN">
+<meta property="og:site_name" content="OCEAN AI Navigator">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(ogTitle)}">
 <meta property="og:description" content="${esc(ogDesc)}">
@@ -741,11 +881,11 @@ ${ogAlts}
 <link rel="stylesheet" href="${fontLink}">
 <script src="/i18n_router.js"></script>
 <script src="/cta_track.js" defer></script>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>${faqLdTag}
 <style>${CSS}</style>
 </head>
 <body>
-<header class="site-header"><div class="in"><a class="logo" href="${logoHref}">AI-OCEAN</a><nav><a href="${logoHref}">${navHome}</a><a href="${blogHref}">${blogLabel}</a><a href="${hrefHeader}">${navStart}</a>${langSwitch}</nav></div></header>
+<header class="site-header"><div class="in"><a class="logo" href="${logoHref}">OCEAN AI Navigator</a><nav><a href="${logoHref}">${navHome}</a><a href="${blogHref}">${blogLabel}</a><a href="${hrefHeader}">${navStart}</a>${langSwitch}</nav></div></header>
 <main>
   <nav class="crumbs" aria-label="breadcrumb"><a href="${logoHref}">${crumbHome}</a> › ${crumbTypes} › ${esc(name)}</nav>
 
@@ -754,6 +894,7 @@ ${ogAlts}
     <p class="eyebrow">OCEAN ${code} · ${esc(isEs ? nameEn : isEn ? nameKo : nameEn)}</p>
     <h1>${esc(name)}</h1>
     <p class="lead">${esc(lead)}</p>
+    <p class="updated-meta">${updatedLabel}: <time datetime="${typeUpdated}">${typeUpdated}</time></p>
     <div class="pills">${pills}</div>
     <a class="btn" href="${hrefHero}">${heroBtn}</a>
   </div>
@@ -782,7 +923,7 @@ ${ogAlts}
     <div class="jobs">${jobCards}
     </div>
   </section>
-
+${faqSectionHtml}
   <div class="cta">
     <h2 style="margin-bottom:6px">${ctaH}</h2>
     <p>${ctaP}</p>
@@ -798,7 +939,7 @@ ${ogAlts}
     <h2>${h2All}</h2>
     <ul class="all">${all}</ul>
   </section>
-</main>
+${compareEntryBox}</main>
 <footer>${footer}</footer>
 </body>
 </html>
@@ -827,26 +968,110 @@ function buildTypePages() {
 const BLOG_POSTS = [
   {
     lang: 'ko',
+    path: '/blog/ocean-test/',
+    lastmod: '2026-12-04',
+    datePublished: '2026-12-04',
+  },
+  {
+    lang: 'ko',
+    path: '/blog/bigfive-job-aptitude-test-3min/',
+    lastmod: '2026-12-03',
+    datePublished: '2026-12-03',
+  },
+  {
+    lang: 'ko',
+    path: '/blog/emotional-stability-careers-bigfive/',
+    lastmod: '2026-12-03',
+    datePublished: '2026-12-03',
+  },
+  {
+    lang: 'ko',
+    path: '/blog/openness-careers-bigfive/',
+    lastmod: '2026-12-03',
+    datePublished: '2026-11-29',
+  },
+  {
+    lang: 'ko',
+    path: '/blog/bigfive-job-seeker-resume-strengths/',
+    lastmod: '2026-12-05',
+    datePublished: '2026-11-28',
+  },
+  {
+    lang: 'ko',
+    path: '/blog/extraversion-introversion-careers-bigfive/',
+    pairPath: '/en/blog/extraversion-introversion-at-work-careers/',
+    lastmod: '2026-12-05',
+    datePublished: '2026-11-28',
+  },
+  {
+    lang: 'ko',
+    path: '/blog/job-aptitude-test-vs-bigfive/',
+    lastmod: '2026-12-03',
+    datePublished: '2026-11-25',
+  },
+  {
+    lang: 'ko',
     path: '/blog/sbti-vs-bigfive-ocean/',
-    lastmod: '2026-11-17',
+    lastmod: '2026-11-29',
     datePublished: '2026-11-17',
   },
   {
     lang: 'ko',
     path: '/blog/free-personality-test-career-bigfive/',
-    lastmod: '2026-11-18',
+    lastmod: '2026-12-03',
     datePublished: '2026-11-16',
   },
   {
     lang: 'ko',
     path: '/blog/mbti-vs-bigfive-ocean/',
-    lastmod: '2026-11-17',
+    lastmod: '2026-12-03',
     datePublished: '2026-11-14',
   },
   {
     lang: 'en',
+    path: '/en/blog/extraversion-introversion-at-work-careers/',
+    pairPath: '/blog/extraversion-introversion-careers-bigfive/',
+    lastmod: '2026-12-05',
+    datePublished: '2026-12-05',
+    dateLabel: 'December 5, 2026',
+    kicker: 'Guide',
+    title: 'Introvert or Extravert at Work? What Your Big Five Score Says About Careers',
+    excerpt: 'Extraversion is a score from 0 to 100%, not an E or I label. Learn how to turn your Big Five extraversion score into questions about a job’s people time, communication style, and quiet focus.',
+  },
+  {
+    lang: 'en',
+    path: '/en/blog/is-a-free-big-five-test-accurate/',
+    lastmod: '2026-11-29',
+    datePublished: '2026-11-29',
+    dateLabel: 'November 29, 2026',
+    kicker: 'Guide',
+    title: 'Is a Free Big Five Test Accurate? What IPIP Research Says',
+    excerpt: 'Free Big Five tests range from careful to careless. See what accurate means, what IPIP research reports about test length and reliability, where a 25-item test fits, and how to judge any free test.',
+  },
+  {
+    lang: 'en',
+    path: '/en/blog/ocean-personality-types-explained/',
+    lastmod: '2026-12-05',
+    datePublished: '2026-11-28',
+    dateLabel: 'November 28, 2026',
+    kicker: 'Guide',
+    title: 'The 32 OCEAN Types, Explained: What the Five-Digit Code Actually Means',
+    excerpt: 'Your OCEAN AI Navigator result includes a five-digit code such as 10101. Learn how it is built from five percentages, what each digit means, where the 50% cutoff can mislead, and how the 32 types relate.',
+  },
+  {
+    lang: 'en',
+    path: '/en/blog/conscientiousness-at-work-job-search/',
+    lastmod: '2026-12-05',
+    datePublished: '2026-11-27',
+    dateLabel: 'November 27, 2026',
+    kicker: 'Guide',
+    title: 'Conscientiousness at Work: What a High (or Low) Score Should Change About Your Job Search',
+    excerpt: 'Conscientiousness is the Big Five trait most consistently linked to job performance, but your score is not a verdict. See what a high or low score should change about how you search.',
+  },
+  {
+    lang: 'en',
     path: '/en/blog/interpret-big-five-scores/',
-    lastmod: '2026-11-18',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-18',
     dateLabel: 'November 18, 2026',
     kicker: 'Guide',
@@ -856,7 +1081,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/big-five-personality-test-for-careers/',
-    lastmod: '2026-11-18',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-14',
     dateLabel: 'November 14, 2026',
     kicker: 'Career guide',
@@ -866,9 +1091,16 @@ const BLOG_POSTS = [
 ];
 
 const BLOG_URLS = [
-  { loc: SITE + '/blog/', lastmod: TODAY, pair: SITE + '/en/blog/' },
-  ...BLOG_POSTS.map((p) => ({ loc: SITE + p.path, lastmod: p.lastmod })),
-  { loc: SITE + '/en/blog/', lastmod: TODAY, pairKo: SITE + '/blog/' },
+  { loc: SITE + '/blog/', lastmod: '2026-12-03', pair: SITE + '/en/blog/' },
+  ...BLOG_POSTS.map((p) => {
+    const u = { loc: SITE + p.path, lastmod: p.lastmod };
+    if (p.pairPath) {
+      u.ko = SITE + (p.lang === 'ko' ? p.path : p.pairPath);
+      u.en = SITE + (p.lang === 'en' ? p.path : p.pairPath);
+    }
+    return u;
+  }),
+  { loc: SITE + '/en/blog/', lastmod: '2026-12-05', pairKo: SITE + '/blog/' },
 ];
 
 function buildSitemap() {
@@ -879,23 +1111,24 @@ function buildSitemap() {
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/en/"/>`,
   ].join('\n');
   const paired = [
-    { loc: SITE + '/', lastmod: TODAY, home: true },
-    { loc: SITE + '/en/', lastmod: TODAY, home: true },
-    { loc: SITE + '/es/', lastmod: TODAY, home: true },
-    ...CODES.map((code) => ({ loc: typeUrl(code, 'ko'), lastmod: TODAY, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
-    ...CODES.map((code) => ({ loc: typeUrl(code, 'en'), lastmod: TODAY, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
-    ...CODES.map((code) => ({ loc: typeUrl(code, 'es'), lastmod: TODAY, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
+    { loc: SITE + '/', lastmod: HOME_UPDATED, home: true },
+    { loc: SITE + '/en/', lastmod: HOME_UPDATED, home: true },
+    { loc: SITE + '/es/', lastmod: HOME_UPDATED, home: true },
+    ...CODES.map((code) => ({ loc: typeUrl(code, 'ko'), lastmod: TYPE_UPDATED.ko, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
+    ...CODES.map((code) => ({ loc: typeUrl(code, 'en'), lastmod: TYPE_UPDATED.en, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
+    ...CODES.map((code) => ({ loc: typeUrl(code, 'es'), lastmod: TYPE_UPDATED.es, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
   ];
   const blogEntries = BLOG_URLS.map((u) => {
     if (u.pair) return { loc: u.loc, lastmod: u.lastmod, ko: u.loc, en: u.pair };
+    if (u.ko && u.en) return { loc: u.loc, lastmod: u.lastmod, ko: u.ko, en: u.en };
     if (u.pairKo) return { loc: u.loc, lastmod: u.lastmod, ko: u.pairKo, en: u.loc };
     return { loc: u.loc, lastmod: u.lastmod };
   });
   // Append after existing URLs so order and hreflang of current entries stay the same.
   const privacyEntries = [
-    { loc: SITE + '/privacy/', lastmod: TODAY, ko: SITE + '/privacy/', en: SITE + '/en/privacy/', es: SITE + '/es/privacy/' },
-    { loc: SITE + '/en/privacy/', lastmod: TODAY, ko: SITE + '/privacy/', en: SITE + '/en/privacy/', es: SITE + '/es/privacy/' },
-    { loc: SITE + '/es/privacy/', lastmod: TODAY, ko: SITE + '/privacy/', en: SITE + '/en/privacy/', es: SITE + '/es/privacy/' },
+    { loc: SITE + '/privacy/', lastmod: PRIVACY_UPDATED, ko: SITE + '/privacy/', en: SITE + '/en/privacy/', es: SITE + '/es/privacy/' },
+    { loc: SITE + '/en/privacy/', lastmod: PRIVACY_UPDATED, ko: SITE + '/privacy/', en: SITE + '/en/privacy/', es: SITE + '/es/privacy/' },
+    { loc: SITE + '/es/privacy/', lastmod: PRIVACY_UPDATED, ko: SITE + '/privacy/', en: SITE + '/en/privacy/', es: SITE + '/es/privacy/' },
   ];
   const urls = paired.concat(blogEntries).concat(privacyEntries);
   const body = urls.map((u) => {
@@ -988,13 +1221,32 @@ function applyDataI18n(html, map) {
   });
 }
 
+
+const FAQ_LD_START = '<!-- FAQ-LD:START -->';
+const FAQ_LD_END = '<!-- FAQ-LD:END -->';
+function replaceFaqLd(html, ldObj) {
+  const s = html.indexOf(FAQ_LD_START);
+  const e = html.indexOf(FAQ_LD_END);
+  if (s === -1 || e === -1) return html;
+  return html.slice(0, s) + FAQ_LD_START + '\n<script type="application/ld+json">' + JSON.stringify(ldObj) + '</script>\n' + FAQ_LD_END + html.slice(e + FAQ_LD_END.length);
+}
+function homeFaqLdFromStrings(map) {
+  const mainEntity = [1, 2, 3, 4].map((i) => ({
+    '@type': 'Question',
+    name: map['faq_q' + i],
+    acceptedAnswer: { '@type': 'Answer', text: map['faq_a' + i] },
+  })).filter((x) => x.name && x.acceptedAnswer.text);
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity };
+}
+
 function buildEnHome() {
   let html = read('index.html');
   const strings = extractStrings(html);
   html = applyDataI18n(html, strings.en);
+  html = replaceFaqLd(html, homeFaqLdFromStrings(strings.en));
   html = html.replace('<html lang="ko">', '<html lang="en">');
-  html = html.replace(/<title>[^<]*<\/title>/, '<title>Free Big Five Personality Test (3 min) | AI-OCEAN</title>');
-  const enDesc = 'Take a free Big Five (OCEAN) personality test — 25 questions, about 3 minutes. Get AI tools and career matches tailored to your type.';
+  html = html.replace(/<title>[^<]*<\/title>/, '<title>Free Big Five Personality & Career Test (3 min) | OCEAN AI Navigator</title>');
+  const enDesc = 'OCEAN AI Navigator (OCEAN AI): take a free Big Five (OCEAN) personality and career test — 25 questions, about 3 minutes. Get AI tools and career matches tailored to your type.';
   html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(enDesc)}">`);
   html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}/en/">`);
   const hl = `${HREFLANG_START}
@@ -1008,11 +1260,11 @@ ${HREFLANG_END}`;
   if (hs !== -1 && he !== -1) html = html.slice(0, hs) + hl + html.slice(he + HREFLANG_END.length);
 
   html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE}/en/">`);
-  html = html.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Free Big Five Personality Test (3 min) | AI-OCEAN">');
+  html = html.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Free Big Five Personality & Career Test (3 min) | OCEAN AI Navigator">');
   html = html.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(enDesc)}">`);
-  html = html.replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="Free Big Five Personality Test (3 min) | AI-OCEAN">');
+  html = html.replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="Free Big Five Personality & Career Test (3 min) | OCEAN AI Navigator">');
   html = html.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(enDesc)}">`);
-  html = html.replace(/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="AI-OCEAN — Get AI tools matched to your Big Five personality.">');
+  html = html.replace(/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="OCEAN AI Navigator — Get AI tools matched to your Big Five personality.">');
   html = html.replace(/<meta property="og:locale" content="[^"]*">/, '<meta property="og:locale" content="en_US">');
   html = html.replace(/<meta property="og:locale:alternate" content="[^"]*">/, '<meta property="og:locale:alternate" content="ko_KR">');
 
@@ -1031,8 +1283,13 @@ ${HREFLANG_END}`;
     '<a href="/blog/" style="color:var(--text-secondary)">블로그 · Blog</a>',
     '<a href="/en/blog/" style="color:var(--text-secondary)">Blog</a>'
   );
+  html = html.replace(
+    'href="/?start=1&amp;lang=ko&amp;src=home_compare"',
+    'href="/en/?start=1&amp;lang=en&amp;src=home_compare"'
+  );
   const quizEn = [
-    ['id="progressText">질문 1 / 25<', 'id="progressText">Question 1 / 25<'],
+    ['id="progressText">질문 1–5 / 25<', 'id="progressText">Questions 1–5 / 25<'],
+    ['id="progressPage">1 / 5 페이지<', 'id="progressPage">Page 1 / 5<'],
     ['id="btnPrev" onclick="prevQuestion()">← 이전<', 'id="btnPrev" onclick="prevQuestion()">← Back<'],
     ['id="btnNext" onclick="nextQuestion()">다음 →<', 'id="btnNext" onclick="nextQuestion()">Next →<'],
     ['id="loadTitle">항로 분석 중...<', 'id="loadTitle">Charting your course…<'],
@@ -1054,9 +1311,10 @@ function buildEsHome() {
   const strings = extractStrings(html);
   const map = Object.assign({}, strings.en || {}, strings.es || {});
   html = applyDataI18n(html, map);
+  html = replaceFaqLd(html, homeFaqLdFromStrings(map));
   html = html.replace('<html lang="ko">', '<html lang="es">');
-  html = html.replace(/<title>[^<]*<\/title>/, '<title>Test de personalidad Big Five gratis (3 min) | AI-OCEAN</title>');
-  const esDesc = 'Un test de personalidad Big Five (OCEAN) gratis: 25 preguntas, unos 3 minutos. Recibe herramientas de IA y recomendaciones de carrera según tu tipo.';
+  html = html.replace(/<title>[^<]*<\/title>/, '<title>Test gratis de personalidad y carrera Big Five (3 min) | OCEAN AI Navigator</title>');
+  const esDesc = 'OCEAN AI Navigator (OCEAN AI) — un test de personalidad y carrera Big Five (OCEAN) gratis: 25 preguntas, unos 3 minutos. Recibe herramientas de IA y recomendaciones de carrera según tu tipo.';
   html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(esDesc)}">`);
   html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}/es/">`);
   const hs = html.indexOf(HREFLANG_START);
@@ -1064,11 +1322,11 @@ function buildEsHome() {
   if (hs !== -1 && he !== -1) html = html.slice(0, hs) + HOME_HREFLANG + html.slice(he + HREFLANG_END.length);
 
   html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE}/es/">`);
-  html = html.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Test de personalidad Big Five gratis (3 min) | AI-OCEAN">');
+  html = html.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Test gratis de personalidad y carrera Big Five (3 min) | OCEAN AI Navigator">');
   html = html.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(esDesc)}">`);
-  html = html.replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="Test de personalidad Big Five gratis (3 min) | AI-OCEAN">');
+  html = html.replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="Test gratis de personalidad y carrera Big Five (3 min) | OCEAN AI Navigator">');
   html = html.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(esDesc)}">`);
-  html = html.replace(/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="AI-OCEAN — Encuentra las herramientas de IA que van con tu personalidad.">');
+  html = html.replace(/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="OCEAN AI Navigator — Encuentra las herramientas de IA que van con tu personalidad.">');
   html = html.replace(/<meta property="og:locale" content="[^"]*">/, '<meta property="og:locale" content="es_419">');
   html = html.replace(/<meta property="og:locale:alternate" content="[^"]*">/, '<meta property="og:locale:alternate" content="en_US">');
 
@@ -1086,8 +1344,13 @@ function buildEsHome() {
     '<a href="/blog/" style="color:var(--text-secondary)">블로그 · Blog</a>',
     '<a href="/en/blog/" style="color:var(--text-secondary)">Blog</a>'
   );
+  html = html.replace(
+    'href="/?start=1&amp;lang=ko&amp;src=home_compare"',
+    'href="/es/?start=1&amp;lang=es&amp;src=home_compare"'
+  );
   const quizEs = [
-    ['id="progressText">질문 1 / 25<', 'id="progressText">Pregunta 1 / 25<'],
+    ['id="progressText">질문 1–5 / 25<', 'id="progressText">Preguntas 1–5 / 25<'],
+    ['id="progressPage">1 / 5 페이지<', 'id="progressPage">Página 1 / 5<'],
     ['id="btnPrev" onclick="prevQuestion()">← 이전<', 'id="btnPrev" onclick="prevQuestion()">← Atrás<'],
     ['id="btnNext" onclick="nextQuestion()">다음 →<', 'id="btnNext" onclick="nextQuestion()">Siguiente →<'],
     ['id="loadTitle">항로 분석 중...<', 'id="loadTitle">Trazando tu rumbo…<'],
@@ -1105,7 +1368,7 @@ function buildEsHome() {
 }
 
 function buildEnBlogIndex() {
-  const title = 'AI-OCEAN Blog | Big Five (OCEAN) personality and AI guides';
+  const title = 'OCEAN AI Navigator Blog | Big Five (OCEAN) personality and AI guides';
   const desc = 'Guides on the Big Five (OCEAN) personality model, careers, and choosing AI tools that fit your type.';
   const posts = BLOG_POSTS
     .filter((p) => p.lang === 'en')
@@ -1137,7 +1400,7 @@ ${hreflangTags(SITE + '/blog/', SITE + '/en/blog/')}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:site_name" content="AI-OCEAN">
+<meta property="og:site_name" content="OCEAN AI Navigator">
 <meta property="og:url" content="${SITE}/en/blog/">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -1157,10 +1420,10 @@ ${hreflangTags(SITE + '/blog/', SITE + '/en/blog/')}
 <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'AI-OCEAN Blog',
+    name: 'OCEAN AI Navigator Blog',
     url: SITE + '/en/blog/',
     inLanguage: 'en',
-    publisher: { '@type': 'Organization', name: 'AI-OCEAN', url: SITE + '/' },
+    publisher: { '@type': 'Organization', name: 'OCEAN AI Navigator', url: SITE + '/' },
     blogPost: posts.map((p) => ({
       '@type': 'BlogPosting',
       headline: p.title,
@@ -1193,12 +1456,12 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:va
 </style>
 </head>
 <body>
-<header class="site-header"><div class="in"><a class="logo" href="/en/">AI-OCEAN</a><nav><a href="/en/blog/">Blog</a><a href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=en-blog-index&amp;utm_content=header">Start the test</a><a class="lang-switch" href="/blog/" hreflang="ko" lang="ko">KO</a></nav></div></header>
+<header class="site-header"><div class="in"><a class="logo" href="/en/">OCEAN AI Navigator</a><nav><a href="/en/blog/">Blog</a><a href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=en-blog-index&amp;utm_content=header">Start the test</a><a class="lang-switch" href="/blog/" hreflang="ko" lang="ko">KO</a></nav></div></header>
 <main>
   <nav class="crumbs" aria-label="breadcrumb"><a href="/en/">Home</a> › Blog</nav>
   <header class="hero">
-    <p class="eyebrow">AI-OCEAN Blog</p>
-    <h1>AI-OCEAN Blog</h1>
+    <p class="eyebrow">OCEAN AI Navigator Blog</p>
+    <h1>OCEAN AI Navigator Blog</h1>
     <p class="meta">Big Five (OCEAN) personality, careers, and AI tools that fit your type.</p>
   </header>
   <section style="margin-top:28px">
@@ -1210,7 +1473,7 @@ ${cards}
     <a class="btn" href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=en-blog-index&amp;utm_content=blog_index">Start the test →</a>
   </div>
 </main>
-<footer>This is a reference based on the Big Five (OCEAN) model, not a psychological diagnosis. MBTI is a trademark of its owners; AI-OCEAN is not affiliated with the official Myers-Briggs Type Indicator. · <a href="/en/">AI-OCEAN home</a> · <a href="/en/blog/">Blog</a> · <a href="/en/privacy/">Privacy</a> · ${contactMailto('en')}</footer>
+<footer>This is a reference based on the Big Five (OCEAN) model, not a psychological diagnosis. MBTI is a trademark of its owners; OCEAN AI Navigator is not affiliated with the official Myers-Briggs Type Indicator. · <a href="/en/">OCEAN AI Navigator home</a> · <a href="/en/blog/">Blog</a> · <a href="/en/privacy/">Privacy</a> · ${contactMailto('en')}</footer>
 </body>
 </html>
 `;
@@ -1240,7 +1503,7 @@ function buildPrivacy() {
   })();`
   );
 
-  const titles = { ko: '개인정보 안내 — AI-OCEAN', en: 'Privacy — AI-OCEAN', es: 'Privacidad — AI-OCEAN' };
+  const titles = { ko: '개인정보 안내 | OCEAN AI Navigator', en: 'Privacy | OCEAN AI Navigator', es: 'Privacidad | OCEAN AI Navigator' };
   const canons = { ko: SITE + '/privacy/', en: SITE + '/en/privacy/', es: SITE + '/es/privacy/' };
   const homes = { ko: '/', en: '/en/', es: '/es/' };
 
