@@ -26,8 +26,8 @@ const ROOT = __dirname;
 const SITE = 'https://thepersonalityai.com';
 const GA_ID = 'G-180ERLEMSE';
 const TODAY = new Date().toISOString().slice(0, 10);
-const TYPE_UPDATED = { ko: '2026-11-26', en: '2026-12-03', es: '2026-12-03' };
-const HOME_UPDATED = '2026-11-25';
+const TYPE_UPDATED = { ko: '2026-12-03', en: '2026-12-03', es: '2026-12-03' };
+const HOME_UPDATED = '2026-12-03';
 const PRIVACY_UPDATED = '2026-11-19';
 
 // 공개 유형 페이지에서 빼 둘 직업군. 지금은 없음.
@@ -121,6 +121,12 @@ function startHref(lang, utm = {}) {
 
 function typeStartHref(lang, content) {
   return startHref(lang, { utm_source: 'type', utm_medium: 'page', utm_content: content });
+}
+
+// Internal compare-entry links. Use src=, never ref= — ref is reserved for
+// friend-compare score payloads and would misfire referral_land.
+function compareEntryHref(lang) {
+  return startHref(lang, { src: 'type_compare' });
 }
 
 function startCtaBox(lang, pageType, href) {
@@ -366,6 +372,9 @@ h3{font-size:18px;margin:0 0 4px}
 .cta-top{background:linear-gradient(135deg,#EEF1FF,#F3F0FF);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta-top p{margin:0;font-weight:700;font-size:15.5px;line-height:1.45;color:var(--text);flex:1 1 200px}
 .cta-top .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
+.compare-entry-box{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-align:center}
+.compare-entry-box a{font-size:15px;font-weight:600;color:var(--brand2);text-decoration:underline;text-underline-offset:3px;line-height:1.55}
+.compare-entry-box a:hover{color:var(--brand)}
 .near{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .near li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .near a{font-weight:800;text-decoration:none}.near span{display:block;font-size:14px;color:var(--sub)}
@@ -656,7 +665,14 @@ function pageFor(code, lang) {
   const hrefHero = typeStartHref(lang, 'hero');
   const hrefTop = typeStartHref(lang, 'top');
   const hrefBottom = typeStartHref(lang, 'bottom');
+  const hrefCompareEntry = compareEntryHref(lang);
   const topCta = startCtaBox(lang, 'type', hrefTop);
+  const compareEntryBox = isEs ? '' : `
+  <aside class="compare-entry-box">
+    <a href="${hrefCompareEntry}" data-compare-entry="type">${isEn
+      ? 'Curious where your friend lands? Both take the test, then compare.'
+      : '이 유형, 친구는 어떨까? 둘 다 테스트하고 비교해 보세요'}</a>
+  </aside>`;
   const ogLocale = isEs ? 'es_419' : isEn ? 'en_US' : 'ko_KR';
   const ogAlts = (isEs ? ['en_US', 'ko_KR'] : isEn ? ['ko_KR', 'es_419'] : ['en_US', 'es_419'])
     .map((c) => `<meta property="og:locale:alternate" content="${c}">`).join('\n');
@@ -923,7 +939,7 @@ ${faqSectionHtml}
     <h2>${h2All}</h2>
     <ul class="all">${all}</ul>
   </section>
-</main>
+${compareEntryBox}</main>
 <footer>${footer}</footer>
 </body>
 </html>
@@ -952,6 +968,12 @@ function buildTypePages() {
 const BLOG_POSTS = [
   {
     lang: 'ko',
+    path: '/blog/ocean-test/',
+    lastmod: '2026-12-04',
+    datePublished: '2026-12-04',
+  },
+  {
+    lang: 'ko',
     path: '/blog/bigfive-job-aptitude-test-3min/',
     lastmod: '2026-12-03',
     datePublished: '2026-12-03',
@@ -971,13 +993,14 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/bigfive-job-seeker-resume-strengths/',
-    lastmod: '2026-12-03',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-28',
   },
   {
     lang: 'ko',
     path: '/blog/extraversion-introversion-careers-bigfive/',
-    lastmod: '2026-12-03',
+    pairPath: '/en/blog/extraversion-introversion-at-work-careers/',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-28',
   },
   {
@@ -1006,6 +1029,17 @@ const BLOG_POSTS = [
   },
   {
     lang: 'en',
+    path: '/en/blog/extraversion-introversion-at-work-careers/',
+    pairPath: '/blog/extraversion-introversion-careers-bigfive/',
+    lastmod: '2026-12-05',
+    datePublished: '2026-12-05',
+    dateLabel: 'December 5, 2026',
+    kicker: 'Guide',
+    title: 'Introvert or Extravert at Work? What Your Big Five Score Says About Careers',
+    excerpt: 'Extraversion is a score from 0 to 100%, not an E or I label. Learn how to turn your Big Five extraversion score into questions about a job’s people time, communication style, and quiet focus.',
+  },
+  {
+    lang: 'en',
     path: '/en/blog/is-a-free-big-five-test-accurate/',
     lastmod: '2026-11-29',
     datePublished: '2026-11-29',
@@ -1017,7 +1051,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/ocean-personality-types-explained/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-28',
     dateLabel: 'November 28, 2026',
     kicker: 'Guide',
@@ -1027,7 +1061,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/conscientiousness-at-work-job-search/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-27',
     dateLabel: 'November 27, 2026',
     kicker: 'Guide',
@@ -1037,7 +1071,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/interpret-big-five-scores/',
-    lastmod: '2026-12-03',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-18',
     dateLabel: 'November 18, 2026',
     kicker: 'Guide',
@@ -1047,7 +1081,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/big-five-personality-test-for-careers/',
-    lastmod: '2026-12-03',
+    lastmod: '2026-12-05',
     datePublished: '2026-11-14',
     dateLabel: 'November 14, 2026',
     kicker: 'Career guide',
@@ -1058,8 +1092,15 @@ const BLOG_POSTS = [
 
 const BLOG_URLS = [
   { loc: SITE + '/blog/', lastmod: '2026-12-03', pair: SITE + '/en/blog/' },
-  ...BLOG_POSTS.map((p) => ({ loc: SITE + p.path, lastmod: p.lastmod })),
-  { loc: SITE + '/en/blog/', lastmod: '2026-11-29', pairKo: SITE + '/blog/' },
+  ...BLOG_POSTS.map((p) => {
+    const u = { loc: SITE + p.path, lastmod: p.lastmod };
+    if (p.pairPath) {
+      u.ko = SITE + (p.lang === 'ko' ? p.path : p.pairPath);
+      u.en = SITE + (p.lang === 'en' ? p.path : p.pairPath);
+    }
+    return u;
+  }),
+  { loc: SITE + '/en/blog/', lastmod: '2026-12-05', pairKo: SITE + '/blog/' },
 ];
 
 function buildSitemap() {
@@ -1079,6 +1120,7 @@ function buildSitemap() {
   ];
   const blogEntries = BLOG_URLS.map((u) => {
     if (u.pair) return { loc: u.loc, lastmod: u.lastmod, ko: u.loc, en: u.pair };
+    if (u.ko && u.en) return { loc: u.loc, lastmod: u.lastmod, ko: u.ko, en: u.en };
     if (u.pairKo) return { loc: u.loc, lastmod: u.lastmod, ko: u.pairKo, en: u.loc };
     return { loc: u.loc, lastmod: u.lastmod };
   });
@@ -1241,8 +1283,13 @@ ${HREFLANG_END}`;
     '<a href="/blog/" style="color:var(--text-secondary)">블로그 · Blog</a>',
     '<a href="/en/blog/" style="color:var(--text-secondary)">Blog</a>'
   );
+  html = html.replace(
+    'href="/?start=1&amp;lang=ko&amp;src=home_compare"',
+    'href="/en/?start=1&amp;lang=en&amp;src=home_compare"'
+  );
   const quizEn = [
-    ['id="progressText">질문 1 / 25<', 'id="progressText">Question 1 / 25<'],
+    ['id="progressText">질문 1–5 / 25<', 'id="progressText">Questions 1–5 / 25<'],
+    ['id="progressPage">1 / 5 페이지<', 'id="progressPage">Page 1 / 5<'],
     ['id="btnPrev" onclick="prevQuestion()">← 이전<', 'id="btnPrev" onclick="prevQuestion()">← Back<'],
     ['id="btnNext" onclick="nextQuestion()">다음 →<', 'id="btnNext" onclick="nextQuestion()">Next →<'],
     ['id="loadTitle">항로 분석 중...<', 'id="loadTitle">Charting your course…<'],
@@ -1297,8 +1344,13 @@ function buildEsHome() {
     '<a href="/blog/" style="color:var(--text-secondary)">블로그 · Blog</a>',
     '<a href="/en/blog/" style="color:var(--text-secondary)">Blog</a>'
   );
+  html = html.replace(
+    'href="/?start=1&amp;lang=ko&amp;src=home_compare"',
+    'href="/es/?start=1&amp;lang=es&amp;src=home_compare"'
+  );
   const quizEs = [
-    ['id="progressText">질문 1 / 25<', 'id="progressText">Pregunta 1 / 25<'],
+    ['id="progressText">질문 1–5 / 25<', 'id="progressText">Preguntas 1–5 / 25<'],
+    ['id="progressPage">1 / 5 페이지<', 'id="progressPage">Página 1 / 5<'],
     ['id="btnPrev" onclick="prevQuestion()">← 이전<', 'id="btnPrev" onclick="prevQuestion()">← Atrás<'],
     ['id="btnNext" onclick="nextQuestion()">다음 →<', 'id="btnNext" onclick="nextQuestion()">Siguiente →<'],
     ['id="loadTitle">항로 분석 중...<', 'id="loadTitle">Trazando tu rumbo…<'],
