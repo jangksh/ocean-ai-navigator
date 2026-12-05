@@ -1029,6 +1029,16 @@ const BLOG_POSTS = [
   },
   {
     lang: 'en',
+    path: '/en/blog/personality-ai/',
+    lastmod: '2026-12-05',
+    datePublished: '2026-12-05',
+    dateLabel: 'December 5, 2026',
+    kicker: 'Guide',
+    title: 'What Is Personality AI? How a Big Five Test Uses AI',
+    excerpt: 'Personality AI measures your traits and uses AI to interpret them — it does not invent a persona or predict a career. See how OCEAN AI Navigator’s free Big Five test works.',
+  },
+  {
+    lang: 'en',
     path: '/en/blog/extraversion-introversion-at-work-careers/',
     pairPath: '/blog/extraversion-introversion-careers-bigfive/',
     lastmod: '2026-12-05',
