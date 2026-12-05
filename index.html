@@ -1399,6 +1399,18 @@
   font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;
 }
 .btn-hero-about:hover { border-color: var(--wave-1); color: var(--wave-1); }
+.hero-compare-wrap { margin: -20px 0 28px; }
+.hero-compare-link {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  letter-spacing: -0.2px;
+}
+.hero-compare-link:hover { color: var(--wave-1); }
 .hero-stats-mini { display: flex; gap: 28px; flex-wrap: wrap; }
 .hsm-item { }
 .hsm-num { font-size: 22px; font-weight: 800; color: var(--wave-1); letter-spacing: -0.5px; }
@@ -1430,6 +1442,8 @@
   }
   .hero-char-side { order: 0; display: flex; justify-content: center; }
   .hero-cta-row { justify-content: center; margin-bottom: 16px; flex-direction: column; align-items: center; gap: 10px; }
+  .hero-compare-wrap { margin: -2px 0 16px; text-align: center; }
+  .hero-compare-link { font-size: 13px; }
   .hero-stats-mini { justify-content: center; }
   .hero-badge-new { margin-bottom: 10px; padding: 5px 12px; font-size: 11px; }
   .hero-title-new { font-size: clamp(26px, 7vw, 34px); margin-bottom: 10px; letter-spacing: -0.8px; line-height: 1.2; }
@@ -2143,6 +2157,170 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
   .fc-talk { padding: 12px 12px 8px; }
   .fc-talk-q { font-size: 13px; }
 }
+
+/* ── 결과지: AI한테 이렇게 물어보세요 (KO) ── */
+.apg-sub { font-size: 13.5px; color: var(--text-secondary); margin: -4px 0 12px; line-height: 1.5; }
+.apg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.apg-chip { flex: 0 0 auto; border: 1px solid var(--card-border); background: #F1F3F5; color: #495057; border-radius: 999px; padding: 7px 12px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.apg-chip.on { background: #7048E8; border-color: #7048E8; color: #fff; }
+.apg-q { font-size: 14.5px; font-weight: 800; margin: 0 0 8px; color: var(--text-primary); }
+.apg-prompt { background: var(--ocean-mid); border-left: 3px solid var(--wave-1); border-radius: 0 10px 10px 0; padding: 12px 14px; font-size: 14.5px; line-height: 1.65; color: var(--text-primary); white-space: pre-line; word-break: keep-all; overflow-wrap: break-word; }
+.apg-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.apg-actions .apg-btn.copy { grid-column: 1 / -1; }
+.apg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 10px 6px; white-space: nowrap; border-radius: 12px; font-size: 14px; font-weight: 800; font-family: inherit; text-decoration: none; cursor: pointer; border: 0; box-shadow: 0 0 0 1px var(--card-border); background: #fff; color: var(--text-primary); }
+.apg-btn.copy { background: #2B7FFF; color: #fff; box-shadow: none; }
+.apg-btn.copy.done { background: var(--mint); }
+.apg-note { margin: 10px 0 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
+.apg-foot { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--card-border); font-size: 13px; color: var(--text-secondary); text-align: center; word-break: keep-all; }
+@media (min-width: 600px) { .apg-actions { grid-template-columns: 1.2fr 1fr 1fr; } .apg-actions .apg-btn.copy { grid-column: auto; } }
+
+  /* ── QUIZ: 한 화면에 5문항 (16personalities 스타일 원형 척도) ── */
+  #screen-quiz { background: #fff; }
+  #screen-quiz .quiz-header { background: rgba(255,255,255,0.97); }
+  .progress-page { font-size: 13px; color: var(--text-secondary); font-weight: 600; margin-left: auto; margin-right: 12px; }
+  #screen-quiz .container { max-width: 720px; }
+  .qp-list { background: #fff; }
+  .qp-q {
+    padding: 26px 4px 22px;
+    border-bottom: 1px solid #E5E7EB;
+    transition: opacity 0.25s ease;
+  }
+  .qp-q:first-child { padding-top: 8px; }
+  .qp-text {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+    color: #4B5563;
+    letter-spacing: -0.3px;
+    margin: 0 0 18px;
+    transition: color 0.25s ease;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .qp-q.is-answered .qp-text, .qp-q.is-current .qp-text { color: #374151; }
+  .qp-q.is-upcoming { opacity: 0.55; }
+  .qp-q.is-upcoming .qp-text { color: #6B7280; }
+  .qp-scale {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 420px;
+    margin: 0 auto;
+    gap: 4px;
+  }
+  .qp-opt {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 64px;
+    padding: 0;
+    border: 0;
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .qp-opt:focus-visible { outline: 3px solid rgba(76,110,245,0.45); outline-offset: -4px; }
+  .qp-circle {
+    display: block;
+    border-radius: 50%;
+    border: 2.5px solid #C9CDD6;
+    background: #fff;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .qp-sz2 .qp-circle { width: 56px; height: 56px; }
+  .qp-sz1 .qp-circle { width: 44px; height: 44px; }
+  .qp-sz0 .qp-circle { width: 32px; height: 32px; }
+  .qp-neg .qp-circle { border-color: #88619A; }
+  .qp-pos .qp-circle { border-color: #33A474; }
+  .qp-mid .qp-circle { border-color: #BFC4CE; }
+  @media (hover: hover) {
+    .qp-neg:hover .qp-circle { background: rgba(136,97,154,0.18); }
+    .qp-pos:hover .qp-circle { background: rgba(51,164,116,0.18); }
+    .qp-mid:hover .qp-circle { background: rgba(150,156,168,0.18); }
+  }
+  .qp-opt:active .qp-circle { transform: scale(0.92); }
+  .qp-neg.selected .qp-circle { background: #88619A; border-color: #88619A; }
+  .qp-pos.selected .qp-circle { background: #33A474; border-color: #33A474; }
+  .qp-mid.selected .qp-circle { background: #9AA0AC; border-color: #9AA0AC; }
+  .qp-ends {
+    display: flex;
+    justify-content: space-between;
+    max-width: 420px;
+    margin: 6px auto 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .qp-end-neg { color: #7A5489; }
+  .qp-end-pos { color: #2E8B66; }
+  .quiz-next-hint { text-align: center; font-size: 13.5px; color: var(--text-secondary); margin: 18px 0 -6px; }
+  .quiz-next-hint[hidden] { display: none; }
+  #screen-quiz .btn-next { border-radius: 999px; padding: 16px; font-size: 17px; background: #7048E8; }
+  #screen-quiz .btn-next.ready:hover { background: #5B36C9; }
+  #screen-quiz .btn-secondary { border-radius: 999px; }
+  @media (max-width: 380px) {
+    .qp-sz2 .qp-circle { width: 50px; height: 50px; }
+    .qp-sz1 .qp-circle { width: 40px; height: 40px; }
+    .qp-sz0 .qp-circle { width: 30px; height: 30px; }
+    .qp-text { font-size: 19px; }
+  }
+  @media (min-width: 768px) {
+    .qp-q { padding: 34px 8px 30px; }
+    .qp-text { font-size: 22px; }
+    .qp-sz2 .qp-circle { width: 62px; height: 62px; }
+    .qp-sz1 .qp-circle { width: 48px; height: 48px; }
+    .qp-sz0 .qp-circle { width: 34px; height: 34px; }
+    .qp-opt { height: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qp-q, .qp-text, .qp-circle { transition: none; }
+  }
+
+/* ── 결과 히어로 (가운데 정렬, 16personalities 스타일) ── */
+#resultsContent.ra .ra-hero {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 0; padding: 22px 18px 24px;
+}
+.ra-hero .rb-job-pill { margin: 0 0 14px; }
+.ra-hero .rb-kicker { font-size: 15px; font-weight: 600; color: var(--text-secondary); margin: 0 0 12px; }
+.ra-hero .rb-hero-emoji { width: 92px; height: 92px; font-size: 50px; margin: 0 0 14px; }
+.ra-hero .rb-name { font-size: 30px; font-weight: 900; line-height: 1.2; letter-spacing: -0.8px; margin: 0 0 10px; }
+.ra-hero .rb-code { display: flex; gap: 6px; justify-content: center; margin: 0 0 16px; }
+.ra-hero .rb-code-d {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 40px; padding: 5px 6px 6px; border-radius: 10px; background: #fff;
+  border: 1px solid var(--card-border);
+}
+.ra-hero .rb-code-d small { font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; line-height: 1; }
+.ra-hero .rb-code-d b { font-size: 22px; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ra-hero .rb-quote {
+  margin: 0; padding: 4px 0 4px 14px; border-left: 4px solid #7048E8;
+  text-align: left; font-size: 16px; line-height: 1.55; color: var(--text-primary); font-weight: 500;
+  max-width: 440px;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.ra-hero .rb-persona-title { margin: 12px 0 0; font-size: 14px; font-weight: 700; opacity: .9; }
+@media (min-width: 600px) {
+  .ra-hero .rb-name { font-size: 36px; }
+  .ra-hero .rb-hero-emoji { width: 108px; height: 108px; font-size: 58px; }
+}
+
+/* ── 결과: 강점/보완 불릿 (제목 + 접힌 설명) ── */
+#resultsContent.ra .ra-list { list-style: none; padding-left: 0; }
+#resultsContent.ra .ra-list li.ra-pt { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 0; border-bottom: 1px solid #F1F3F5; }
+#resultsContent.ra .ra-list li.ra-pt:last-child { border-bottom: 0; padding-bottom: 2px; }
+.ra-pt-ico { flex-shrink: 0; font-size: 15px; line-height: 1.55; }
+.ra-pt-body { min-width: 0; font-size: 15.5px; line-height: 1.6; }
+.ra-pt-title { display: block; font-size: 16px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.2px; }
+.ra-pt-more { display: inline-block; padding: 2px 0 0; font-size: 13.5px; }
+.ra-rest[hidden], .ra-pt-rest[hidden] { display: none; }
+#resultsContent.ra .insight-text { line-height: 1.7; }
+
+  .ra-hero .rb-name { word-break: keep-all; overflow-wrap: break-word; }
+  #screen-quiz #btnPrev[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -2195,6 +2373,9 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
           <button class="btn-hero-start" id="btnStartHero" data-cta-position="hero" onclick="startQuiz()" data-i18n="hero_cta1">무료 테스트 시작 · 3분</button>
           <button class="btn-hero-about" onclick="showScreen('about')" data-i18n="hero_about_btn">OCEAN이란?</button>
         </div>
+        <p class="hero-compare-wrap">
+          <a class="hero-compare-link" href="/?start=1&amp;lang=ko&amp;src=home_compare" data-compare-entry="home" data-i18n="hero_compare_link">친구와 OCEAN 비교하기 →</a>
+        </p>
         <div class="hero-stats-mini">
           <div class="hsm-item"><div class="hsm-num">25</div><div class="hsm-label" data-i18n="stat_questions">테스트 문항</div></div>
           <div class="hsm-item"><div class="hsm-num">15</div><div class="hsm-label" data-i18n="stat_jobs">직업군</div></div>
@@ -2750,10 +2931,11 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
   <div class="container" style="width:100%;">
     <div class="quiz-header">
       <div class="progress-info">
-        <span class="progress-text" id="progressText">질문 1 / 25</span>
+        <span class="progress-text" id="progressText">질문 1–5 / 25</span>
+        <span class="progress-page" id="progressPage">1 / 5 페이지</span>
         <span class="progress-pct" id="progressPct">0%</span>
       </div>
-      <div class="progress-bar">
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
         <div class="progress-fill" id="progressFill" style="width:0%"></div>
       </div>
     </div>
@@ -2766,6 +2948,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     </div>
     <div id="questionArea"></div>
 
+    <p class="quiz-next-hint" id="quizNextHint" aria-live="polite"></p>
     <div class="quiz-nav">
       <button class="btn-secondary" id="btnPrev" onclick="prevQuestion()">← 이전</button>
       <button class="btn-next" id="btnNext" onclick="nextQuestion()">다음 →</button>
@@ -3321,7 +3504,7 @@ const STRINGS = {
     hero_badge: '🌊 OCEAN AI Navigator · 무료 빅파이브 성격·커리어 테스트',
     hero_title: '나의 성향에 맞는<br><span class="hl">AI를 처방받다</span>',
     hero_sub: 'Big 5 심리학(OCEAN) 기반의 25문항 성향 테스트로<br>당신에게 꼭 맞는 AI 파트너와 커리어 인사이트를 찾아드립니다.',
-    hero_cta1: '무료 테스트 시작 · 3분', hero_about_btn: 'OCEAN이란?',
+    hero_cta1: '무료 테스트 시작 · 3분', hero_about_btn: 'OCEAN이란?', hero_compare_link: '친구와 OCEAN 비교하기 →',
     stat_questions: '테스트 문항', stat_jobs: '직업군', stat_types: '성향 유형', stat_tools: 'AI 도구',
     ts_label: 'OCEAN 32가지 유형', ts_title: '나는 어떤 유형일까?',
     ts_sub: '5가지 차원의 조합으로 완전히 다른 32가지 성향 유형이 만들어집니다',
@@ -3437,7 +3620,7 @@ const STRINGS = {
     hero_badge: '🌊 OCEAN AI Navigator · Free Big Five personality & career test',
     hero_title: 'Get AI matched to<br><span class="hl">your personality</span>',
     hero_sub: '25-question personality test based on Big 5 Psychology (OCEAN)<br>to find your perfect AI partner and career insights.',
-    hero_cta1: 'Start free test · 3 min', hero_about_btn: 'About OCEAN',
+    hero_cta1: 'Start free test · 3 min', hero_about_btn: 'About OCEAN', hero_compare_link: 'Compare OCEAN with a friend →',
     stat_questions: 'Questions', stat_jobs: 'Job Groups', stat_types: 'Personality Types', stat_tools: 'AI Tools',
     ts_label: '32 OCEAN Types', ts_title: 'Which type am I?',
     ts_sub: '32 unique personality types emerge from combinations of 5 dimensions',
@@ -3539,7 +3722,7 @@ const STRINGS = {
     hero_badge: '🌊 OCEAN AI Navigator · Test gratis de personalidad y carrera Big Five',
     hero_title: 'Recibe la IA que va con<br><span class="hl">tu personalidad</span>',
     hero_sub: 'Un test de 25 preguntas basado en la psicología Big Five (OCEAN)<br>para encontrar tu aliado de IA y claves para tu carrera.',
-    hero_cta1: 'Empezar test gratis · 3 min', hero_about_btn: '¿Qué es OCEAN?',
+    hero_cta1: 'Empezar test gratis · 3 min', hero_about_btn: '¿Qué es OCEAN?', hero_compare_link: 'Compara tu OCEAN con un amigo →',
     stat_questions: 'Preguntas', stat_jobs: 'Áreas profesionales', stat_types: 'Tipos de personalidad', stat_tools: 'Herramientas de IA',
     ts_label: '32 tipos OCEAN', ts_title: '¿Cuál es mi tipo?',
     ts_sub: 'De la combinación de 5 dimensiones nacen 32 tipos de personalidad distintos',
@@ -3662,6 +3845,12 @@ function setLang(lang, persist) {
   });
   const blogLink = document.getElementById('navBlogLink');
   if (blogLink) blogLink.setAttribute('href', lang === 'ko' ? '/blog/' : '/en/blog/');
+  document.querySelectorAll('a[data-compare-entry]').forEach((a) => {
+    const placement = a.getAttribute('data-compare-entry') || 'home';
+    const src = placement === 'type' ? 'type_compare' : 'home_compare';
+    const base = lang === 'en' ? '/en/' : lang === 'es' ? '/es/' : '/';
+    a.setAttribute('href', base + '?start=1&lang=' + lang + '&src=' + src);
+  });
   renderJobGrid();
   renderPersonaGrid();
   renderLMGuide();
@@ -4128,10 +4317,49 @@ const UTM = (function () {
   } catch (e) {}
   return cur;
 })();
-const ENTRY_SOURCE = /[?&]start=1(&|$)/.test(location.search) ? 'type_page' : 'direct';
+// src=home_compare|type_compare is the internal compare-entry param.
+// Do not use ?ref= for this: ref is reserved for friend-compare scores
+// (v1_o..c..e..a..n..) and any other ref value fires referral_land (ref_valid=false)
+// and clears a stored friend ref.
+const ENTRY_SOURCE = (function () {
+  try {
+    const src = new URLSearchParams(location.search).get('src') || '';
+    if (src === 'home_compare' || src === 'type_compare') return src;
+  } catch (e) {}
+  return /[?&]start=1(&|$)/.test(location.search) ? 'type_page' : 'direct';
+})();
 function track(name, params) {
   try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {}
 }
+// Home compare-entry text link: fire compare_entry_click, then flush before navigate.
+// Type/blog pages use the same event from cta_track.js.
+document.addEventListener('click', function (e) {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const a = t.closest('a[data-compare-entry]');
+  if (!a) return;
+  const placement = a.getAttribute('data-compare-entry') || 'home';
+  const params = { placement: placement };
+  const plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
+    (!a.target || a.target === '_self') && !e.defaultPrevented;
+  if (!plain) {
+    track('compare_entry_click', params);
+    return;
+  }
+  e.preventDefault();
+  const href = a.href;
+  let done = false;
+  const go = function () {
+    if (done) return;
+    done = true;
+    location.href = href;
+  };
+  track('compare_entry_click', params);
+  setTimeout(function () {
+    try { window.dispatchEvent(new Event('pagehide')); } catch (err) {}
+  }, 0);
+  setTimeout(go, 200);
+}, true);
 // test_start: 홈 CTA 등 실제 시작 클릭에서는 즉시 1회만 보낸다.
 // ?start=1 자동 오픈(유형 페이지·친구 비교·링크 미리보기)은 퀴즈 화면의
 // 첫 실제 입력(pointerdown/keydown) 때만 보낸다. 미리보기·fbclid 무관심 방문은 제외.
@@ -4688,71 +4916,188 @@ function startQuiz(opts) {
   emitTestStart(startParams, deferTrack && !isRetake);
 }
 
-function renderQuestion() {
-  const q = shuffledQuestions[currentQ];
-  const total = shuffledQuestions.length;
-  const pct = Math.round((currentQ / total) * 100);
+const QUIZ_PAGE_SIZE = 5;
+// 현재 페이지의 첫 문항 인덱스(0, 5, 10, 15, 20). currentQ 는 언어 전환 저장/복원에도 쓰이므로 그대로 유지한다.
+function quizPageStart() {
+  const total = shuffledQuestions.length || 25;
+  const p = Math.floor((currentQ || 0) / QUIZ_PAGE_SIZE) * QUIZ_PAGE_SIZE;
+  return Math.max(0, Math.min(p, Math.max(0, total - QUIZ_PAGE_SIZE)));
+}
+function quizPageEnd() {
+  return Math.min(quizPageStart() + QUIZ_PAGE_SIZE, shuffledQuestions.length);
+}
+function quizAnsweredCount() {
+  return answers.filter(function (a) { return a != null; }).length;
+}
+function quizPageAllAnswered() {
+  if (!shuffledQuestions.length) return false;
+  for (let i = quizPageStart(); i < quizPageEnd(); i++) if (answers[i] == null) return false;
+  return true;
+}
+function quizCurrentIndex() {
+  // 이 페이지에서 아직 답하지 않은 첫 문항 = '현재 문항'
+  for (let i = quizPageStart(); i < quizPageEnd(); i++) if (answers[i] == null) return i;
+  return -1;
+}
 
-  const u = UI();
-  document.getElementById('progressText').textContent = u.qOf ? u.qOf(currentQ + 1, total) : `질문 ${currentQ + 1} / ${total}`;
-  document.getElementById('progressPct').textContent = `${pct}%`;
+function updateQuizProgress() {
+  const total = shuffledQuestions.length;
+  const start = quizPageStart();
+  const end = quizPageEnd();
+  const pages = Math.ceil(total / QUIZ_PAGE_SIZE);
+  const page = Math.floor(start / QUIZ_PAGE_SIZE) + 1;
+  const answered = quizAnsweredCount();
+  const pct = total ? Math.round((answered / total) * 100) : 0;
+  const el = document.getElementById('progressText');
+  if (el) el.textContent = L(`질문 ${start + 1}–${end} / ${total}`, `Questions ${start + 1}–${end} / ${total}`, `Preguntas ${start + 1}–${end} / ${total}`);
+  const pg = document.getElementById('progressPage');
+  if (pg) pg.textContent = L(`${page} / ${pages} 페이지`, `Page ${page} / ${pages}`, `Página ${page} / ${pages}`);
+  const pc = document.getElementById('progressPct');
+  if (pc) pc.textContent = `${pct}%`;
   document.getElementById('progressFill').style.width = pct + '%';
+  const bar = document.querySelector('#screen-quiz .progress-bar');
+  if (bar) { bar.setAttribute('aria-valuenow', String(answered)); bar.setAttribute('aria-valuemax', String(total)); }
+}
+
+function renderQuestion() {
+  const total = shuffledQuestions.length;
+  const start = quizPageStart();
+  const end = quizPageEnd();
+  currentQ = start;
+  updateQuizProgress();
+
+  const likertLabel = (opt) => L(opt.label, window.EN && EN.likert[opt.value - 1], window.ES && ES.likert[opt.value - 1]);
+  const endLeft = likertLabel(LIKERT[0]);
+  const endRight = likertLabel(LIKERT[LIKERT.length - 1]);
+  const mid = (LIKERT.length - 1) / 2;
 
   const area = document.getElementById('questionArea');
-  area.innerHTML = `
-    <div class="q-card fade-up">
-      <div class="q-number">Q${currentQ + 1}</div>
-      <div class="q-text">${L(q.text, window.EN && EN.questions[q.i], window.ES && ES.questions[q.i])}</div>
-      <div class="likert-scale">
-        ${LIKERT.map(opt => `
-          <div class="likert-option ${answers[currentQ] === opt.value ? 'selected' : ''}"
-               onclick="selectAnswer(${opt.value})">
-            <div class="likert-dot"></div>
-            <span class="likert-label">${L(opt.label, window.EN && EN.likert[opt.value - 1], window.ES && ES.likert[opt.value - 1])}</span>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `;
+  let html = '<div class="qp-list">';
+  for (let qi = start; qi < end; qi++) {
+    const q = shuffledQuestions[qi];
+    const circles = LIKERT.map((opt, oi) => {
+      const side = oi < mid ? 'neg' : oi > mid ? 'pos' : 'mid';
+      const size = Math.round(Math.abs(oi - mid)); // 0 = 가운데(가장 작음)
+      const sel = answers[qi] === opt.value;
+      return `<button type="button" class="qp-opt qp-${side} qp-sz${size}${sel ? ' selected' : ''}" role="radio" aria-checked="${sel ? 'true' : 'false'}" aria-label="${escapeQuizAttr(likertLabel(opt))}" data-q="${qi}" data-val="${opt.value}" onclick="selectAnswer(${opt.value}, ${qi})"><span class="qp-circle" aria-hidden="true"></span></button>`;
+    }).join('');
+    html += `
+    <div class="qp-q" id="qp-q-${qi}" data-q="${qi}">
+      <div class="qp-text" id="qp-text-${qi}">${L(q.text, window.EN && EN.questions[q.i], window.ES && ES.questions[q.i])}</div>
+      <div class="qp-scale" role="radiogroup" aria-labelledby="qp-text-${qi}">${circles}</div>
+      <div class="qp-ends" aria-hidden="true"><span class="qp-end-neg">${endLeft}</span><span class="qp-end-pos">${endRight}</span></div>
+    </div>`;
+  }
+  html += '</div>';
+  area.innerHTML = html;
 
+  updateQuizStates();
   updateNextBtn();
+}
+
+function escapeQuizAttr(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+function updateQuizStates() {
+  const cur = quizCurrentIndex();
+  document.querySelectorAll('#questionArea .qp-q').forEach(function (el) {
+    const qi = +el.dataset.q;
+    const answered = answers[qi] != null;
+    el.classList.toggle('is-answered', answered);
+    el.classList.toggle('is-current', qi === cur);
+    el.classList.toggle('is-upcoming', !answered && qi !== cur);
+  });
+  const hint = document.getElementById('quizNextHint');
+  if (hint) {
+    const missing = [];
+    for (let i = quizPageStart(); i < quizPageEnd(); i++) if (answers[i] == null) missing.push(i + 1);
+    hint.textContent = missing.length
+      ? L(`이 페이지의 남은 문항: ${missing.length}개`, missing.length === 1 ? '1 question left on this page' : `${missing.length} questions left on this page`, missing.length === 1 ? 'Queda 1 pregunta en esta página' : `Quedan ${missing.length} preguntas en esta página`)
+      : '';
+    hint.hidden = !missing.length;
+  }
+}
+
+function scrollToQuizTarget(el) {
+  if (!el) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.querySelector('#screen-quiz .quiz-header');
+  const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
 }
 
 function getDimEmoji(dim) {
   return { O: '🔮', C: '📐', E: '⚡', A: '💚', N: '🌊' }[dim];
 }
 
-function selectAnswer(val) {
-  answers[currentQ] = val;
+function selectAnswer(val, qi) {
+  if (typeof qi !== 'number') qi = currentQ;
+  if (!(qi >= quizPageStart() && qi < quizPageEnd())) return;
+  answers[qi] = val;
   flushPendingTestStart();
-  document.querySelectorAll('.likert-option').forEach((opt, i) => {
-    opt.classList.toggle('selected', LIKERT[i].value === val);
-  });
+  const qEl = document.getElementById('qp-q-' + qi);
+  if (qEl) {
+    qEl.querySelectorAll('.qp-opt').forEach(function (opt) {
+      const sel = +opt.dataset.val === val;
+      opt.classList.toggle('selected', sel);
+      opt.setAttribute('aria-checked', sel ? 'true' : 'false');
+    });
+  }
+  updateQuizProgress();
+  updateQuizStates();
   updateNextBtn();
+
+  // 같은 페이지에서 다음에 답하지 않은 문항으로 부드럽게 이동.
+  // 뒤쪽에 남은 문항이 없으면, 앞쪽에 건너뛴 문항 → 없으면 '다음' 버튼.
+  let target = -1;
+  for (let i = qi + 1; i < quizPageEnd(); i++) if (answers[i] == null) { target = i; break; }
+  if (target < 0) target = quizCurrentIndex();
+  setTimeout(function () {
+    if (target >= 0) scrollToQuizTarget(document.getElementById('qp-q-' + target));
+    else scrollToQuizTarget(document.querySelector('#screen-quiz .quiz-nav'));
+  }, 180);
 }
 
 function updateNextBtn() {
   const btn = document.getElementById('btnNext');
-  const hasAnswer = answers[currentQ] !== null;
-  btn.classList.toggle('ready', hasAnswer);
-  btn.textContent = currentQ === shuffledQuestions.length - 1 ? L('결과 보기 ✨', UI().seeResult) : L('다음 →', UI().next);
+  const ready = quizPageAllAnswered();
+  btn.classList.toggle('ready', ready);
+  btn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+  const lastPage = quizPageEnd() >= shuffledQuestions.length;
+  btn.textContent = lastPage ? L('결과 보기 ✨', UI().seeResult) : L('다음 →', UI().next);
+  const prev = document.getElementById('btnPrev');
+  if (prev) {
+    const first = quizPageStart() === 0;
+    prev.disabled = first;
+    prev.hidden = first;
+  }
 }
 
 function nextQuestion() {
-  if (answers[currentQ] === null) return;
-  if (currentQ < shuffledQuestions.length - 1) {
-    currentQ++;
+  if (!quizPageAllAnswered()) {
+    const t = quizCurrentIndex();
+    if (t >= 0) scrollToQuizTarget(document.getElementById('qp-q-' + t));
+    return;
+  }
+  if (quizPageEnd() < shuffledQuestions.length) {
+    currentQ = quizPageEnd();
+    // 이전과 같은 시점: 5·10·15·20번째 문항을 지나 다음 묶음으로 넘어갈 때
     if (currentQ % 5 === 0) track('quiz_progress', Object.assign({ answered: currentQ }, jobParams()));
     renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'auto' });
   } else {
     promptJobThenResults();
   }
 }
 
 function prevQuestion() {
-  if (currentQ > 0) {
-    currentQ--;
+  const start = quizPageStart();
+  if (start > 0) {
+    currentQ = start - QUIZ_PAGE_SIZE;
     renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 }
 
@@ -5406,6 +5751,106 @@ function fixTraitPctDeep(obj, scores, code) {
   return obj;
 }
 
+// ── 결과지: "AI한테 이렇게 물어보세요" (한국어 전용) ──
+// 상황별 프롬프트에 사용자의 실제 5개 점수를 채워 넣고, 복사 / ChatGPT·Claude 열기 버튼을 제공한다.
+// EN/ES 결과 화면에는 표시하지 않는다 (번역 미적용).
+const APG_PROMPTS = [
+  { id: 'basic', chip: '기본', q: '', body: '내 강점 3개와 주의할 점 2개를 일상 예시로 설명해 줘.' },
+  { id: 'student', chip: '학생·취준생', q: '나한테 맞는 직업이 뭘까?', body: '이 결과를 보고 나한테 맞을 만한 직무 5개를 추천해 줘. 각각 왜 맞는지, 어떤 점이 힘들 수 있는지도 알려 줘. 자기소개서에 쓸 강점 문장도 2개 만들어 줘.' },
+  { id: 'worker', chip: '직장인·이직', q: '지금 일이 나랑 맞나?', body: '나는 지금 ___ 일을 하고 있어. 이 성향이랑 잘 맞는 부분과 스트레스를 받는 부분을 나눠서 설명해 줘. 이직한다면 어떤 환경이 나을지도 알려 줘.' },
+  { id: 'manager', chip: '팀장·관리자', q: '팀원이랑 어떻게 일하지?', body: '내 성향 기준으로 내 리더십 스타일과 맹점을 알려 줘. 외향성이 낮은 팀원에게 피드백을 줄 때 쓸 수 있는 말투 예시도 3개 만들어 줘.' },
+  { id: 'freelance', chip: '프리랜서·창업가', q: '혼자 일할 때 뭘 조심해야 하지?', body: '이 성향으로 혼자 일할 때 생기기 쉬운 문제와 해결 루틴을 알려 줘. 일주일 동안 실천할 계획으로 정리해 줘.' },
+  { id: 'interview', chip: '면접 준비', q: '내 성격을 어떻게 말하지?', body: '이 결과를 바탕으로 "본인의 장단점은?" 질문에 할 30초 답변을 만들어 줘. 단점은 개선 노력이 보이게 써 줘.' },
+  { id: 'relationship', chip: '인간관계', q: '왜 자꾸 부딪히지?', body: '상대는 이런 성향 같아: ___. 우리가 자주 부딪히는 이유와 대화할 때 쓸 수 있는 팁 3개를 알려 줘.' }
+];
+function apgEsc(t) {
+  return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function apgScoreLine(scores) {
+  const p = k => Math.round(Number(scores && scores[k]) || 0) + '%';
+  return `내 빅파이브 결과야: 개방성 ${p('O')}, 성실성 ${p('C')}, 외향성 ${p('E')}, 친화성 ${p('A')}, 정서 안정성 ${p('N')}.`;
+}
+function apgFullPrompt(i) {
+  const item = APG_PROMPTS[i] || APG_PROMPTS[0];
+  return apgScoreLine(window._lastScores || {}) + '\n' + item.body;
+}
+function aiPromptGuideHTML(scores) {
+  if ((window.LANG || 'ko') !== 'ko') return '';
+  const chips = APG_PROMPTS.map((it, i) => `<button type="button" class="apg-chip${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" data-i="${i}" onclick="apgSelect(this)">${it.chip}</button>`).join('');
+  const first = apgFullPrompt(0);
+  const enc = encodeURIComponent(first);
+  return `
+    <div class="ra-card apg-section fade-up-d3" id="aiPromptGuide">
+      <div class="ra-h">💬 AI한테 이렇게 물어보세요</div>
+      <p class="apg-sub">상황을 고르고 <b>복사</b>를 누른 뒤, 자주 쓰는 AI 채팅창에 붙여 넣으세요. 내 점수 다섯 개가 이미 들어가 있어요.</p>
+      <div class="apg-chips" role="tablist" aria-label="상황별 질문">${chips}</div>
+      <div class="apg-q" id="apgQ" hidden></div>
+      <div class="apg-prompt" id="apgPrompt">${apgEsc(first)}</div>
+      <div class="apg-actions">
+        <button type="button" class="apg-btn copy" id="apgCopy" onclick="apgCopy()">📋 복사</button>
+        <a class="apg-btn" id="apgChatGPT" href="https://chatgpt.com/?q=${enc}" target="_blank" rel="noopener noreferrer" onclick="apgOpen('chatgpt')">ChatGPT ↗</a>
+        <a class="apg-btn" id="apgClaude" href="https://claude.ai/new?q=${enc}" target="_blank" rel="noopener noreferrer" onclick="apgOpen('claude')">Claude ↗</a>
+      </div>
+      <p class="apg-note" id="apgNote" hidden>___ 로 비워 둔 곳은 내 상황에 맞게 바꿔 주세요.</p>
+      <p class="apg-foot">AI 답변은 참고용이에요. 일주일 동안 하나만 직접 해&nbsp;보세요.</p>
+    </div>`;
+}
+function apgSelect(btn) {
+  const i = parseInt(btn.dataset.i, 10) || 0;
+  const card = btn.closest('.apg-section'); if (!card) return;
+  card.querySelectorAll('.apg-chip').forEach(b => { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  const item = APG_PROMPTS[i];
+  const q = card.querySelector('#apgQ');
+  if (q) { q.textContent = item.q ? '“' + item.q + '”' : ''; q.hidden = !item.q; }
+  const text = apgFullPrompt(i);
+  const box = card.querySelector('#apgPrompt'); if (box) box.textContent = text;
+  const enc = encodeURIComponent(text);
+  const g = card.querySelector('#apgChatGPT'); if (g) g.href = 'https://chatgpt.com/?q=' + enc;
+  const c = card.querySelector('#apgClaude'); if (c) c.href = 'https://claude.ai/new?q=' + enc;
+  card.dataset.active = String(i);
+  const note = card.querySelector('#apgNote'); if (note) note.hidden = text.indexOf('___') === -1;
+  track('ai_prompt_tab', { prompt_id: item.id });
+}
+function apgCopyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+    return navigator.clipboard.writeText(text).catch(() => apgLegacyCopy(text));
+  }
+  return apgLegacyCopy(text);
+}
+function apgLegacyCopy(text) {
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    ok ? resolve() : reject(new Error('copy failed'));
+  });
+}
+function apgCopy() {
+  const card = document.getElementById('aiPromptGuide'); if (!card) return;
+  const i = parseInt(card.dataset.active || '0', 10) || 0;
+  const text = apgFullPrompt(i);
+  const btn = document.getElementById('apgCopy');
+  apgCopyText(text).then(() => {
+    if (btn) { btn.textContent = '✓ 복사됨'; btn.classList.add('done'); clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = '📋 복사'; btn.classList.remove('done'); }, 2000); }
+    showShareToast('프롬프트를 복사했어요. AI 채팅창에 붙여 넣어 보세요.');
+    track('ai_prompt_copy', { prompt_id: APG_PROMPTS[i].id, method: 'copy' });
+  }).catch(() => {
+    showShareToast('복사하지 못했어요. 위 문장을 길게 눌러 직접 복사해 주세요.');
+  });
+}
+function apgOpen(tool) {
+  const card = document.getElementById('aiPromptGuide');
+  const i = card ? (parseInt(card.dataset.active || '0', 10) || 0) : 0;
+  track('ai_prompt_open', { prompt_id: APG_PROMPTS[i].id, tool: tool });
+}
+
 // 결과지 A안 UI 토글
 function raTab(btn) {
   const card = btn.closest('.ra-card'); if (!card) return;
@@ -5414,9 +5859,37 @@ function raTab(btn) {
   card.querySelectorAll('.ra-list').forEach(u => { u.style.display = u.dataset.n === n ? '' : 'none'; });
   if (n === '2') track('detail_open', { section: 'growth' });
 }
+// 앞쪽 n문장(lead)과 나머지(rest)로 나눈다. 원문 글자는 바꾸지 않고 표시만 나눈다.
+function splitLeadSentences(html, n) {
+  const s = String(html == null ? '' : html);
+  const re = /[.!?。！？]+["'”’」』)]*(?=\s|<|$)/g;
+  let m, count = 0, cut = -1;
+  while ((m = re.exec(s))) {
+    // 태그 안(속성)에서는 자르지 않는다
+    const before = s.slice(0, m.index);
+    if (before.lastIndexOf('<') > before.lastIndexOf('>')) continue;
+    count++;
+    if (count >= n) { cut = m.index + m[0].length; break; }
+  }
+  if (cut < 0) return { lead: s, rest: '' };
+  const rest = s.slice(cut).trim();
+  if (!rest || rest.replace(/<[^>]*>/g, '').trim().length < 2) return { lead: s, rest: '' };
+  return { lead: s.slice(0, cut).trim(), rest: rest };
+}
+
+function raTogglePoint(btn) {
+  const rest = document.getElementById(btn.getAttribute('aria-controls')); if (!rest) return;
+  const open = rest.hidden;
+  rest.hidden = !open;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.textContent = open ? L('접기 ▴', 'Show less ▴', 'Ver menos ▴') : L('더 보기 ▾', 'Read more ▾', 'Leer más ▾');
+  if (open) track('detail_open', { section: 'strength_point' });
+}
+
 function raToggleInsight(btn) {
-  const el = document.getElementById('raInsight'); if (!el) return;
-  const open = el.classList.toggle('ra-clamp3') === false;
+  const rest = document.getElementById('raInsightRest'); if (!rest) return;
+  const open = rest.hidden;
+  rest.hidden = !open;
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   btn.textContent = open ? L('접기 ▴', 'Show less ▴', 'Ver menos ▴') : L('더 보기 ▾', 'Read more ▾', 'Leer más ▾');
   if (open) track('detail_open', { section: 'insight' });
@@ -5500,18 +5973,30 @@ function renderResults(scores) {
   }).join('');
 
   // ── 강점 | 보완 탭 (각 3개까지) ──
-  const raItem = s => {
-    const m = String(s).match(/^([^:：]{2,40})[:：]\s*([\s\S]*)$/);
-    return m ? `<li><b>${m[1]}</b> ${m[2]}</li>` : `<li>${s}</li>`;
+  const moreLbl = L('더 보기 ▾', 'Read more ▾', 'Leer más ▾');
+  let raRestSeq = 0;
+  const raItem = (s, icon) => {
+    const str = String(s);
+    const m = str.match(/^([^:：]{2,40})[:：]\s*([\s\S]*)$/);
+    const title = m ? m[1] : '';
+    const body = m ? m[2] : str;
+    // 제목이 있으면 제목만 먼저 보여 주고 설명은 접는다. 제목이 없으면 첫 문장만 보여 준다.
+    const parts = title ? { lead: '', rest: body } : splitLeadSentences(body, 1);
+    const id = 'raPt' + (++raRestSeq);
+    const restHTML = parts.rest ? `<span class="ra-pt-rest" id="${id}" hidden>${parts.rest}</span>` : '';
+    const moreHTML = parts.rest ? ` <button type="button" class="ra-more ra-pt-more" aria-expanded="false" aria-controls="${id}" onclick="raTogglePoint(this)">${moreLbl}</button>` : '';
+    return `<li class="ra-pt"><span class="ra-pt-ico" aria-hidden="true">${icon}</span><div class="ra-pt-body">${title ? `<b class="ra-pt-title">${title}</b>` : ''}${parts.lead ? `<span class="ra-pt-lead">${parts.lead}</span>` : ''}${parts.lead && restHTML ? ' ' : ''}${restHTML}${moreHTML}</div></li>`;
   };
+  const raStrengths = v2 && v2.strengths?.length ? v2.strengths.slice(0, 3).map(x => raItem(x, '✅')).join('') : '';
+  const raGrowth = v2 ? (v2.growth_points || []).slice(0, 3).map(x => raItem(x, '🔧')).join('') : '';
   const v2StrengthsSection = v2 && v2.strengths?.length ? `
     <div class="ra-card ocean-profile-section fade-up-d2" id="raSG">
       <div class="ra-tabs" role="tablist">
         <button class="ra-tab on" role="tab" aria-selected="true" data-n="1" onclick="raTab(this)">✅ ${L('핵심 강점', U.strengths)}</button>
         ${(v2.growth_points || []).length ? `<button class="ra-tab" role="tab" aria-selected="false" data-n="2" onclick="raTab(this)">🔧 ${L('보완 포인트', U.growth)}</button>` : ''}
       </div>
-      <ul class="ra-list" data-n="1">${v2.strengths.slice(0, 3).map(raItem).join('')}</ul>
-      <ul class="ra-list" data-n="2" style="display:none">${(v2.growth_points || []).slice(0, 3).map(raItem).join('')}</ul>
+      <ul class="ra-list" data-n="1">${raStrengths}</ul>
+      <ul class="ra-list" data-n="2" style="display:none">${raGrowth}</ul>
     </div>` : '';
 
   // ── AI 섹션: 메인 도구 1개 + 나머지는 한 줄 칩 ──
@@ -5666,19 +6151,21 @@ function renderResults(scores) {
       </div>`;
   }
 
+  const insightParts = splitLeadSentences(insightText, 1);
+
   const rc = document.getElementById('resultsContent');
   rc.classList.add('ra');
   rc.innerHTML = `
     ${compareSectionHTML}
     <!-- 유형 카드 -->
-    <div class="ra-card ra-banner result-banner-16p fade-up" style="background:linear-gradient(135deg,${bannerBg} 0%,#fff 100%)">
-      <div class="ra-emoji" style="background:${bannerColor};box-shadow:0 0 0 6px ${bannerColor}22">${emoji}</div>
-      <div class="rb-content">
-        <div class="rb-job-pill" style="background:#fff;color:${bannerColor};border:1px solid ${bannerColor}33">🌊 ${L('분석 완료', U.done)} · ${job?.icon || ''} ${jobLabel(job)}</div>
-        <div class="rb-name" style="color:${bannerColor}">${master.name}</div>
-        ${personaTitle ? `<div class="rb-persona-title" style="color:${bannerColor}">"${personaTitle}"</div>` : ''}
-        <div class="rb-tagline ra-muted">${master.summary}</div>
-      </div>
+    <div class="ra-card ra-banner ra-hero result-banner-16p fade-up" style="background:linear-gradient(160deg,${bannerBg} 0%,#fff 78%)">
+      <div class="rb-job-pill" style="background:#fff;color:${bannerColor};border:1px solid ${bannerColor}33">🌊 ${L('분석 완료', U.done)} · ${job?.icon || ''} ${jobLabel(job)}</div>
+      <div class="rb-kicker">${L('당신의 성격 유형은', 'Your personality type is', 'Tu tipo de personalidad es')}</div>
+      <div class="ra-emoji rb-hero-emoji" aria-hidden="true" style="background:${bannerColor};box-shadow:0 0 0 8px ${bannerColor}1f">${emoji}</div>
+      <div class="rb-name" style="color:${bannerColor}">${master.name}</div>
+      <div class="rb-code" aria-label="${L('성향 코드', 'Personality code', 'Código de personalidad')} ${code}">${dimKeys.map((k, i) => `<span class="rb-code-d"><small style="color:${barColors[k]}">${k}</small><b style="color:${code[i] === '1' ? barColors[k] : '#9CA3AF'}">${code[i]}</b></span>`).join('')}</div>
+      ${master.summary ? `<blockquote class="rb-quote" style="border-left-color:${bannerColor}">${master.summary}</blockquote>` : ''}
+      ${personaTitle ? `<div class="rb-persona-title" style="color:${bannerColor}">"${personaTitle}"</div>` : ''}
     </div>
 
     <!-- OCEAN 점수: 레이더 + 5개 막대 -->
@@ -5717,8 +6204,8 @@ function renderResults(scores) {
     <!-- 성향 공감 리포트 (3줄 + 더 보기) -->
     <div class="ra-card insight-section fade-up-d2">
       <div class="ra-h">🎭 ${L('성향 공감 리포트', U.insight)}</div>
-      <div class="insight-text ra-clamp3" id="raInsight">${insightText}</div>
-      <button class="ra-more" id="raInsightMore" type="button" aria-expanded="false" onclick="raToggleInsight(this)">${L('더 보기 ▾', 'Read more ▾', 'Leer más ▾')}</button>
+      <div class="insight-text" id="raInsight">${insightParts.rest ? `<span class="ra-lead">${insightParts.lead}</span> <span class="ra-rest" id="raInsightRest" hidden>${insightParts.rest}</span>` : insightText}</div>
+      ${insightParts.rest ? `<button class="ra-more" id="raInsightMore" type="button" aria-expanded="false" aria-controls="raInsightRest" onclick="raToggleInsight(this)">${L('더 보기 ▾', 'Read more ▾', 'Leer más ▾')}</button>` : ''}
       ${enNoJob ? `<div style="margin-top:10px;font-size:13.5px;color:var(--text-secondary)">${U.koNote}</div>` : ''}
     </div>
 
@@ -5727,6 +6214,9 @@ function renderResults(scores) {
 
     <!-- AI -->
     ${prescriptionHTML}
+
+    <!-- AI한테 이렇게 물어보세요 (KO) -->
+    ${aiPromptGuideHTML(scores)}
 
     <!-- 상세 (접힘) -->
     ${foldsHTML}
@@ -5749,9 +6239,6 @@ function renderResults(scores) {
       el.style.width = el.dataset.pct + '%';
     });
     drawRadar(scores);
-    // 3줄 안에 다 들어가면 '더 보기' 숨김
-    const ins = document.getElementById('raInsight'), more = document.getElementById('raInsightMore');
-    if (ins && more && ins.scrollHeight <= ins.clientHeight + 2) more.style.display = 'none';
   }, 100);
 
   persistResult(scores);
