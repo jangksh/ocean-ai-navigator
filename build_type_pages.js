@@ -968,6 +968,12 @@ function buildTypePages() {
 const BLOG_POSTS = [
   {
     lang: 'ko',
+    path: '/blog/agreeableness-careers-bigfive/',
+    lastmod: '2026-12-10',
+    datePublished: '2026-12-10',
+  },
+  {
+    lang: 'ko',
     path: '/blog/ocean-test/',
     lastmod: '2026-12-04',
     datePublished: '2026-12-04',
@@ -981,26 +987,26 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/emotional-stability-careers-bigfive/',
-    lastmod: '2026-12-03',
+    lastmod: '2026-12-10',
     datePublished: '2026-12-03',
   },
   {
     lang: 'ko',
     path: '/blog/openness-careers-bigfive/',
-    lastmod: '2026-12-03',
+    lastmod: '2026-12-10',
     datePublished: '2026-11-29',
   },
   {
     lang: 'ko',
     path: '/blog/bigfive-job-seeker-resume-strengths/',
-    lastmod: '2026-12-05',
+    lastmod: '2026-12-10',
     datePublished: '2026-11-28',
   },
   {
     lang: 'ko',
     path: '/blog/extraversion-introversion-careers-bigfive/',
     pairPath: '/en/blog/extraversion-introversion-at-work-careers/',
-    lastmod: '2026-12-05',
+    lastmod: '2026-12-10',
     datePublished: '2026-11-28',
   },
   {
@@ -1012,13 +1018,13 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/sbti-vs-bigfive-ocean/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-10',
     datePublished: '2026-11-17',
   },
   {
     lang: 'ko',
     path: '/blog/free-personality-test-career-bigfive/',
-    lastmod: '2026-12-03',
+    lastmod: '2026-12-10',
     datePublished: '2026-11-16',
   },
   {
