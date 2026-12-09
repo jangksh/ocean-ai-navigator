@@ -58,7 +58,7 @@ for (const rel of files) {
   check(stickyIdx > landingClose && landingClose > landingStart, prefix + 'sticky CTA is outside #screen-landing');
 
   check(html.includes('.hero-char-side { display: none; }'), prefix + 'mobile illustration hidden so CTA stays above the fold');
-  check(html.includes('padding: 80px 20px 28px'), prefix + 'tighter mobile hero top padding');
+  check(html.includes('padding: 104px 20px 28px'), prefix + 'tighter mobile hero top padding (104px clears the two-row mobile header)');
   check(html.includes("function updateHeroStickyCta()"), prefix + 'sticky visibility helper present');
   check(html.includes("hero_trust:"), prefix + 'hero_trust in STRINGS');
   check((html.match(/hero_cta1: '무료 테스트 시작'/g) || []).length === 1, prefix + 'KO CTA string updated once');
@@ -68,6 +68,20 @@ for (const rel of files) {
   check(!/hero_cta1: 'Start free test · 3 min'/.test(html), prefix + 'hero_cta1 EN no longer includes time');
   check(!/hero_cta1: 'Empezar test gratis · 3 min'/.test(html), prefix + 'hero_cta1 ES no longer includes time');
   check((html.match(/id="btnStartHero"[^>]*>[^<]*· 3/ ) || []).length === 0, prefix + 'visible hero button does not pack time into the label');
+}
+
+// Mobile header regression: the one-row mobile header (logo + nav side by side, horizontally
+// scrolling nav) cut off "AI 도구 소개" and pushed "블로그" off-screen at 320-390px.
+// The mobile header must keep the logo row + nav row layout (nav may wrap, never scroll sideways).
+for (const f of ['index.html', 'en/index.html', 'es/index.html']) {
+  const html = fs.readFileSync(f, 'utf8');
+  const m = html.match(/@media \(max-width: 768px\) \{\s*\/\* Mobile header[\s\S]*?\n\}/);
+  const block = html.slice(html.indexOf('/* Mobile header:'), html.indexOf('/* Phones: keep the fixed'));
+  check(block.length > 0, f + ': mobile header block present');
+  check(/\.landing-logo \{[^}]*width: 100% !important/.test(block), f + ': mobile logo takes its own row');
+  check(/\.landing-nav \{[^}]*flex-wrap: wrap !important/.test(block), f + ': mobile nav wraps instead of scrolling');
+  check(!/\.landing-nav \{[^}]*overflow-x: auto/.test(block), f + ': mobile nav has no horizontal scroll');
+  check(!/flex-wrap: nowrap !important; overflow-x: auto/.test(html), f + ': old one-row scrolling header not reintroduced');
 }
 
 if (failed) {
