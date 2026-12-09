@@ -1353,11 +1353,21 @@
 .landing-nav-link:hover { background: var(--ocean-light) !important; color: var(--text-primary) !important; text-decoration: none !important; }
 .landing-nav { gap: 4px !important; position: absolute !important; left: 50% !important; transform: translateX(-50%) !important; }
 
+/* Mobile header: logo on its own row, the 4 nav links on a second row (wraps if needed) so nothing is cut off at 320-390px. */
 @media (max-width: 768px) {
-  .landing-header { padding: 8px 16px !important; height: auto !important; min-height: 56px !important; flex-wrap: wrap !important; justify-content: center !important; }
-  .landing-logo { width: 100% !important; text-align: center !important; }
-  .landing-nav { position: static !important; transform: none !important; left: auto !important; justify-content: center !important; width: 100% !important; gap: 2px !important; flex-wrap: wrap !important; }
-  .landing-nav-link { font-size: 12px !important; padding: 6px 10px !important; }
+  .landing-header { padding: 4px 8px 2px !important; height: auto !important; min-height: 0 !important; flex-wrap: wrap !important; justify-content: center !important; align-content: flex-start !important; gap: 0 !important; }
+  /* Logo row is tall enough to contain the fixed language button (top 16px + ~28px), so the button never covers the nav row. */
+  .landing-logo { width: 100% !important; text-align: center !important; font-size: 17px !important; line-height: 1.4 !important; padding: 9px 0 8px !important; }
+  .landing-nav { position: static !important; transform: none !important; left: auto !important; justify-content: center !important; width: 100% !important; gap: 0 !important; flex-wrap: wrap !important; overflow: visible !important; }
+  .landing-nav-link { font-size: 12px !important; padding: 4px 8px !important; white-space: nowrap !important; }
+}
+@media (max-width: 359px) {
+  .landing-nav-link { font-size: 11.5px !important; padding: 4px 6px !important; }
+}
+/* Phones: keep the fixed language button inside the logo row (vertically centred on it). */
+@media (max-width: 480px) {
+  .lang-switcher { top: 8px !important; right: 10px !important; }
+  body.lang-hint-open .lang-switcher { top: calc(var(--lang-hint-h, 40px) + 8px) !important; }
 }
 
 /* Landing screen full-width */
@@ -1433,17 +1443,58 @@
 @keyframes spin-cw { from{transform:rotate(0)} to{transform:rotate(360deg)} }
 @keyframes spin-ccw { from{transform:rotate(0)} to{transform:rotate(-360deg)} }
 @keyframes float-y { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+.hero-trust-line {
+  margin: 0 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: -0.2px;
+  line-height: 1.5;
+}
+.hero-about-link {
+  display: inline;
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.hero-about-link:hover { color: var(--wave-1); }
+.hero-compare-dot { margin: 0 8px; color: var(--text-secondary); opacity: 0.6; }
+.hero-cta-row { margin-bottom: 10px; }
+.hero-sticky-cta {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--card-border);
+  box-shadow: 0 -8px 24px rgba(15,15,35,0.08);
+}
+.hero-sticky-cta[hidden] { display: none !important; }
+.hero-sticky-cta .btn-hero-start { width: 100%; max-width: 420px; }
+.hero-sticky-trust { margin: 0; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+#screen-landing.has-sticky-cta { padding-bottom: 108px; }
 @media(max-width:860px) {
   .landing-hero-grid {
     grid-template-columns: 1fr;
-    padding: 128px 20px 36px;
+    padding: 104px 20px 28px;
     text-align: center;
-    gap: 16px;
+    gap: 12px;
   }
-  .hero-char-side { order: 0; display: flex; justify-content: center; }
-  .hero-cta-row { justify-content: center; margin-bottom: 16px; flex-direction: column; align-items: center; gap: 10px; }
-  .hero-compare-wrap { margin: -2px 0 16px; text-align: center; }
-  .hero-compare-link { font-size: 13px; }
+  .hero-char-side { display: none; }
+  .hero-cta-row { justify-content: center; margin-bottom: 8px; flex-direction: column; align-items: center; gap: 10px; }
+  .hero-trust-line { margin: 0 0 12px; text-align: center; font-size: 13px; }
+  .hero-compare-wrap { margin: 0 0 16px; text-align: center; }
+  .hero-compare-link, .hero-about-link { font-size: 13px; }
   .hero-stats-mini { justify-content: center; }
   .hero-badge-new { margin-bottom: 10px; padding: 5px 12px; font-size: 11px; }
   .hero-title-new { font-size: clamp(26px, 7vw, 34px); margin-bottom: 10px; letter-spacing: -0.8px; line-height: 1.2; }
@@ -1452,11 +1503,6 @@
   .btn-hero-about { padding: 12px 20px; font-size: 14px; }
   .char-stage-hero { width: 160px; height: 160px; overflow: hidden; }
   .csh-emoji { font-size: 56px; }
-}
-/* Short mobile viewports (iPhone SE, Facebook in-app ~390x700): hide the illustration so the start button stays above the fold. */
-@media(max-width:860px) and (max-height:740px) {
-  .hero-char-side { display: none; }
-  .landing-hero-grid { padding-bottom: 24px; gap: 12px; }
 }
 
 @keyframes orbit-dot { 0%{opacity:.45} 50%{opacity:.15} 100%{opacity:.45} }
@@ -2394,11 +2440,13 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         <h1 class="hero-title-new" data-i18n="hero_title">Un test de personalidad gratis<br><span class="hl">basado en el Big Five</span></h1>
         <p class="hero-sub-new" data-i18n="hero_sub">25 preguntas, unos 3 minutos. Un test Big Five (OCEAN) gratuito<br>que también te orienta en la carrera que encaja contigo.</p>
         <div class="hero-cta-row">
-          <button class="btn-hero-start" id="btnStartHero" data-cta-position="hero" onclick="startQuiz()" data-i18n="hero_cta1">Empezar test gratis · 3 min</button>
-          <button class="btn-hero-about" onclick="showScreen('about')" data-i18n="hero_about_btn">¿Qué es OCEAN?</button>
+          <button class="btn-hero-start" id="btnStartHero" data-cta-position="hero" onclick="startQuiz()" data-i18n="hero_cta1">Empezar test gratis</button>
         </div>
+        <p class="hero-trust-line" data-i18n="hero_trust">Gratis · unos 3 min · sin registro</p>
         <p id="socialProof" class="hero-social-proof" hidden></p>
         <p class="hero-compare-wrap">
+          <button type="button" class="hero-about-link" onclick="showScreen('about')" data-i18n="hero_about_btn">¿Qué es OCEAN?</button>
+          <span class="hero-compare-dot" aria-hidden="true">·</span>
           <a class="hero-compare-link" href="/es/?start=1&amp;lang=es&amp;src=home_compare" data-compare-entry="home" data-i18n="hero_compare_link">Compara tu OCEAN con un amigo →</a>
         </p>
         <div class="hero-stats-mini">
@@ -3475,7 +3523,7 @@ const STRINGS = {
     hero_badge: '🌊 OCEAN AI Navigator · 무료 빅파이브 성격·커리어 테스트',
     hero_title: '무료 성격 검사로<br><span class="hl">맞는 일을 찾아보세요</span>',
     hero_sub: '빅파이브(OCEAN) 기반의 무료 성격 검사입니다.<br>25문항, 약 3분이면 성향과 직업 적성 방향을 확인할 수 있어요.',
-    hero_cta1: '무료 테스트 시작 · 3분', hero_about_btn: 'OCEAN이란?', hero_compare_link: '친구와 OCEAN 비교하기 →',
+    hero_cta1: '무료 테스트 시작', hero_trust: '무료 · 약 3분 · 가입 없이 바로 시작', hero_about_btn: 'OCEAN이란?', hero_compare_link: '친구와 OCEAN 비교하기 →',
     stat_questions: '테스트 문항', stat_jobs: '직업군', stat_types: '성향 유형', stat_tools: 'AI 도구',
     ts_label: 'OCEAN 32가지 유형', ts_title: '나는 어떤 유형일까?',
     ts_sub: '5가지 차원의 조합으로 완전히 다른 32가지 성향 유형이 만들어집니다',
@@ -3592,7 +3640,7 @@ const STRINGS = {
     hero_badge: '🌊 OCEAN AI Navigator · Free Big Five personality & career test',
     hero_title: 'A free personality test<br><span class="hl">based on the Big Five</span>',
     hero_sub: '25 questions, about 3 minutes. A free Big Five (OCEAN) test<br>with career directions that fit how you work.',
-    hero_cta1: 'Start free test · 3 min', hero_about_btn: 'About OCEAN', hero_compare_link: 'Compare OCEAN with a friend →',
+    hero_cta1: 'Start free test', hero_trust: 'Free · about 3 min · no sign-up', hero_about_btn: 'About OCEAN', hero_compare_link: 'Compare OCEAN with a friend →',
     stat_questions: 'Questions', stat_jobs: 'Job Groups', stat_types: 'Personality Types', stat_tools: 'AI Tools',
     ts_label: '32 OCEAN Types', ts_title: 'Which type am I?',
     ts_sub: '32 unique personality types emerge from combinations of 5 dimensions',
@@ -3695,7 +3743,7 @@ const STRINGS = {
     hero_badge: '🌊 OCEAN AI Navigator · Test gratis de personalidad y carrera Big Five',
     hero_title: 'Un test de personalidad gratis<br><span class="hl">basado en el Big Five</span>',
     hero_sub: '25 preguntas, unos 3 minutos. Un test Big Five (OCEAN) gratuito<br>que también te orienta en la carrera que encaja contigo.',
-    hero_cta1: 'Empezar test gratis · 3 min', hero_about_btn: '¿Qué es OCEAN?', hero_compare_link: 'Compara tu OCEAN con un amigo →',
+    hero_cta1: 'Empezar test gratis', hero_trust: 'Gratis · unos 3 min · sin registro', hero_about_btn: '¿Qué es OCEAN?', hero_compare_link: 'Compara tu OCEAN con un amigo →',
     stat_questions: 'Preguntas', stat_jobs: 'Áreas profesionales', stat_types: 'Tipos de personalidad', stat_tools: 'Herramientas de IA',
     ts_label: '32 tipos OCEAN', ts_title: '¿Cuál es mi tipo?',
     ts_sub: 'De la combinación de 5 dimensiones nacen 32 tipos de personalidad distintos',
@@ -4400,7 +4448,11 @@ document.addEventListener('click', function (e) {
   }
   const cta = t.closest('[data-cta-position]');
   if (cta) {
-    track('cta_click', { cta_position: cta.getAttribute('data-cta-position') });
+    const ctaPosition = cta.getAttribute('data-cta-position');
+    track('cta_click', { cta_position: ctaPosition });
+    if (ctaPosition === 'hero' || ctaPosition === 'hero_sticky') {
+      track('hero_cta_click', { cta_position: ctaPosition });
+    }
   }
 }, true);
 
@@ -4412,7 +4464,32 @@ function init() {
   try { persist = !!localStorage.getItem('ocean_lang'); } catch (e) {}
   setLang(window.LANG, persist);
   loadSocialProof();
+  if (typeof updateHeroStickyCta === 'function') updateHeroStickyCta();
 }
+
+function updateHeroStickyCta() {
+  const bar = document.getElementById('heroStickyCta');
+  const heroBtn = document.getElementById('btnStartHero');
+  const landing = document.getElementById('screen-landing');
+  if (!bar) return;
+  const onLanding = !!(landing && landing.classList.contains('active'));
+  if (!onLanding) {
+    bar.hidden = true;
+    if (landing) landing.classList.remove('has-sticky-cta');
+    return;
+  }
+  let heroInView = false;
+  if (heroBtn && heroBtn.getBoundingClientRect) {
+    const r = heroBtn.getBoundingClientRect();
+    const vh = window.innerHeight || 0;
+    heroInView = r.bottom > 64 && r.top < (vh - 48);
+  }
+  const show = !heroInView;
+  bar.hidden = !show;
+  if (landing) landing.classList.toggle('has-sticky-cta', show);
+}
+window.addEventListener('scroll', updateHeroStickyCta, { passive: true });
+window.addEventListener('resize', updateHeroStickyCta);
 
 var _socialProofStats = null;
 function formatProofCount(n) {
@@ -4817,6 +4894,7 @@ function showScreen(id) {
     }
   }
   if (id === 'jobs' || id === 'quiz' || id === 'loading' || id === 'results') prefetchResultData();
+  if (typeof updateHeroStickyCta === 'function') updateHeroStickyCta();
 }
 
 // ═══════════════════════════════════════════════════════
@@ -6877,5 +6955,9 @@ function shareTiktok() {
   }
 })();
 </script>
+<div id="heroStickyCta" class="hero-sticky-cta" hidden>
+  <button type="button" class="btn-hero-start" data-cta-position="hero_sticky" onclick="startQuiz()" data-i18n="hero_cta1">Empezar test gratis</button>
+  <p class="hero-sticky-trust" data-i18n="hero_trust">Gratis · unos 3 min · sin registro</p>
+</div>
 </body>
 </html>
