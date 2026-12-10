@@ -1057,7 +1057,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/is-a-free-big-five-test-accurate/',
-    lastmod: '2026-11-29',
+    lastmod: '2026-12-11',
     datePublished: '2026-11-29',
     dateLabel: 'November 29, 2026',
     kicker: 'Guide',
