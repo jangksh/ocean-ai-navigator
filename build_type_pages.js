@@ -993,7 +993,8 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/openness-careers-bigfive/',
-    lastmod: '2026-12-10',
+    pairPath: '/en/blog/openness-to-experience-careers/',
+    lastmod: '2026-12-12',
     datePublished: '2026-11-29',
   },
   {
@@ -1030,8 +1031,19 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/mbti-vs-bigfive-ocean/',
-    lastmod: '2026-12-03',
+    lastmod: '2026-12-12',
     datePublished: '2026-11-14',
+  },
+  {
+    lang: 'en',
+    path: '/en/blog/openness-to-experience-careers/',
+    pairPath: '/blog/openness-careers-bigfive/',
+    lastmod: '2026-12-12',
+    datePublished: '2026-12-12',
+    dateLabel: 'December 12, 2026',
+    kicker: 'Guide',
+    title: 'Openness to Experience and Careers: What a High or Low Big Five Score Means for Work',
+    excerpt: 'Does a high openness score mean you need a creative job? Learn how to read a high, middle, or low Big Five openness score as questions about novelty, freedom of method, and room to learn at work.',
   },
   {
     lang: 'en',
@@ -1047,7 +1059,7 @@ const BLOG_POSTS = [
     lang: 'en',
     path: '/en/blog/extraversion-introversion-at-work-careers/',
     pairPath: '/blog/extraversion-introversion-careers-bigfive/',
-    lastmod: '2026-12-05',
+    lastmod: '2026-12-12',
     datePublished: '2026-12-05',
     dateLabel: 'December 5, 2026',
     kicker: 'Guide',
@@ -1077,7 +1089,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/conscientiousness-at-work-job-search/',
-    lastmod: '2026-12-05',
+    lastmod: '2026-12-12',
     datePublished: '2026-11-27',
     dateLabel: 'November 27, 2026',
     kicker: 'Guide',
@@ -1087,7 +1099,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/interpret-big-five-scores/',
-    lastmod: '2026-12-05',
+    lastmod: '2026-12-12',
     datePublished: '2026-11-18',
     dateLabel: 'November 18, 2026',
     kicker: 'Guide',
@@ -1097,7 +1109,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/big-five-personality-test-for-careers/',
-    lastmod: '2026-12-05',
+    lastmod: '2026-12-12',
     datePublished: '2026-11-14',
     dateLabel: 'November 14, 2026',
     kicker: 'Career guide',
@@ -1116,7 +1128,7 @@ const BLOG_URLS = [
     }
     return u;
   }),
-  { loc: SITE + '/en/blog/', lastmod: '2026-12-05', pairKo: SITE + '/blog/' },
+  { loc: SITE + '/en/blog/', lastmod: '2026-12-12', pairKo: SITE + '/blog/' },
 ];
 
 function buildSitemap() {

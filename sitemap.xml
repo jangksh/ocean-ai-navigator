@@ -817,7 +817,10 @@
   </url>
   <url>
     <loc>https://thepersonalityai.com/blog/openness-careers-bigfive/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepersonalityai.com/blog/openness-careers-bigfive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepersonalityai.com/en/blog/openness-to-experience-careers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepersonalityai.com/en/blog/openness-to-experience-careers/"/>
   </url>
   <url>
     <loc>https://thepersonalityai.com/blog/bigfive-job-seeker-resume-strengths/</loc>
@@ -844,7 +847,14 @@
   </url>
   <url>
     <loc>https://thepersonalityai.com/blog/mbti-vs-bigfive-ocean/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://thepersonalityai.com/en/blog/openness-to-experience-careers/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepersonalityai.com/blog/openness-careers-bigfive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepersonalityai.com/en/blog/openness-to-experience-careers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepersonalityai.com/en/blog/openness-to-experience-careers/"/>
   </url>
   <url>
     <loc>https://thepersonalityai.com/en/blog/personality-ai/</loc>
@@ -852,7 +862,7 @@
   </url>
   <url>
     <loc>https://thepersonalityai.com/en/blog/extraversion-introversion-at-work-careers/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepersonalityai.com/blog/extraversion-introversion-careers-bigfive/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://thepersonalityai.com/en/blog/extraversion-introversion-at-work-careers/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thepersonalityai.com/en/blog/extraversion-introversion-at-work-careers/"/>
@@ -867,19 +877,19 @@
   </url>
   <url>
     <loc>https://thepersonalityai.com/en/blog/conscientiousness-at-work-job-search/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://thepersonalityai.com/en/blog/interpret-big-five-scores/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://thepersonalityai.com/en/blog/big-five-personality-test-for-careers/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://thepersonalityai.com/en/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepersonalityai.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://thepersonalityai.com/en/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thepersonalityai.com/en/blog/"/>
