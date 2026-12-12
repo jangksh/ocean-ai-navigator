@@ -975,7 +975,7 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/ocean-test/',
-    lastmod: '2026-12-04',
+    lastmod: '2026-12-12',
     datePublished: '2026-12-04',
   },
   {
