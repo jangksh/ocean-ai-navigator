@@ -1013,7 +1013,8 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/job-aptitude-test-vs-bigfive/',
-    lastmod: '2026-12-03',
+    pairPath: '/en/blog/riasec-vs-big-five-career-test/',
+    lastmod: '2026-12-12',
     datePublished: '2026-11-25',
   },
   {
@@ -1033,6 +1034,17 @@ const BLOG_POSTS = [
     path: '/blog/mbti-vs-bigfive-ocean/',
     lastmod: '2026-12-12',
     datePublished: '2026-11-14',
+  },
+  {
+    lang: 'en',
+    path: '/en/blog/riasec-vs-big-five-career-test/',
+    pairPath: '/blog/job-aptitude-test-vs-bigfive/',
+    lastmod: '2026-12-12',
+    datePublished: '2026-12-12',
+    dateLabel: 'December 12, 2026',
+    kicker: 'Guide',
+    title: 'RIASEC (Holland Code) vs Big Five: Which Career Personality Test Should You Use?',
+    excerpt: 'RIASEC shows what work draws you; the Big Five shows how you work. Learn how the two career tests differ, which to take first, and how to combine them.',
   },
   {
     lang: 'en',
@@ -1079,7 +1091,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/ocean-personality-types-explained/',
-    lastmod: '2026-12-05',
+    lastmod: '2026-12-12',
     datePublished: '2026-11-28',
     dateLabel: 'November 28, 2026',
     kicker: 'Guide',
