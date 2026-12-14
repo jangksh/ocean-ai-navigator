@@ -1060,7 +1060,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/personality-ai/',
-    lastmod: '2026-12-05',
+    lastmod: '2026-12-14',
     datePublished: '2026-12-05',
     dateLabel: 'December 5, 2026',
     kicker: 'Guide',
