@@ -1026,7 +1026,7 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/free-personality-test-career-bigfive/',
-    lastmod: '2026-12-10',
+    lastmod: '2026-12-15',
     datePublished: '2026-11-16',
   },
   {
