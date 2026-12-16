@@ -730,7 +730,9 @@ function pageFor(code, lang) {
       ? 'Answer 25 questions (about 3 minutes, free) and get an AI plan for your job group.'
       : '25문항 · 약&nbsp;3분 · 무료. 내 직업군에 맞춘 AI 처방전을 받을 수 있습니다.';
   const ctaBtn = isEs ? 'Empezar el test →' : isEn ? 'Start the test →' : '테스트 시작하기 →';
-  const heroBtn = isEs ? 'Empezar mi análisis de ADN de IA →' : isEn ? 'Start my AI DNA analysis →' : '나의 AI DNA 분석 시작 →';
+  // START-RATE: the hero button used to say 'AI DNA analysis', which did not say it starts the personality test.
+  // Use the same clear wording as the CTA box right below it.
+  const heroBtn = ctaBtn;
   const h2Near = isEs ? 'Tipos vecinos (cambia una sola dimensión)' : isEn ? 'Neighbor types (one dimension flipped)' : '한 차원만 다른 이웃 유형';
   const h2All = isEs ? 'Los 32 tipos OCEAN' : isEn ? 'All 32 OCEAN types' : 'OCEAN 32가지 유형 전체';
   const footer = isEs
