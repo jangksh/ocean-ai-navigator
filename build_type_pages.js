@@ -1103,12 +1103,12 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/ocean-personality-types-explained/',
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-16',
     datePublished: '2026-11-28',
     dateLabel: 'November 28, 2026',
     kicker: 'Guide',
-    title: 'The 32 OCEAN Types, Explained: What the Five-Digit Code Actually Means',
-    excerpt: 'Your OCEAN AI Navigator result includes a five-digit code such as 10101. Learn how it is built from five percentages, what each digit means, where the 50% cutoff can mislead, and how the 32 types relate.',
+    title: 'OCEAN Personality Types: How to Read Your Five-Digit Code',
+    excerpt: 'Your OCEAN type is a five-digit code built from five Big Five percentages. See how the code is made, what each digit means, where the 50% cutoff can mislead you, and how the 32 types relate.',
   },
   {
     lang: 'en',
