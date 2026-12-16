@@ -557,12 +557,12 @@ function pageFor(code, lang) {
   const title = isEs
     ? `${nameEs} | Test gratuito de 25 preguntas`
     : isEn
-      ? `${nameEn} | Free 25-question test | OCEAN AI Navigator`
+      ? `${nameEn}: free Big Five test, 25 questions`
       : `${nameKo} 유형 | 무료 25문항 3분 테스트 | OCEAN AI Navigator`;
   const desc = isEs
     ? `${stripEnd(lead)}. Haz el test gratuito de 25 preguntas (unos 3 minutos).`
     : isEn
-      ? `${stripEnd(lead)}. Take the free 25-question test — about 3 minutes.`
+      ? `${stripEnd(lead)}. Free, 25 questions, about 3 minutes, no sign-up.`
       : `${stripEnd(m.summary)}. 무료 25문항, 약 3분이면 내 유형과 어울리는 AI를 알 수 있어요.`;
   // Facebook/Twitter preview (keep <title> SEO-oriented; og:title is written for the share card)
   const ogTitle = isEs
@@ -573,7 +573,7 @@ function pageFor(code, lang) {
   const ogDesc = isEs
     ? `${stripEnd(lead)}. Haz el test gratuito (25 preguntas, unos 3 minutos) y descubre tu tipo y la IA que mejor te va.`
     : isEn
-      ? `${stripEnd(lead)}. Take the free 25-question test (about 3 minutes) to find your type and the AI that fits you.`
+      ? `${stripEnd(lead)}. Free, 25 questions, about 3 minutes, no sign-up.`
       : `${stripEnd(m.summary)}. 무료 25문항, 약 3분이면 내 유형과 어울리는 AI를 알 수 있어요.`;
   const ogImage = isEs
     ? `${SITE}/og/types/${code}.es.png`
@@ -1365,8 +1365,8 @@ function buildEsHome() {
   html = applyDataI18n(html, map);
   html = replaceFaqLd(html, homeFaqLdFromStrings(map));
   html = html.replace('<html lang="ko">', '<html lang="es">');
-  html = html.replace(/<title>[^<]*<\/title>/, '<title>Test de personalidad Big Five gratis | OCEAN AI Navigator</title>');
-  const esDesc = 'Haz un test de personalidad Big Five (OCEAN) gratis: 25 preguntas, unos 3 minutos. Conoce tu perfil y orientaciones de carrera. Sin registro.';
+  html = html.replace(/<title>[^<]*<\/title>/, '<title>Test de personalidad Big Five gratis, sin registro</title>');
+  const esDesc = 'Test de personalidad Big Five (OCEAN) gratis. 25 preguntas, unos 3 minutos, sin registro. Mira tu perfil y qué tipo de trabajo encaja contigo.';
   html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(esDesc)}">`);
   html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}/es/">`);
   const hs = html.indexOf(HREFLANG_START);
@@ -1374,9 +1374,9 @@ function buildEsHome() {
   if (hs !== -1 && he !== -1) html = html.slice(0, hs) + HOME_HREFLANG + html.slice(he + HREFLANG_END.length);
 
   html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE}/es/">`);
-  html = html.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Test de personalidad Big Five gratis | OCEAN AI Navigator">');
+  html = html.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Test de personalidad Big Five gratis, sin registro">');
   html = html.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(esDesc)}">`);
-  html = html.replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="Test de personalidad Big Five gratis | OCEAN AI Navigator">');
+  html = html.replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="Test de personalidad Big Five gratis, sin registro">');
   html = html.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(esDesc)}">`);
   html = html.replace(/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="OCEAN AI Navigator — Encuentra las herramientas de IA que van con tu personalidad.">');
   html = html.replace(/<meta property="og:locale" content="[^"]*">/, '<meta property="og:locale" content="es_419">');
