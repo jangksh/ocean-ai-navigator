@@ -1093,12 +1093,12 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/is-a-free-big-five-test-accurate/',
-    lastmod: '2026-12-10',
+    lastmod: '2026-12-18',
     datePublished: '2026-11-29',
     dateLabel: 'November 29, 2026',
     kicker: 'Guide',
-    title: 'Is a Free Big Five Test Accurate? What IPIP Research Says',
-    excerpt: 'Free Big Five tests range from careful to careless. See what accurate means, what IPIP research reports about test length and reliability, where a 25-item test fits, and how to judge any free test.',
+    title: 'Is a Free Personality Test Accurate? What IPIP Research Says',
+    excerpt: 'Some free personality tests are built carefully and some are not. Here is what accuracy means for a short Big Five test, what IPIP research says about test length, and how to judge the result you get.',
   },
   {
     lang: 'en',
