@@ -1012,7 +1012,7 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/bigfive-job-seeker-resume-strengths/',
-    lastmod: '2026-12-10',
+    lastmod: '2026-12-19',
     datePublished: '2026-11-28',
   },
   {
@@ -1143,7 +1143,7 @@ const BLOG_POSTS = [
 ];
 
 const BLOG_URLS = [
-  { loc: SITE + '/blog/', lastmod: '2026-12-17', pair: SITE + '/en/blog/' },
+  { loc: SITE + '/blog/', lastmod: '2026-12-19', pair: SITE + '/en/blog/' },
   ...BLOG_POSTS.map((p) => {
     const u = { loc: SITE + p.path, lastmod: p.lastmod };
     if (p.pairPath) {
