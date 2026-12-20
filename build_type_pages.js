@@ -1113,12 +1113,12 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/conscientiousness-at-work-job-search/',
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-20',
     datePublished: '2026-11-27',
     dateLabel: 'November 27, 2026',
     kicker: 'Guide',
-    title: 'Conscientiousness at Work: What a High (or Low) Score Should Change About Your Job Search',
-    excerpt: 'Conscientiousness is the Big Five trait most consistently linked to job performance, but your score is not a verdict. See what a high or low score should change about how you search.',
+    title: 'Conscientiousness at Work: Reading Your Score From a Career Personality Test',
+    excerpt: 'A career personality test based on the Big Five gives you a Conscientiousness score, not a verdict. Here is what a high, middle or lower score should change about how you look for work.',
   },
   {
     lang: 'en',
@@ -1152,7 +1152,7 @@ const BLOG_URLS = [
     }
     return u;
   }),
-  { loc: SITE + '/en/blog/', lastmod: '2026-12-11', pairKo: SITE + '/blog/' },
+  { loc: SITE + '/en/blog/', lastmod: '2026-12-20', pairKo: SITE + '/blog/' },
 ];
 
 function buildSitemap() {
