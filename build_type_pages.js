@@ -1164,12 +1164,12 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/big-five-personality-test-for-careers/',
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-22',
     datePublished: '2026-11-14',
     dateLabel: 'November 14, 2026',
     kicker: 'Career guide',
-    title: 'Big Five Personality Test for Careers: How to Read OCEAN Scores at Work',
-    excerpt: 'A free Big Five (OCEAN) personality test can inform career decisions if you read the five scores as work patterns, not as a job title. Learn how to use yours.',
+    title: 'Career Personality Test: Reading Your Big Five Scores',
+    excerpt: 'A career personality test built on the Big Five shows how you tend to work, not which job is yours. See how to read each score and what to do with your result this week.',
   },
 ];
 
@@ -1183,7 +1183,7 @@ const BLOG_URLS = [
     }
     return u;
   }),
-  { loc: SITE + '/en/blog/', lastmod: '2026-12-21', pairKo: SITE + '/blog/' },
+  { loc: SITE + '/en/blog/', lastmod: '2026-12-22', pairKo: SITE + '/blog/' },
 ];
 
 function buildSitemap() {
