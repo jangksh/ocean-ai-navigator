@@ -991,6 +991,12 @@ function buildTypePages() {
 const BLOG_POSTS = [
   {
     lang: 'ko',
+    path: '/blog/careernet-aptitude-test-vs-personality-test/',
+    lastmod: '2026-12-21',
+    datePublished: '2026-12-21',
+  },
+  {
+    lang: 'ko',
     path: '/blog/personality-type-test-free/',
     lastmod: '2026-12-15',
     datePublished: '2026-12-15',
@@ -1016,7 +1022,7 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/bigfive-job-aptitude-test-3min/',
-    lastmod: '2026-12-13',
+    lastmod: '2026-12-21',
     datePublished: '2026-12-03',
   },
   {
