@@ -1370,6 +1370,47 @@
   body.lang-hint-open .lang-switcher { top: calc(var(--lang-hint-h, 40px) + 8px) !important; }
 }
 
+/* START-RATE: hero title keeps Korean words intact */
+.hero-title-new { word-break: keep-all; overflow-wrap: break-word; }
+
+/* START-RATE: inline first question on the landing hero */
+.hero-inline-q {
+  margin: 4px 0 18px; padding: 14px 16px 12px;
+  background: #fff; border: 1px solid var(--card-border, #E5E7EB); border-radius: 18px;
+  box-shadow: 0 6px 22px rgba(31,42,68,0.07); max-width: 460px;
+}
+.hero-inline-q[hidden] { display: none !important; }
+.hero-inline-q .hiq-kicker { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.2px; color: var(--wave-1); }
+.hero-inline-q .hiq-text { margin: 0 0 10px; font-size: 16px; font-weight: 700; line-height: 1.45; color: #374151; text-align: center; word-break: keep-all; overflow-wrap: break-word; }
+.hero-inline-q .hiq-scale { max-width: 380px; }
+.hero-inline-q .qp-opt { height: 52px; }
+.hero-inline-q .qp-sz2 .qp-circle { width: 46px; height: 46px; }
+.hero-inline-q .qp-sz1 .qp-circle { width: 38px; height: 38px; }
+.hero-inline-q .qp-sz0 .qp-circle { width: 28px; height: 28px; }
+.hero-inline-q .hiq-ends { font-size: 12.5px; margin-top: 2px; max-width: 380px; }
+
+/* START-RATE: sample result card in the desktop hero */
+.hero-sample {
+  margin: 0; width: 100%; max-width: 380px; padding: 22px 24px 18px;
+  background: #fff; border: 1px solid var(--card-border, #E5E7EB); border-radius: 24px;
+  box-shadow: 0 18px 48px rgba(31,42,68,0.12); text-align: center;
+}
+.hero-sample .hs-tag { display: inline-block; margin: 0 0 10px; padding: 4px 10px; border-radius: 99px; background: var(--dim-O-bg, #F3F0FF); color: #7048E8; font-size: 12px; font-weight: 800; }
+.hero-sample .hs-emoji { font-size: 46px; line-height: 1; margin-bottom: 6px; }
+.hero-sample .hs-name { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; color: var(--text-primary); margin-bottom: 10px; }
+.hero-sample .hs-code { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+.hero-sample .hs-code span { width: 32px; height: 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; }
+.hero-sample .hs-bars { display: grid; grid-template-columns: max-content 1fr auto; align-items: center; column-gap: 10px; row-gap: 9px; font-size: 13px; text-align: left; }
+.hero-sample .hs-l { font-weight: 700; white-space: nowrap; }
+.hero-sample .hs-t { height: 9px; background: #F1F3F5; border-radius: 99px; overflow: hidden; }
+.hero-sample .hs-t i { display: block; height: 100%; border-radius: 99px; }
+.hero-sample .hs-p { font-weight: 800; min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+.hero-sample .hs-foot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #E5E7EB; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); line-height: 1.5; word-break: keep-all; }
+@media (max-width: 860px) {
+  .hero-inline-q { margin: 2px auto 16px; padding: 12px 12px 10px; max-width: 360px; }
+  .hero-inline-q .hiq-text { font-size: 15px; }
+}
+
 /* Landing screen full-width */
 #screen-landing { align-items: stretch !important; text-align: left !important; }
 .hero-wrapper { max-width: 100% !important; padding: 0 !important; }
@@ -1393,7 +1434,7 @@
 .hero-title-new .hl { color: var(--wave-1); }
 .hero-sub-new {
   font-size: clamp(16px,2vw,18px); color: var(--text-secondary);
-  line-height: 1.8; margin-bottom: 36px; max-width: 460px; font-weight: 400;
+  line-height: 1.8; margin-bottom: 36px; word-break: keep-all; max-width: 460px; font-weight: 400;
 }
 .hero-cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 36px; }
 .btn-hero-start {
@@ -1654,6 +1695,15 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
   color: var(--text-primary); border-color: var(--text-secondary); outline: none;
 }
 .social-follow a svg { width: 18px; height: 18px; display: block; }
+/* START-RATE: desktop hero spacing tightened so the inline first question fits above the fold */
+@media (min-width: 861px) {
+  .landing-hero-grid { padding-top: 96px; }
+  .hero-badge-new { margin-bottom: 16px; }
+  .hero-title-new { margin-bottom: 16px; }
+  .hero-sub-new { margin-bottom: 24px; line-height: 1.65; }
+  .hero-trust-line { margin-bottom: 14px; }
+}
+
 .hero-social-proof {
   display: none;
   margin: -24px 0 28px;
@@ -2458,12 +2508,19 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
           무료 성격 검사로<br><span class="hl">맞는 일을 찾아보세요</span>
         </h1>
         <p class="hero-sub-new" data-i18n="hero_sub">
-          빅파이브(OCEAN) 기반의 무료 성격 검사입니다.<br>25문항, 약 3분이면 성향과 직업 적성 방향을 확인할 수 있어요.
+          빅파이브(OCEAN) 기반 무료 성격 검사입니다. 25문항, 약 3분이면 나의 유형과 다섯 가지 성향 점수, 잘 맞는 직업 방향을 알 수 있어요.
         </p>
         <div class="hero-cta-row">
           <button class="btn-hero-start" id="btnStartHero" data-cta-position="hero" onclick="startQuiz()" data-i18n="hero_cta1">무료 테스트 시작</button>
         </div>
         <p class="hero-trust-line" data-i18n="hero_trust">무료 · 약 3분 · 가입 없이 바로 시작</p>
+        <!-- START-RATE: inline first question. Answering it starts the test (cta_position=hero_inline_q). -->
+        <div class="hero-inline-q" id="heroInlineQ" data-cta-position="hero_inline_q" hidden>
+          <p class="hiq-kicker" id="heroInlineKicker"></p>
+          <p class="hiq-text" id="heroInlineText"></p>
+          <div class="qp-scale hiq-scale" id="heroInlineScale" role="radiogroup" aria-labelledby="heroInlineText"></div>
+          <div class="qp-ends hiq-ends" aria-hidden="true"><span class="qp-end-neg" id="heroInlineEndL"></span><span class="qp-end-pos" id="heroInlineEndR"></span></div>
+        </div>
         <p id="socialProof" class="hero-social-proof" hidden></p>
         <p class="hero-compare-wrap">
           <button type="button" class="hero-about-link" onclick="showScreen('about')" data-i18n="hero_about_btn">OCEAN이란?</button>
@@ -2478,15 +2535,15 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         </div>
       </div>
       <div class="hero-char-side">
-        <div class="char-stage-hero">
-          <div class="csh-outer"></div>
-          <div class="csh-mid"></div>
-          <div class="csh-bg"></div>
-          <span class="csh-emoji">🧭</span>
-          <div class="csh-dot csh-dot-1"></div>
-          <div class="csh-dot csh-dot-2"></div>
-          <div class="csh-dot csh-dot-3"></div>
-        </div>
+        <!-- START-RATE: sample result card (desktop preview of what the free result shows). -->
+        <figure class="hero-sample" id="heroSample" aria-labelledby="heroSampleTag">
+          <figcaption class="hs-tag" id="heroSampleTag"></figcaption>
+          <div class="hs-emoji" aria-hidden="true">🤸</div>
+          <div class="hs-name" id="heroSampleName"></div>
+          <div class="hs-code" id="heroSampleCode" aria-hidden="true"></div>
+          <div class="hs-bars" id="heroSampleBars"></div>
+          <div class="hs-foot" id="heroSampleFoot"></div>
+        </figure>
       </div>
     </div>
 
@@ -3613,7 +3670,7 @@ const STRINGS = {
     nav_about: 'OCEAN이란?', nav_personas: '페르소나 유형', nav_tools: 'AI 도구 소개', nav_blog: '블로그',
     hero_badge: '🌊 OCEAN AI Navigator · 무료 빅파이브 성격·커리어 테스트',
     hero_title: '무료 성격 검사로<br><span class="hl">맞는 일을 찾아보세요</span>',
-    hero_sub: '빅파이브(OCEAN) 기반의 무료 성격 검사입니다.<br>25문항, 약 3분이면 성향과 직업 적성 방향을 확인할 수 있어요.',
+    hero_sub: '빅파이브(OCEAN) 기반 무료 성격 검사입니다. 25문항, 약 3분이면 나의 유형과 다섯 가지 성향 점수, 잘 맞는 직업 방향을 알 수 있어요.',
     hero_cta1: '무료 테스트 시작', hero_trust: '무료 · 약 3분 · 가입 없이 바로 시작', hero_about_btn: 'OCEAN이란?', hero_compare_link: '친구와 OCEAN 비교하기 →',
     stat_questions: '테스트 문항', stat_jobs: '직업군', stat_types: '성향 유형', stat_tools: 'AI 도구',
     ts_label: 'OCEAN 32가지 유형', ts_title: '나는 어떤 유형일까?',
@@ -3729,8 +3786,8 @@ const STRINGS = {
   en: {
     nav_about: 'About OCEAN', nav_personas: 'Persona Types', nav_tools: 'AI Tools', nav_blog: 'Blog',
     hero_badge: '🌊 OCEAN AI Navigator · Free Big Five personality & career test',
-    hero_title: 'A free personality test<br><span class="hl">based on the Big Five</span>',
-    hero_sub: '25 questions, about 3 minutes. A free Big Five (OCEAN) test<br>with career directions that fit how you work.',
+    hero_title: 'Find your personality type<br><span class="hl">and careers that fit you</span>',
+    hero_sub: 'The free Big Five (OCEAN) test: 25 questions, about 3 minutes. You’ll get your personality type, five trait scores, and career directions that fit.',
     hero_cta1: 'Start free test', hero_trust: 'Free · about 3 min · no sign-up', hero_about_btn: 'About OCEAN', hero_compare_link: 'Compare OCEAN with a friend →',
     stat_questions: 'Questions', stat_jobs: 'Job Groups', stat_types: 'Personality Types', stat_tools: 'AI Tools',
     ts_label: '32 OCEAN Types', ts_title: 'Which type am I?',
@@ -3832,8 +3889,8 @@ const STRINGS = {
   es: {
     nav_about: '¿Qué es OCEAN?', nav_personas: 'Tipos de persona', nav_tools: 'Herramientas de IA', nav_blog: 'Blog',
     hero_badge: '🌊 OCEAN AI Navigator · Test gratis de personalidad y carrera Big Five',
-    hero_title: 'Un test de personalidad gratis<br><span class="hl">basado en el Big Five</span>',
-    hero_sub: '25 preguntas, unos 3 minutos. Un test Big Five (OCEAN) gratuito<br>que también te orienta en la carrera que encaja contigo.',
+    hero_title: 'Descubre tu tipo de personalidad<br><span class="hl">y qué carreras van contigo</span>',
+    hero_sub: 'Test Big Five (OCEAN) gratis: 25 preguntas, unos 3 minutos. Conoce tu tipo, tus cinco puntuaciones y qué carreras encajan contigo.',
     hero_cta1: 'Empezar test gratis', hero_trust: 'Gratis · unos 3 min · sin registro', hero_about_btn: '¿Qué es OCEAN?', hero_compare_link: 'Compara tu OCEAN con un amigo →',
     stat_questions: 'Preguntas', stat_jobs: 'Áreas profesionales', stat_types: 'Tipos de personalidad', stat_tools: 'Herramientas de IA',
     ts_label: '32 tipos OCEAN', ts_title: '¿Cuál es mi tipo?',
@@ -3969,6 +4026,8 @@ function setLang(lang, persist) {
   renderLMGuide();
   renderToolsCatalog();
   renderTypeShowcase();
+  if (typeof renderHeroInlineQuestion === 'function') renderHeroInlineQuestion();
+  if (typeof renderHeroSample === 'function') renderHeroSample();
   applyQuizStatic();
   applyTypeLinks();
   if (typeof updateFriendBanners === 'function') updateFriendBanners();
@@ -7179,6 +7238,87 @@ function shareTiktok() {
     }).catch(function() {
       showShareToast(L('복사 실패 — 브라우저 설정에서 클립보드 권한을 허용해주세요.', UI().clipFail));
     });
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  START-RATE: landing inline first question + sample result card
+// ═══════════════════════════════════════════════════════
+// Inline first question: shows QUESTIONS[0] on the landing hero. Tapping an
+// answer calls startQuiz() (test_start fires once, entry as usual: direct /
+// referral_compare), moves that question to the top of page 1 and records the
+// answer, so the visitor lands on page 1 with question 1 already answered.
+const HERO_INLINE_Q = 0;
+function renderHeroInlineQuestion() {
+  const root = document.getElementById('heroInlineQ');
+  if (!root) return;
+  const q = QUESTIONS[HERO_INLINE_Q];
+  if (!q) { root.hidden = true; return; }
+  const likertLabel = (opt, i) => L(opt.label, window.EN && EN.likert && EN.likert[i], window.ES && ES.likert && ES.likert[i]);
+  const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  set('heroInlineKicker', L('바로 시작해 보세요 · 질문 1 / 25', 'Jump right in · Question 1 of 25', 'Empieza ya · Pregunta 1 de 25'));
+  set('heroInlineText', L(q.text, window.EN && EN.questions && EN.questions[HERO_INLINE_Q], window.ES && ES.questions && ES.questions[HERO_INLINE_Q]));
+  set('heroInlineEndL', likertLabel(LIKERT[0], 0));
+  set('heroInlineEndR', likertLabel(LIKERT[LIKERT.length - 1], LIKERT.length - 1));
+  const mid = (LIKERT.length - 1) / 2;
+  const scale = document.getElementById('heroInlineScale');
+  if (scale) {
+    scale.innerHTML = LIKERT.map((opt, oi) => {
+      const side = oi < mid ? 'neg' : oi > mid ? 'pos' : 'mid';
+      const size = Math.round(Math.abs(oi - mid));
+      return `<button type="button" class="qp-opt qp-${side} qp-sz${size}" role="radio" aria-checked="false" aria-label="${escapeQuizAttr(likertLabel(opt, oi))}" data-val="${opt.value}" onclick="startQuizFromHeroAnswer(${opt.value})"><span class="qp-circle" aria-hidden="true"></span></button>`;
+    }).join('');
+  }
+  root.hidden = false;
+}
+let _heroInlineStarting = false;
+function startQuizFromHeroAnswer(val) {
+  const landing = document.getElementById('screen-landing');
+  if (_heroInlineStarting || !landing || !landing.classList.contains('active')) return;
+  if (!(val >= 1 && val <= 5)) return;
+  _heroInlineStarting = true;
+  try {
+    startQuiz();
+    const idx = shuffledQuestions.findIndex(q => q && q.i === HERO_INLINE_Q);
+    if (idx > 0) {
+      const item = shuffledQuestions.splice(idx, 1)[0];
+      shuffledQuestions.unshift(item);
+    }
+    if (idx >= 0) answers[0] = val;
+    currentQ = 0;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  } finally {
+    _heroInlineStarting = false;
+  }
+}
+
+// Sample result card (desktop hero): illustrative example, labelled as such.
+const HERO_SAMPLE = { code: '10110', koName: '사랑받는 허당 리더', scores: [78, 42, 70, 74, 40] };
+function renderHeroSample() {
+  const root = document.getElementById('heroSample');
+  if (!root) return;
+  const code = HERO_SAMPLE.code;
+  const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  set('heroSampleTag', L('결과 예시', 'Sample result', 'Ejemplo de resultado'));
+  set('heroSampleName', typeDisplayName(code, HERO_SAMPLE.koName));
+  set('heroSampleFoot', L('다섯 가지 성향 점수 · 나에게 맞는 직업 방향 · 친구와 비교', 'Your five trait scores · career directions that fit · compare with a friend', 'Tus cinco puntuaciones · carreras afines · compara con un amigo'));
+  const codeEl = document.getElementById('heroSampleCode');
+  if (codeEl) {
+    codeEl.innerHTML = code.split('').map((d, i) => {
+      const on = d === '1';
+      return `<span style="background:${on ? DIM_CODE_BG[i] : '#F0F2F8'};color:${on ? DIM_CODE_COLORS[i] : '#A0AEC0'}">${['O','C','E','A','N'][i]}</span>`;
+    }).join('');
+  }
+  const koDims = ['개방성', '성실성', '외향성', '친화성', '정서안정성'];
+  const pack = window.LANG === 'es' ? window.ES : window.LANG === 'en' ? window.EN : null;
+  const bars = document.getElementById('heroSampleBars');
+  if (bars) {
+    bars.innerHTML = HERO_SAMPLE.scores.map((v, i) => {
+      const label = (pack && pack.dims && pack.dims[i] && pack.dims[i].label) || koDims[i];
+      const c = DIM_CODE_COLORS[i];
+      return `<span class="hs-l" style="color:${c}">${label}</span><span class="hs-t"><i style="width:${v}%;background:${c}"></i></span><span class="hs-p">${v}%</span>`;
+    }).join('');
   }
 }
 
