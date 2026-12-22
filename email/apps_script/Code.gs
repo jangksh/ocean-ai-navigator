@@ -21,8 +21,8 @@ var CONFIG = {
   SHEET_NAME: 'subscribers',
   PENDING_PER_DAY_CAP: 60,      // 하루에 새로 받는 확인 메일 상한 (남용 방지)
   RESERVE_QUOTA: 20,            // 일일 메일 한도가 이 값 미만이면 신규 신청을 받지 않는다(기존 구독자 발송 우선)
-  CONFIRM_RESEND_HOURS: 24,     // 같은 주소로 확인 메일을 다시 보내는 최소 간격
-  PENDING_EXPIRE_DAYS: 14,      // 확인하지 않은 신청이 유효한 기간
+  CONFIRM_RESEND_MINUTES: 10,   // 같은 주소로 확인 메일을 다시 보내는 최소 간격 (폼의 '메일이 안 왔나요? 다시 받기'용. 같은 토큰을 재사용해 이전 메일의 링크도 계속 유효)
+  PENDING_EXPIRE_DAYS: 30,      // 확인하지 않은 신청이 유효한 기간 (재신청하면 다시 시작)
   MIN_HOURS_BETWEEN_COURSE: 20, // 강의 1~5일차 사이 최소 간격
   MIN_DAYS_BETWEEN_TIPS: 6.5    // 주간 팁 사이 최소 간격
 };
@@ -183,7 +183,22 @@ function sheet_() {
     ['email', 'token', 'code', 'job', 'utm'].forEach(function (k) { sh.getRange(1, COLS.indexOf(k) + 1, sh.getMaxRows(), 1).setNumberFormat('@'); });
     sh.appendRow(COLS);
   }
+  fixFormats_(sh);
   return sh;
+}
+/** 한 번만 실행: 이미 만들어진 시트도 텍스트 서식으로 고정하고, 앞자리 0이 사라진 code('1101'→'01101')·job('5'→'05')를 복원한다. */
+function fixFormats_(sh) {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('FORMATS_V2') === '1') return;
+  ['email', 'token', 'code', 'job', 'utm'].forEach(function (k) { sh.getRange(1, COLS.indexOf(k) + 1, sh.getMaxRows(), 1).setNumberFormat('@'); });
+  var n = sh.getLastRow();
+  if (n >= 2) {
+    [['code', 5], ['job', 2]].forEach(function (x) {
+      var rng = sh.getRange(2, COLS.indexOf(x[0]) + 1, n - 1, 1);
+      rng.setValues(rng.getValues().map(function (v) { var s = v[0] == null ? '' : String(v[0]); return [s === '' ? '' : s.padStart(x[1], '0')]; }));
+    });
+  }
+  props.setProperty('FORMATS_V2', '1');
 }
 function rows_(sh) {
   var n = sh.getLastRow(); if (n < 2) return [];
@@ -239,9 +254,9 @@ function doPost(e) {
     if (mine && mine.status === 'unsub') return ok;                    // 취소한 사람에게는 다시 보내지 않는다
     var today = all.filter(function (r) { return r.status === 'pending' && now - new Date(r.created_at).getTime() < DAY; }).length;
     if (today >= CONFIG.PENDING_PER_DAY_CAP) return ok;
-    if (mine && now - new Date(mine.created_at).getTime() < CONFIG.CONFIRM_RESEND_HOURS * HOUR) return ok;
+    if (mine && now - new Date(mine.created_at).getTime() < CONFIG.CONFIRM_RESEND_MINUTES * 60 * 1000) return ok;   // 너무 잦은 재요청(메일 폭탄)은 무시
 
-    var token = Utilities.getUuid().replace(/-/g, '');
+    var token = (mine && /^[0-9a-f]{32}$/.test(String(mine.token))) ? String(mine.token) : Utilities.getUuid().replace(/-/g, ''); // 재요청이면 같은 토큰을 재사용: 먼저 받은 메일의 링크도 계속 유효
     var content = getContent_();
     if (mine) setRow_(sh, mine.row, { created_at: new Date(now), token: token, code: code, job: job, lang: lang, utm: utm });
     else sh.appendRow([new Date(now), email, token, 'pending', code, job, lang, '', 0, '', utm]);
