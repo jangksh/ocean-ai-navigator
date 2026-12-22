@@ -28,6 +28,28 @@ const GA_ID = 'G-180ERLEMSE';
 const TODAY = new Date().toISOString().slice(0, 10);
 const TYPE_UPDATED = { ko: '2026-12-03', en: '2026-12-03', es: '2026-12-03' };
 const HOME_UPDATED = '2026-12-03';
+
+// 2026-12-21 Search Console click fix: per-type <title>/meta description matched to the queries
+// each page is already shown for (e.g. 'hermit test', 'cold strategist meaning', '독설가'). Keyed 'lang:code'.
+const TYPE_SEO = {
+  'en:00000': {
+    title: 'Hermit Test: The Hermit Personality Type (Big Five 00000)',
+    desc: 'What is the Hermit personality type? In the Big Five, the Hermit (OCEAN 00000) scores below 50% on all five traits. See what that looks like and take the free test: 25 questions, 3 min.',
+  },
+  'en:11101': {
+    title: 'The Cold Strategist Meaning: Big Five Type 11101',
+    desc: 'What does the Cold Strategist mean? This Big Five type (OCEAN 11101) pairs high openness, conscientiousness, extraversion and emotional stability with lower agreeableness. Free test, 3 min.',
+  },
+  'en:11110': {
+    title: 'What Is an Anxious Dynamo? The Passionate Dynamo Type (11110)',
+    desc: 'Anxious dynamo describes our Passionate Dynamo type (OCEAN 11110): high openness, conscientiousness, extraversion and agreeableness, with lower emotional stability. Free Big Five test, 3 min.',
+  },
+  'ko:11100': {
+    title: '독설가 성격 유형: 예민한 독설가 장인 | 무료 성격 검사',
+    desc: '독설가는 어떤 성격일까요? 빅파이브에서 개방성·성실성·외향성은 높고 친화성과 정서 안정성은 낮은 편인 예민한 독설가 장인 유형을 소개해요. 무료 · 25문항 · 3분.',
+  },
+};
+const TYPE_SEO_UPDATED = { 'en:00000': '2026-12-21', 'en:11101': '2026-12-21', 'en:11110': '2026-12-21', 'ko:11100': '2026-12-21' };
 const PRIVACY_UPDATED = '2026-11-19';
 
 // 공개 유형 페이지에서 빼 둘 직업군. 지금은 없음.
@@ -554,12 +576,13 @@ function pageFor(code, lang) {
 
   // SERP snippet: type hook + free 25-question / ~3 min test (CTR fix).
   // Title ~60 chars; KO meta ~80; EN/ES meta ~155. og:title stays a share card.
-  const title = isEs
+  const seoOverride = TYPE_SEO[`${lang}:${code}`] || {};
+  const title = seoOverride.title ? seoOverride.title : isEs
     ? `${nameEs} | Test gratuito de 25 preguntas`
     : isEn
       ? `${nameEn}: free Big Five test, 25 questions`
       : `${nameKo} 유형 | 무료 25문항 3분 테스트 | OCEAN AI Navigator`;
-  const desc = isEs
+  const desc = seoOverride.desc ? seoOverride.desc : isEs
     ? `${stripEnd(lead)}. Haz el test gratuito de 25 preguntas (unos 3 minutos).`
     : isEn
       ? `${stripEnd(lead)}. Free, 25 questions, about 3 minutes, no sign-up.`
@@ -725,7 +748,7 @@ function pageFor(code, lang) {
       { '@type': 'ListItem', position: 2, name: `${name} (${code})`, item: url },
     ],
   };
-  const typeUpdated = TYPE_UPDATED[lang] || TYPE_UPDATED.ko;
+  const typeUpdated = TYPE_SEO_UPDATED[`${lang}:${code}`] || TYPE_UPDATED[lang] || TYPE_UPDATED.ko;
   const updatedLabel = isEs ? 'Última actualización' : isEn ? 'Last updated' : '최종 업데이트';
 
   const lcFirst = (t) => t.charAt(0).toLowerCase() + t.slice(1);
@@ -981,7 +1004,7 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/agreeableness-careers-bigfive/',
-    lastmod: '2026-12-10',
+    lastmod: '2026-12-21',
     datePublished: '2026-12-10',
   },
   {
@@ -1026,7 +1049,7 @@ const BLOG_POSTS = [
     lang: 'ko',
     path: '/blog/job-aptitude-test-vs-bigfive/',
     pairPath: '/en/blog/riasec-vs-big-five-career-test/',
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-21',
     datePublished: '2026-11-25',
   },
   {
@@ -1062,7 +1085,7 @@ const BLOG_POSTS = [
     lang: 'en',
     path: '/en/blog/openness-to-experience-careers/',
     pairPath: '/blog/openness-careers-bigfive/',
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-21',
     datePublished: '2026-12-11',
     dateLabel: 'December 11, 2026',
     kicker: 'Guide',
@@ -1072,7 +1095,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/personality-ai/',
-    lastmod: '2026-12-14',
+    lastmod: '2026-12-21',
     datePublished: '2026-12-05',
     dateLabel: 'December 5, 2026',
     kicker: 'Guide',
@@ -1103,11 +1126,11 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/ocean-personality-types-explained/',
-    lastmod: '2026-12-16',
+    lastmod: '2026-12-21',
     datePublished: '2026-11-28',
     dateLabel: 'November 28, 2026',
     kicker: 'Guide',
-    title: 'OCEAN Personality Types: How to Read Your Five-Digit Code',
+    title: 'Type OCEAN: What Your OCEAN Personality Type Means',
     excerpt: 'Your OCEAN type is a five-digit code built from five Big Five percentages. See how the code is made, what each digit means, where the 50% cutoff can mislead you, and how the 32 types relate.',
   },
   {
@@ -1123,7 +1146,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/interpret-big-five-scores/',
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-21',
     datePublished: '2026-11-18',
     dateLabel: 'November 18, 2026',
     kicker: 'Guide',
@@ -1152,7 +1175,7 @@ const BLOG_URLS = [
     }
     return u;
   }),
-  { loc: SITE + '/en/blog/', lastmod: '2026-12-20', pairKo: SITE + '/blog/' },
+  { loc: SITE + '/en/blog/', lastmod: '2026-12-21', pairKo: SITE + '/blog/' },
 ];
 
 function buildSitemap() {
@@ -1166,8 +1189,8 @@ function buildSitemap() {
     { loc: SITE + '/', lastmod: HOME_UPDATED, home: true },
     { loc: SITE + '/en/', lastmod: HOME_UPDATED, home: true },
     { loc: SITE + '/es/', lastmod: HOME_UPDATED, home: true },
-    ...CODES.map((code) => ({ loc: typeUrl(code, 'ko'), lastmod: TYPE_UPDATED.ko, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
-    ...CODES.map((code) => ({ loc: typeUrl(code, 'en'), lastmod: TYPE_UPDATED.en, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
+    ...CODES.map((code) => ({ loc: typeUrl(code, 'ko'), lastmod: TYPE_SEO_UPDATED[`ko:${code}`] || TYPE_UPDATED.ko, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
+    ...CODES.map((code) => ({ loc: typeUrl(code, 'en'), lastmod: TYPE_SEO_UPDATED[`en:${code}`] || TYPE_UPDATED.en, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
     ...CODES.map((code) => ({ loc: typeUrl(code, 'es'), lastmod: TYPE_UPDATED.es, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
   ];
   const blogEntries = BLOG_URLS.map((u) => {
