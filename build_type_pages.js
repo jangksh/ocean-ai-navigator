@@ -1037,7 +1037,7 @@ const BLOG_POSTS = [
     lang: 'ko',
     path: '/blog/openness-careers-bigfive/',
     pairPath: '/en/blog/openness-to-experience-careers/',
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-23',
     datePublished: '2026-11-29',
   },
   {
@@ -1174,7 +1174,7 @@ const BLOG_POSTS = [
 ];
 
 const BLOG_URLS = [
-  { loc: SITE + '/blog/', lastmod: '2026-12-21', pair: SITE + '/en/blog/' },
+  { loc: SITE + '/blog/', lastmod: '2026-12-23', pair: SITE + '/en/blog/' },
   ...BLOG_POSTS.map((p) => {
     const u = { loc: SITE + p.path, lastmod: p.lastmod };
     if (p.pairPath) {
