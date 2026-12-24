@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-180ERLEMSE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  var _ocInternal = false;
+  try {
+    if (/[?&]internal=1(&|$)/.test(location.search)) localStorage.setItem('ocean_internal', '1');
+    if (/[?&]internal=0(&|$)/.test(location.search)) localStorage.removeItem('ocean_internal');
+    _ocInternal = localStorage.getItem('ocean_internal') === '1';
+  } catch (e) {}
+  gtag('config', 'G-180ERLEMSE', _ocInternal ? { traffic_type: 'internal' } : {});
+  function track(name, params) {
+    try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {}
+  }
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 성향 전용 AI 설정서 — 8가지 유형 &amp; 12주 프롬프트 | OCEAN AI Navigator</title>
+<meta name="description" content="Big Five 성향 결과를 8가지 AI 업무 스타일로 정리해 Claude·ChatGPT 맞춤 지침, 12주 업무 프롬프트, 친구와 AI 궁합을 제공합니다.">
+<link rel="canonical" href="https://thepersonalityai.com/ai-setup/">
+<link rel="alternate" hreflang="ko" href="https://thepersonalityai.com/ai-setup/">
+<link rel="alternate" hreflang="en" href="https://thepersonalityai.com/en/ai-setup/">
+<link rel="alternate" hreflang="es" href="https://thepersonalityai.com/es/ai-setup/">
+<link rel="alternate" hreflang="x-default" href="https://thepersonalityai.com/en/ai-setup/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://thepersonalityai.com/ai-setup/">
+<meta property="og:title" content="내 성향 전용 AI 설정서 — 8가지 유형 &amp; 12주 프롬프트 | OCEAN AI Navigator">
+<meta property="og:description" content="Big Five 성향 결과를 8가지 AI 업무 스타일로 정리해 Claude·ChatGPT 맞춤 지침, 12주 업무 프롬프트, 친구와 AI 궁합을 제공합니다.">
+<meta property="og:image" content="https://thepersonalityai.com/og/ai-setup/architect.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="OCEAN AI Navigator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 성향 전용 AI 설정서 — 8가지 유형 &amp; 12주 프롬프트 | OCEAN AI Navigator">
+<meta name="twitter:description" content="Big Five 성향 결과를 8가지 AI 업무 스타일로 정리해 Claude·ChatGPT 맞춤 지침, 12주 업무 프롬프트, 친구와 AI 궁합을 제공합니다.">
+<meta name="twitter:image" content="https://thepersonalityai.com/og/ai-setup/architect.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/ai-setup-ui.css">
+<style>
+  :root {
+    --ocean-deep: #F7F8FC;
+    --ocean-mid: #EEF1F8;
+    --card-bg: #FFFFFF;
+    --card-border: #E9ECF3;
+    --text-primary: #1A1B2E;
+    --text-secondary: #6C757D;
+    --wave-1: #4C6EF5;
+    --wave-2: #3451D1;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ocean-deep);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  .as-nav {
+    background: #fff;
+    border-bottom: 1px solid #E9ECF3;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .as-brand {
+    font-weight: 900; font-size: 16px; color: #1A1B2E; text-decoration: none;
+  }
+  .as-nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .as-nav-a {
+    font-size: 13px; font-weight: 700; color: #495057; text-decoration: none;
+    padding: 5px 9px; border-radius: 8px;
+  }
+  .as-nav-a:hover { background: #F1F3F5; color: #1A1B2E; }
+  .as-nav-cta {
+    background: #4C6EF5; color: #fff; text-decoration: none;
+    font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px;
+  }
+  .as-container { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+  .as-hero {
+    background: #fff; border: 1px solid #E9ECF3; border-radius: 20px;
+    padding: 22px 20px; margin-bottom: 18px;
+  }
+  .as-hero h1 { font-size: 26px; font-weight: 900; margin: 6px 0 8px; line-height: 1.25; }
+  .as-hero p { margin: 0 0 12px; color: #495057; font-size: 14.5px; }
+  .as-eyebrow {
+    font-size: 12px; font-weight: 800; color: #4C6EF5;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .as-type-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 22px;
+  }
+  @media (max-width: 560px) {
+    .as-type-grid { grid-template-columns: 1fr; }
+    .as-hero h1 { font-size: 22px; }
+  }
+  .as-type-card {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid #E4E9F5; border-radius: 14px; padding: 13px 14px;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .as-type-card:hover { transform: translateY(-1px); border-color: #4C6EF5; }
+  .as-type-card.is-active { border-width: 2px; border-color: #4C6EF5; background: #F8FAFF; }
+  .as-tc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .as-tc-name { font-size: 15px; font-weight: 900; }
+  .as-tc-oce { margin-left: auto; font-size: 11px; font-weight: 800; color: #6C757D; background: #F1F3F5; padding: 2px 7px; border-radius: 999px; }
+  .as-tc-desc { font-size: 12.5px; color: #5C6676; margin: 0; }
+  .as-pair-box {
+    background: #fff; border: 1px solid #E4E9F5; border-radius: 18px;
+    padding: 18px; margin: 20px 0;
+  }
+  .as-pair-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0;
+  }
+  .as-pair-controls select {
+    padding: 8px 10px; border-radius: 10px; border: 1px solid #D0D7E6;
+    font-size: 13.5px; font-weight: 700; font-family: inherit; background: #fff;
+  }
+  .as-rule-table {
+    width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff;
+    border: 1px solid #E9ECF3; border-radius: 12px; overflow: hidden; margin-top: 12px;
+  }
+  .as-rule-table th, .as-rule-table td {
+    padding: 8px 10px; border-bottom: 1px solid #F1F3F5; text-align: left;
+  }
+  .as-rule-table th { background: #F7F8FC; font-weight: 800; }
+  .as-footer { text-align: center; font-size: 12px; color: #6C757D; margin-top: 28px; padding-top: 18px; border-top: 1px solid #E9ECF3; }
+</style>
+</head>
+<body>
+<header class="as-nav">
+  <a class="as-brand" href="/">🌊 OCEAN AI Navigator</a>
+  <nav class="as-nav-links">
+    <a class="as-nav-a" href="/ai-setup/">8가지 유형</a>
+    <a class="as-nav-a" href="/ai-setup/" style="background:#EEF2FF;color:#3451D1">KO</a><a class="as-nav-a" href="/en/ai-setup/">EN</a><a class="as-nav-a" href="/es/ai-setup/">ES</a>
+    <a class="as-nav-cta" href="/?start=1&lang=ko&src=ai_setup_page">무료 테스트 · 약 3분</a>
+  </nav>
+</header>
+<main class="as-container">
+<section class="as-hero"><div class="as-eyebrow">OCEAN × AI</div><h1>내 성향 전용 AI 설정서</h1><p>32가지 OCEAN 성향 코드를 8가지 AI 업무 스타일로 묶었어요. 유형별 Claude·ChatGPT 맞춤 지침과 12주 업무 프롬프트를 바로 복사해 쓰세요.</p></section>
+<div class="as-type-grid">
+    <a class="as-type-card" href="/ai-setup/architect/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🧭</span>
+        <span class="as-tc-name" style="color:#4C6EF5">설계형 전략가</span>
+        <span class="as-tc-oce">OCE 110</span>
+      </div>
+      <p class="as-tc-desc">아이디어는 넓게 펼치되, 혼자 깊이 구조화해 완성하는 타입</p>
+    </a>
+    <a class="as-type-card" href="/ai-setup/conductor/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🚀</span>
+        <span class="as-tc-name" style="color:#7048E8">지휘형 빌더</span>
+        <span class="as-tc-oce">OCE 111</span>
+      </div>
+      <p class="as-tc-desc">새 시도를 체계로 묶고 사람들을 움직여 결과로 만드는 타입</p>
+    </a>
+    <a class="as-type-card" href="/ai-setup/spark/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">⚡</span>
+        <span class="as-tc-name" style="color:#E67700">점화형 아이디어러</span>
+        <span class="as-tc-oce">OCE 101</span>
+      </div>
+      <p class="as-tc-desc">대화와 브레인스토밍으로 새 판을 열고 빠르게 시험하는 타입</p>
+    </a>
+    <a class="as-type-card" href="/ai-setup/explorer/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🔭</span>
+        <span class="as-tc-name" style="color:#845EF7">탐험형 연구자</span>
+        <span class="as-tc-oce">OCE 100</span>
+      </div>
+      <p class="as-tc-desc">틀에 얽매이지 않고 혼자 파고들어 새로운 연결을 찾는 타입</p>
+    </a>
+    <a class="as-type-card" href="/ai-setup/operator/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">⚙️</span>
+        <span class="as-tc-name" style="color:#1971C2">정밀형 오퍼레이터</span>
+        <span class="as-tc-oce">OCE 010</span>
+      </div>
+      <p class="as-tc-desc">검증된 기준과 체크리스트로 실수 없이 안정적으로 끝내는 타입</p>
+    </a>
+    <a class="as-type-card" href="/ai-setup/captain/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🛡️</span>
+        <span class="as-tc-name" style="color:#0CA678">조율형 실행가</span>
+        <span class="as-tc-oce">OCE 011</span>
+      </div>
+      <p class="as-tc-desc">일정과 역할을 분명하게 정리해 팀을 안정적으로 이끄는 타입</p>
+    </a>
+    <a class="as-type-card" href="/ai-setup/connector/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🤝</span>
+        <span class="as-tc-name" style="color:#D6336C">공감형 커넥터</span>
+        <span class="as-tc-oce">OCE 001</span>
+      </div>
+      <p class="as-tc-desc">사람과 맥락에 맞춰 유연하게 소통하며 분위기를 살리는 타입</p>
+    </a>
+    <a class="as-type-card" href="/ai-setup/pragmatist/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🛠️</span>
+        <span class="as-tc-name" style="color:#495057">실용형 해결사</span>
+        <span class="as-tc-oce">OCE 000</span>
+      </div>
+      <p class="as-tc-desc">불필요한 복잡함을 덜고 지금 당장 통하는 현실적 해법을 찾는 타입</p>
+    </a></div>
+<div id="aiSetupMount"></div>
+<section class="as-pair-box" id="pairPreview">
+  <h2 style="font-size:18px;font-weight:900;margin:0 0 4px">🤝 친구와 AI 궁합 미리보기</h2>
+  <p style="font-size:13px;color:#6C757D;margin:0">두 가지 AI 업무 스타일을 골라 역할 분담 팁과 공동 프롬프트를 바로 확인해 보세요.</p>
+  <div class="as-pair-controls">
+    <label style="font-size:12.5px;font-weight:800">내 유형 <select id="pairSelf"><option value="architect">🧭 설계형 전략가 (OCE 110)</option><option value="conductor">🚀 지휘형 빌더 (OCE 111)</option><option value="spark">⚡ 점화형 아이디어러 (OCE 101)</option><option value="explorer">🔭 탐험형 연구자 (OCE 100)</option><option value="operator">⚙️ 정밀형 오퍼레이터 (OCE 010)</option><option value="captain">🛡️ 조율형 실행가 (OCE 011)</option><option value="connector">🤝 공감형 커넥터 (OCE 001)</option><option value="pragmatist">🛠️ 실용형 해결사 (OCE 000)</option></select></label>
+    <span aria-hidden="true" style="font-weight:900;color:#7048E8">×</span>
+    <label style="font-size:12.5px;font-weight:800">친구/동료 <select id="pairPeer"><option value="architect">🧭 설계형 전략가 (OCE 110)</option><option value="conductor">🚀 지휘형 빌더 (OCE 111)</option><option value="spark">⚡ 점화형 아이디어러 (OCE 101)</option><option value="explorer">🔭 탐험형 연구자 (OCE 100)</option><option value="operator">⚙️ 정밀형 오퍼레이터 (OCE 010)</option><option value="captain">🛡️ 조율형 실행가 (OCE 011)</option><option value="connector">🤝 공감형 커넥터 (OCE 001)</option><option value="pragmatist">🛠️ 실용형 해결사 (OCE 000)</option></select></label>
+  </div>
+  <div id="pairResult"></div>
+</section>
+<section class="as-pair-box">
+  <h2 style="font-size:17px;font-weight:900;margin:0 0 6px">유형 배정 규칙 (O · C · E ≥ 50%)</h2>
+  <p style="font-size:13px;color:#5C6676;margin:0">기존 32가지 OCEAN 이진 코드의 앞 3자리(O·C·E)로 8가지 AI 업무 스타일에 결정론적으로 배정됩니다. 각 유형에 4개의 코드가 정확히 매칭되며, A·N 점수는 Claude/ChatGPT 지침 안의 톤·점검 보정 문장으로 반영됩니다.</p>
+  <div style="overflow-x:auto">
+    <table class="as-rule-table">
+      <thead><tr><th>AI 업무 스타일</th><th>OCE</th><th>포함 코드 (각 4개)</th></tr></thead>
+      <tbody><tr><td><strong>🧭 설계형 전략가</strong></td><td><code>110</code></td><td><code>11000, 11001, 11010, 11011</code></td></tr><tr><td><strong>🚀 지휘형 빌더</strong></td><td><code>111</code></td><td><code>11100, 11101, 11110, 11111</code></td></tr><tr><td><strong>⚡ 점화형 아이디어러</strong></td><td><code>101</code></td><td><code>10100, 10101, 10110, 10111</code></td></tr><tr><td><strong>🔭 탐험형 연구자</strong></td><td><code>100</code></td><td><code>10000, 10001, 10010, 10011</code></td></tr><tr><td><strong>⚙️ 정밀형 오퍼레이터</strong></td><td><code>010</code></td><td><code>01000, 01001, 01010, 01011</code></td></tr><tr><td><strong>🛡️ 조율형 실행가</strong></td><td><code>011</code></td><td><code>01100, 01101, 01110, 01111</code></td></tr><tr><td><strong>🤝 공감형 커넥터</strong></td><td><code>001</code></td><td><code>00100, 00101, 00110, 00111</code></td></tr><tr><td><strong>🛠️ 실용형 해결사</strong></td><td><code>000</code></td><td><code>00000, 00001, 00010, 00011</code></td></tr></tbody>
+    </table>
+  </div>
+</section>
+<footer class="as-footer">본 페이지는 의학적·심리적 진단이 아닌 AI 활용 참고용 가이드입니다. Big Five(OCEAN) 모델 기반. · <a href="/" style="color:#4C6EF5">thepersonalityai.com</a></footer>
+</main>
+<script src="/ai-setup-data.js"></script>
+<script src="/ai-setup-weeks-ko.js"></script>
+<script src="/ai-setup-ui.js"></script>
+<script>
+(function () {
+  window.LANG = 'ko';
+  var initialTypeId = "architect";
+  var source = "page";
+  var q = new URLSearchParams(location.search);
+  var meRef = q.get('me') ? AI_SETUP.parseRef(q.get('me')) : null;
+  var peerRef = q.get('ref') ? AI_SETUP.parseRef(q.get('ref')) : null;
+  var codeParam = q.get('code');
+  var typeParam = q.get('type');
+  var resolvedScores = meRef ? meRef.scores : (codeParam && /^[01]{5}$/.test(codeParam) ? AI_SETUP.scoresFromCode(codeParam) : null);
+  var resolvedTypeId = typeParam || initialTypeId || (resolvedScores ? AI_SETUP.getType(resolvedScores).id : 'architect');
+  var mount = document.getElementById('aiSetupMount');
+  if (mount) {
+    AI_SETUP_UI.renderSetupCard(mount, {
+      lang: 'ko',
+      typeId: resolvedTypeId,
+      scores: resolvedScores,
+      code: resolvedScores ? AI_SETUP.toCode(resolvedScores) : (AI_SETUP.getTypeById(resolvedTypeId) || AI_SETUP.TYPES[0]).oce + '10',
+      source: source,
+      skipViewTrack: false
+    });
+  }
+  var selA = document.getElementById('pairSelf');
+  var selB = document.getElementById('pairPeer');
+  var out = document.getElementById('pairResult');
+  function renderPair() {
+    if (!selA || !selB || !out) return;
+    var pairParam = (q.get('pair') || '').split(',');
+    var tA = AI_SETUP.getTypeById(selA.value) || AI_SETUP.TYPES[0];
+    var tB = AI_SETUP.getTypeById(selB.value) || AI_SETUP.TYPES[1];
+    var sA = (meRef && AI_SETUP.getType(meRef.scores).id === tA.id) ? meRef.scores : AI_SETUP.scoresFromCode(tA.oce + '10');
+    var sB = (peerRef && AI_SETUP.getType(peerRef.scores).id === tB.id) ? peerRef.scores : AI_SETUP.scoresFromCode(tB.oce + '01');
+    var res = AI_SETUP_UI.buildCompatHTML(sA, sB, 'ko');
+    if (res && res.html) {
+      out.innerHTML = res.html;
+      AI_SETUP_UI.bindCompatCard(out, res.duoPrompt, res.meta);
+    }
+  }
+  if (selA && selB) {
+    var pairQ = (q.get('pair') || '').split(',');
+    selA.value = AI_SETUP.getTypeById(pairQ[0]) ? pairQ[0] : resolvedTypeId;
+    var defaultPeer = peerRef ? AI_SETUP.getType(peerRef.scores).id : (resolvedTypeId === 'operator' ? 'spark' : 'operator');
+    selB.value = AI_SETUP.getTypeById(pairQ[1]) ? pairQ[1] : defaultPeer;
+    selA.addEventListener('change', renderPair);
+    selB.addEventListener('change', renderPair);
+    renderPair();
+  }
+})();
+</script>
+</body>
+</html>

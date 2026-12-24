@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-180ERLEMSE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  var _ocInternal = false;
+  try {
+    if (/[?&]internal=1(&|$)/.test(location.search)) localStorage.setItem('ocean_internal', '1');
+    if (/[?&]internal=0(&|$)/.test(location.search)) localStorage.removeItem('ocean_internal');
+    _ocInternal = localStorage.getItem('ocean_internal') === '1';
+  } catch (e) {}
+  gtag('config', 'G-180ERLEMSE', _ocInternal ? { traffic_type: 'internal' } : {});
+  function track(name, params) {
+    try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {}
+  }
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitecto de Sistemas — Guía de IA Personalizada | OCEAN AI Navigator</title>
+<meta name="description" content="Explora con amplitud y luego diseña sistemas sólidos en solitario · Instrucciones para Claude y ChatGPT + 12 semanas">
+<link rel="canonical" href="https://thepersonalityai.com/es/ai-setup/architect/">
+<link rel="alternate" hreflang="ko" href="https://thepersonalityai.com/ai-setup/architect/">
+<link rel="alternate" hreflang="en" href="https://thepersonalityai.com/en/ai-setup/architect/">
+<link rel="alternate" hreflang="es" href="https://thepersonalityai.com/es/ai-setup/architect/">
+<link rel="alternate" hreflang="x-default" href="https://thepersonalityai.com/en/ai-setup/architect/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://thepersonalityai.com/es/ai-setup/architect/">
+<meta property="og:title" content="Arquitecto de Sistemas — Guía de IA Personalizada | OCEAN AI Navigator">
+<meta property="og:description" content="Explora con amplitud y luego diseña sistemas sólidos en solitario · Instrucciones para Claude y ChatGPT + 12 semanas">
+<meta property="og:image" content="https://thepersonalityai.com/og/ai-setup/architect.es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="OCEAN AI Navigator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arquitecto de Sistemas — Guía de IA Personalizada | OCEAN AI Navigator">
+<meta name="twitter:description" content="Explora con amplitud y luego diseña sistemas sólidos en solitario · Instrucciones para Claude y ChatGPT + 12 semanas">
+<meta name="twitter:image" content="https://thepersonalityai.com/og/ai-setup/architect.es.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/ai-setup-ui.css">
+<style>
+  :root {
+    --ocean-deep: #F7F8FC;
+    --ocean-mid: #EEF1F8;
+    --card-bg: #FFFFFF;
+    --card-border: #E9ECF3;
+    --text-primary: #1A1B2E;
+    --text-secondary: #6C757D;
+    --wave-1: #4C6EF5;
+    --wave-2: #3451D1;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ocean-deep);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  .as-nav {
+    background: #fff;
+    border-bottom: 1px solid #E9ECF3;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .as-brand {
+    font-weight: 900; font-size: 16px; color: #1A1B2E; text-decoration: none;
+  }
+  .as-nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .as-nav-a {
+    font-size: 13px; font-weight: 700; color: #495057; text-decoration: none;
+    padding: 5px 9px; border-radius: 8px;
+  }
+  .as-nav-a:hover { background: #F1F3F5; color: #1A1B2E; }
+  .as-nav-cta {
+    background: #4C6EF5; color: #fff; text-decoration: none;
+    font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px;
+  }
+  .as-container { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+  .as-hero {
+    background: #fff; border: 1px solid #E9ECF3; border-radius: 20px;
+    padding: 22px 20px; margin-bottom: 18px;
+  }
+  .as-hero h1 { font-size: 26px; font-weight: 900; margin: 6px 0 8px; line-height: 1.25; }
+  .as-hero p { margin: 0 0 12px; color: #495057; font-size: 14.5px; }
+  .as-eyebrow {
+    font-size: 12px; font-weight: 800; color: #4C6EF5;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .as-type-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 22px;
+  }
+  @media (max-width: 560px) {
+    .as-type-grid { grid-template-columns: 1fr; }
+    .as-hero h1 { font-size: 22px; }
+  }
+  .as-type-card {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid #E4E9F5; border-radius: 14px; padding: 13px 14px;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .as-type-card:hover { transform: translateY(-1px); border-color: #4C6EF5; }
+  .as-type-card.is-active { border-width: 2px; border-color: #4C6EF5; background: #F8FAFF; }
+  .as-tc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .as-tc-name { font-size: 15px; font-weight: 900; }
+  .as-tc-oce { margin-left: auto; font-size: 11px; font-weight: 800; color: #6C757D; background: #F1F3F5; padding: 2px 7px; border-radius: 999px; }
+  .as-tc-desc { font-size: 12.5px; color: #5C6676; margin: 0; }
+  .as-pair-box {
+    background: #fff; border: 1px solid #E4E9F5; border-radius: 18px;
+    padding: 18px; margin: 20px 0;
+  }
+  .as-pair-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0;
+  }
+  .as-pair-controls select {
+    padding: 8px 10px; border-radius: 10px; border: 1px solid #D0D7E6;
+    font-size: 13.5px; font-weight: 700; font-family: inherit; background: #fff;
+  }
+  .as-rule-table {
+    width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff;
+    border: 1px solid #E9ECF3; border-radius: 12px; overflow: hidden; margin-top: 12px;
+  }
+  .as-rule-table th, .as-rule-table td {
+    padding: 8px 10px; border-bottom: 1px solid #F1F3F5; text-align: left;
+  }
+  .as-rule-table th { background: #F7F8FC; font-weight: 800; }
+  .as-footer { text-align: center; font-size: 12px; color: #6C757D; margin-top: 28px; padding-top: 18px; border-top: 1px solid #E9ECF3; }
+</style>
+</head>
+<body>
+<header class="as-nav">
+  <a class="as-brand" href="/es/">🌊 OCEAN AI Navigator</a>
+  <nav class="as-nav-links">
+    <a class="as-nav-a" href="/es/ai-setup/">8 estilos</a>
+    <a class="as-nav-a" href="/ai-setup/architect/">KO</a><a class="as-nav-a" href="/en/ai-setup/architect/">EN</a><a class="as-nav-a" href="/es/ai-setup/architect/" style="background:#EEF2FF;color:#3451D1">ES</a>
+    <a class="as-nav-cta" href="/es/?start=1&lang=es&src=ai_setup_page">Test gratis · ~3 min</a>
+  </nav>
+</header>
+<main class="as-container">
+<div id="aiSetupMount"></div>
+<section class="as-pair-box" id="pairPreview">
+  <h2 style="font-size:18px;font-weight:900;margin:0 0 4px">🤝 Vista previa de compatibilidad IA</h2>
+  <p style="font-size:13px;color:#6C757D;margin:0">Elige dos estilos de IA para ver consejos de colaboración y un prompt compartido.</p>
+  <div class="as-pair-controls">
+    <label style="font-size:12.5px;font-weight:800">Yo <select id="pairSelf"><option value="architect">🧭 Arquitecto de Sistemas (OCE 110)</option><option value="conductor">🚀 Director Creativo (OCE 111)</option><option value="spark">⚡ Impulsor de Ideas (OCE 101)</option><option value="explorer">🔭 Explorador Profundo (OCE 100)</option><option value="operator">⚙️ Operador de Precisión (OCE 010)</option><option value="captain">🛡️ Capitán de Ejecución (OCE 011)</option><option value="connector">🤝 Conector Empático (OCE 001)</option><option value="pragmatist">🛠️ Resolutor Práctico (OCE 000)</option></select></label>
+    <span aria-hidden="true" style="font-weight:900;color:#7048E8">×</span>
+    <label style="font-size:12.5px;font-weight:800">Amigo <select id="pairPeer"><option value="architect">🧭 Arquitecto de Sistemas (OCE 110)</option><option value="conductor">🚀 Director Creativo (OCE 111)</option><option value="spark">⚡ Impulsor de Ideas (OCE 101)</option><option value="explorer">🔭 Explorador Profundo (OCE 100)</option><option value="operator">⚙️ Operador de Precisión (OCE 010)</option><option value="captain">🛡️ Capitán de Ejecución (OCE 011)</option><option value="connector">🤝 Conector Empático (OCE 001)</option><option value="pragmatist">🛠️ Resolutor Práctico (OCE 000)</option></select></label>
+  </div>
+  <div id="pairResult"></div>
+</section>
+<h2 style="font-size:16px;font-weight:900;margin:22px 0 8px">Ver los 8 estilos de IA</h2>
+<div class="as-type-grid">
+    <a class="as-type-card is-active" href="/es/ai-setup/architect/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🧭</span>
+        <span class="as-tc-name" style="color:#4C6EF5">Arquitecto de Sistemas</span>
+        <span class="as-tc-oce">OCE 110</span>
+      </div>
+      <p class="as-tc-desc">Explora con amplitud y luego diseña sistemas sólidos en solitario</p>
+    </a>
+    <a class="as-type-card" href="/es/ai-setup/conductor/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🚀</span>
+        <span class="as-tc-name" style="color:#7048E8">Director Creativo</span>
+        <span class="as-tc-oce">OCE 111</span>
+      </div>
+      <p class="as-tc-desc">Convierte ideas ambiciosas en planes claros y moviliza al equipo</p>
+    </a>
+    <a class="as-type-card" href="/es/ai-setup/spark/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">⚡</span>
+        <span class="as-tc-name" style="color:#E67700">Impulsor de Ideas</span>
+        <span class="as-tc-oce">OCE 101</span>
+      </div>
+      <p class="as-tc-desc">Abre caminos nuevos con conversación, ideas frescas y pruebas rápidas</p>
+    </a>
+    <a class="as-type-card" href="/es/ai-setup/explorer/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🔭</span>
+        <span class="as-tc-name" style="color:#845EF7">Explorador Profundo</span>
+        <span class="as-tc-oce">OCE 100</span>
+      </div>
+      <p class="as-tc-desc">Investiga sin moldes para descubrir patrones y conexiones nuevas</p>
+    </a>
+    <a class="as-type-card" href="/es/ai-setup/operator/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">⚙️</span>
+        <span class="as-tc-name" style="color:#1971C2">Operador de Precisión</span>
+        <span class="as-tc-oce">OCE 010</span>
+      </div>
+      <p class="as-tc-desc">Logra resultados precisos y fiables con métodos probados</p>
+    </a>
+    <a class="as-type-card" href="/es/ai-setup/captain/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🛡️</span>
+        <span class="as-tc-name" style="color:#0CA678">Capitán de Ejecución</span>
+        <span class="as-tc-oce">OCE 011</span>
+      </div>
+      <p class="as-tc-desc">Alinea al equipo con roles claros, ritmo estable y seguimiento</p>
+    </a>
+    <a class="as-type-card" href="/es/ai-setup/connector/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🤝</span>
+        <span class="as-tc-name" style="color:#D6336C">Conector Empático</span>
+        <span class="as-tc-oce">OCE 001</span>
+      </div>
+      <p class="as-tc-desc">Lee a las personas y el contexto para comunicar con cercanía y fluidez</p>
+    </a>
+    <a class="as-type-card" href="/es/ai-setup/pragmatist/">
+      <div class="as-tc-top">
+        <span aria-hidden="true">🛠️</span>
+        <span class="as-tc-name" style="color:#495057">Resolutor Práctico</span>
+        <span class="as-tc-oce">OCE 000</span>
+      </div>
+      <p class="as-tc-desc">Elimina el ruido y busca la solución más simple que funcione hoy</p>
+    </a></div>
+<section class="as-pair-box">
+  <h2 style="font-size:17px;font-weight:900;margin:0 0 6px">Regla de asignación (O · C · E ≥ 50%)</h2>
+  <p style="font-size:13px;color:#5C6676;margin:0">Los primeros 3 dígitos (O, C, E) de los 32 códigos OCEAN asignan de forma determinista los 8 estilos (4 códigos cada uno). A y N ajustan el tono en las instrucciones.</p>
+  <div style="overflow-x:auto">
+    <table class="as-rule-table">
+      <thead><tr><th>Estilo IA</th><th>OCE</th><th>Códigos (4 c/u)</th></tr></thead>
+      <tbody><tr><td><strong>🧭 Arquitecto de Sistemas</strong></td><td><code>110</code></td><td><code>11000, 11001, 11010, 11011</code></td></tr><tr><td><strong>🚀 Director Creativo</strong></td><td><code>111</code></td><td><code>11100, 11101, 11110, 11111</code></td></tr><tr><td><strong>⚡ Impulsor de Ideas</strong></td><td><code>101</code></td><td><code>10100, 10101, 10110, 10111</code></td></tr><tr><td><strong>🔭 Explorador Profundo</strong></td><td><code>100</code></td><td><code>10000, 10001, 10010, 10011</code></td></tr><tr><td><strong>⚙️ Operador de Precisión</strong></td><td><code>010</code></td><td><code>01000, 01001, 01010, 01011</code></td></tr><tr><td><strong>🛡️ Capitán de Ejecución</strong></td><td><code>011</code></td><td><code>01100, 01101, 01110, 01111</code></td></tr><tr><td><strong>🤝 Conector Empático</strong></td><td><code>001</code></td><td><code>00100, 00101, 00110, 00111</code></td></tr><tr><td><strong>🛠️ Resolutor Práctico</strong></td><td><code>000</code></td><td><code>00000, 00001, 00010, 00011</code></td></tr></tbody>
+    </table>
+  </div>
+</section>
+<footer class="as-footer">Guía práctica para trabajar mejor con IA — no es un diagnóstico médico ni psicológico. Basado en el modelo Big Five (OCEAN). · <a href="/es" style="color:#4C6EF5">thepersonalityai.com</a></footer>
+</main>
+<script src="/ai-setup-data.js"></script>
+<script src="/ai-setup-weeks-es.js"></script>
+<script src="/ai-setup-ui.js"></script>
+<script>
+(function () {
+  window.LANG = 'es';
+  var initialTypeId = "architect";
+  var source = "share_page";
+  var q = new URLSearchParams(location.search);
+  var meRef = q.get('me') ? AI_SETUP.parseRef(q.get('me')) : null;
+  var peerRef = q.get('ref') ? AI_SETUP.parseRef(q.get('ref')) : null;
+  var codeParam = q.get('code');
+  var typeParam = q.get('type');
+  var resolvedScores = meRef ? meRef.scores : (codeParam && /^[01]{5}$/.test(codeParam) ? AI_SETUP.scoresFromCode(codeParam) : null);
+  var resolvedTypeId = typeParam || initialTypeId || (resolvedScores ? AI_SETUP.getType(resolvedScores).id : 'architect');
+  var mount = document.getElementById('aiSetupMount');
+  if (mount) {
+    AI_SETUP_UI.renderSetupCard(mount, {
+      lang: 'es',
+      typeId: resolvedTypeId,
+      scores: resolvedScores,
+      code: resolvedScores ? AI_SETUP.toCode(resolvedScores) : (AI_SETUP.getTypeById(resolvedTypeId) || AI_SETUP.TYPES[0]).oce + '10',
+      source: source,
+      skipViewTrack: false
+    });
+  }
+  var selA = document.getElementById('pairSelf');
+  var selB = document.getElementById('pairPeer');
+  var out = document.getElementById('pairResult');
+  function renderPair() {
+    if (!selA || !selB || !out) return;
+    var pairParam = (q.get('pair') || '').split(',');
+    var tA = AI_SETUP.getTypeById(selA.value) || AI_SETUP.TYPES[0];
+    var tB = AI_SETUP.getTypeById(selB.value) || AI_SETUP.TYPES[1];
+    var sA = (meRef && AI_SETUP.getType(meRef.scores).id === tA.id) ? meRef.scores : AI_SETUP.scoresFromCode(tA.oce + '10');
+    var sB = (peerRef && AI_SETUP.getType(peerRef.scores).id === tB.id) ? peerRef.scores : AI_SETUP.scoresFromCode(tB.oce + '01');
+    var res = AI_SETUP_UI.buildCompatHTML(sA, sB, 'es');
+    if (res && res.html) {
+      out.innerHTML = res.html;
+      AI_SETUP_UI.bindCompatCard(out, res.duoPrompt, res.meta);
+    }
+  }
+  if (selA && selB) {
+    var pairQ = (q.get('pair') || '').split(',');
+    selA.value = AI_SETUP.getTypeById(pairQ[0]) ? pairQ[0] : resolvedTypeId;
+    var defaultPeer = peerRef ? AI_SETUP.getType(peerRef.scores).id : (resolvedTypeId === 'operator' ? 'spark' : 'operator');
+    selB.value = AI_SETUP.getTypeById(pairQ[1]) ? pairQ[1] : defaultPeer;
+    selA.addEventListener('change', renderPair);
+    selB.addEventListener('change', renderPair);
+    renderPair();
+  }
+})();
+</script>
+</body>
+</html>

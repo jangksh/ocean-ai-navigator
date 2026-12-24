@@ -17,10 +17,15 @@
   gtag('config', 'G-180ERLEMSE', _ocInternal ? { traffic_type: 'internal' } : {});
 </script>
 <script src="/i18n_router.js"></script>
+<script src="/ai-setup-data.js"></script>
+<script src="/ai-setup-weeks-ko.js"></script>
+<script src="/ai-setup-weeks-en.js"></script>
+<script src="/ai-setup-weeks-es.js"></script>
+<script src="/ai-setup-ui.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>25문항, 3분이면 끝나는 무료 빅파이브 성격검사 | OCEAN AI Navigator</title>
-<meta name="description" content="가입 없이 바로 하는 무료 빅파이브 성격검사. 25문항이고 3분쯤 걸려요. 다섯 가지 성향 점수와 나에게 맞는 일의 방향을 같이 볼 수 있어요.">
+<title>내 성향 전용 AI 설정서 — 무료 빅파이브 테스트 (3분) | OCEAN AI Navigator</title>
+<meta name="description" content="가입 없이 3분 Big Five 테스트로 나만의 AI 업무 스타일, Claude·ChatGPT 맞춤 지침, 12주 업무 프롬프트와 추천 직업을 받아보세요.">
 <link rel="canonical" href="https://thepersonalityai.com/">
 <!-- HREFLANG:START -->
 <link rel="alternate" hreflang="ko" href="https://thepersonalityai.com/">
@@ -33,16 +38,16 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://thepersonalityai.com/">
-<meta property="og:title" content="25문항, 3분이면 끝나는 무료 빅파이브 성격검사 | OCEAN AI Navigator">
-<meta property="og:description" content="가입 없이 바로 하는 무료 빅파이브 성격검사. 25문항이고 3분쯤 걸려요. 다섯 가지 성향 점수와 나에게 맞는 일의 방향을 같이 볼 수 있어요.">
+<meta property="og:title" content="내 성향 전용 AI 설정서 — 무료 빅파이브 테스트 (3분) | OCEAN AI Navigator">
+<meta property="og:description" content="가입 없이 3분 Big Five 테스트로 나만의 AI 업무 스타일, Claude·ChatGPT 맞춤 지침, 12주 업무 프롬프트와 추천 직업을 받아보세요.">
 <meta property="og:image" content="https://thepersonalityai.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OCEAN AI Navigator — 나만의 AI 처방전. Big Five 성향 분석으로 나에게 맞는 AI를 추천받으세요.">
 <meta property="og:site_name" content="OCEAN AI Navigator">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="25문항, 3분이면 끝나는 무료 빅파이브 성격검사 | OCEAN AI Navigator">
-<meta name="twitter:description" content="가입 없이 바로 하는 무료 빅파이브 성격검사. 25문항이고 3분쯤 걸려요. 다섯 가지 성향 점수와 나에게 맞는 일의 방향을 같이 볼 수 있어요.">
+<meta name="twitter:title" content="내 성향 전용 AI 설정서 — 무료 빅파이브 테스트 (3분) | OCEAN AI Navigator">
+<meta name="twitter:description" content="가입 없이 3분 Big Five 테스트로 나만의 AI 업무 스타일, Claude·ChatGPT 맞춤 지침, 12주 업무 프롬프트와 추천 직업을 받아보세요.">
 <meta name="twitter:image" content="https://thepersonalityai.com/og-image.png">
 <script type="application/ld+json">
 {
@@ -98,6 +103,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/ai-setup-ui.css">
 <style>
   /* ── Google Fonts ── */
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
@@ -2503,15 +2509,15 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     <!-- 2-col hero -->
     <div class="landing-hero-grid">
       <div class="hero-text-side">
-        <div class="hero-badge-new" data-i18n="hero_badge">🌊 OCEAN AI Navigator · 무료 빅파이브 성격·커리어 테스트</div>
+        <div class="hero-badge-new" data-i18n="hero_badge">🌊 OCEAN AI Navigator · 내 성향 전용 AI 설정서</div>
         <h1 class="hero-title-new" data-i18n="hero_title">
-          무료 성격 검사로<br><span class="hl">맞는 일을 찾아보세요</span>
+          내 성향에 맞게<br><span class="hl">AI를 설정하세요</span>
         </h1>
         <p class="hero-sub-new" data-i18n="hero_sub">
-          빅파이브(OCEAN) 기반 무료 성격 검사입니다. 25문항, 약 3분이면 나의 유형과 다섯 가지 성향 점수, 잘 맞는 직업 방향을 알 수 있어요.
+          빅파이브(OCEAN) 25문항, 약 3분이면 나의 AI 업무 스타일, Claude·ChatGPT 맞춤 지침, 12주 업무 프롬프트, 추천 직업 방향까지 한 번에 받을 수 있어요.
         </p>
         <div class="hero-cta-row">
-          <button class="btn-hero-start" id="btnStartHero" data-cta-position="hero" onclick="startQuiz()" data-i18n="hero_cta1">무료 테스트 시작</button>
+          <button class="btn-hero-start" id="btnStartHero" data-cta-position="hero" onclick="startQuiz()" data-i18n="hero_cta1">내 AI 설정서 만들기</button>
         </div>
         <p class="hero-trust-line" data-i18n="hero_trust">무료 · 약 3분 · 가입 없이 바로 시작</p>
         <!-- START-RATE: inline first question. Answering it starts the test (cta_position=hero_inline_q). -->
@@ -2525,7 +2531,9 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         <p class="hero-compare-wrap">
           <button type="button" class="hero-about-link" onclick="showScreen('about')" data-i18n="hero_about_btn">OCEAN이란?</button>
           <span class="hero-compare-dot" aria-hidden="true">·</span>
-          <a class="hero-compare-link" href="/?start=1&amp;lang=ko&amp;src=home_compare" data-compare-entry="home" data-i18n="hero_compare_link">친구와 OCEAN 비교하기 →</a>
+          <a class="hero-compare-link" href="/?start=1&amp;lang=ko&amp;src=home_compare" data-compare-entry="home" data-i18n="hero_compare_link">친구와 AI 궁합 비교 →</a>
+          <span class="hero-compare-dot" aria-hidden="true">·</span>
+          <a class="hero-compare-link" id="heroAiSetupLink" href="/ai-setup/" data-i18n="hero_aisetup_link">AI 설정서 예시 →</a>
         </p>
         <div class="hero-stats-mini">
           <div class="hsm-item"><div class="hsm-num">25</div><div class="hsm-label" data-i18n="stat_questions">테스트 문항</div></div>
@@ -2654,18 +2662,18 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
       <button class="btn-back" onclick="showScreen('landing')" style="margin-bottom:24px;" data-i18n="about_back">&larr; 테스트로 돌아가기</button>
       <div class="about-hero-label" data-i18n="about_hero_label">&#128209; 심리학 기반 신뢰 지표</div>
       <h2 data-i18n="about_h2">Big 5 OCEAN이란<br>무엇인가?</h2>
-      <p data-i18n="about_sub">수십 년간 50개국 이상에서 검증된 성격 과학. 왜 이 테스트를 신뢰할 수 있는지, 각 차원이 무엇을 의미하는지 명확하게 설명합니다.</p>
+      <p data-i18n="about_sub">현대 성격심리학의 Big Five(OCEAN) 5요인 모델과 공개 문항 저장소 IPIP를 참고해 만든 성향 테스트입니다. 이 테스트의 구조와 한계를 투명하게 안내합니다.</p>
 
       <div class="trust-grid">
         <div class="trust-badge">
           <div class="trust-badge-icon">&#128218;</div>
-          <div class="trust-badge-num">1,000+</div>
-          <div class="trust-badge-label" data-i18n="trust1">동료 심사 논문</div>
+          <div class="trust-badge-num" data-i18n="trust1_num">5</div>
+          <div class="trust-badge-label" data-i18n="trust1">OCEAN 5요인 모델</div>
         </div>
         <div class="trust-badge">
           <div class="trust-badge-icon">&#127757;</div>
-          <div class="trust-badge-num">50+</div>
-          <div class="trust-badge-label" data-i18n="trust2">검증 국가 수</div>
+          <div class="trust-badge-num" data-i18n="trust2_num">25</div>
+          <div class="trust-badge-label" data-i18n="trust2">IPIP 참고 문항</div>
         </div>
         <div class="trust-badge">
           <div class="trust-badge-icon">&#128275;</div>
@@ -2763,7 +2771,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         <div class="htl-item htl-last">
           <div class="htl-year">2000s~</div>
           <div class="htl-body" data-i18n="htl5_body">
-            <strong>글로벌 검증</strong> — 50개국 이상에서 교차 문화 연구 진행. 언어·문화를 막론하고 5가지 차원이 일관되게 나타남을 확인. 현재 심리학 표준으로 자리잡음.
+            <strong>국제 표준 모델로 정착</strong> — Big Five 5요인 구조는 다양한 언어권과 문화권의 후속 연구에서 널리 활용되며 성격심리학의 대표적인 참고 모델로 자리잡았습니다.
           </div>
         </div>
       </div>
@@ -2791,12 +2799,12 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
           </tr>
           <tr>
             <td data-i18n="cmp_r2c1">과학적 검증</td>
-            <td class="highlight-cell" data-i18n="cmp_r2c2">수천 편의 피어리뷰 논문</td>
+            <td class="highlight-cell" data-i18n="cmp_r2c2">학술 연구에서 널리 쓰이는 표준 모델</td>
             <td data-i18n="cmp_r2c3">과학계 신뢰도 낮음</td>
           </tr>
           <tr>
             <td data-i18n="cmp_r3c1">문화 보편성</td>
-            <td class="highlight-cell" data-i18n="cmp_r3c2">50+ 국가 교차 문화 검증</td>
+            <td class="highlight-cell" data-i18n="cmp_r3c2">다양한 언어·문화권에서 연구·활용</td>
             <td data-i18n="cmp_r3c3">미국 중심, 문화 편향</td>
           </tr>
           <tr>
@@ -3066,7 +3074,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     <!-- ── CTA ── -->
     <div class="about-cta">
       <h3 data-i18n="about_cta_h">지금 나의 OCEAN 성향을 확인해 보세요</h3>
-      <p data-i18n="about_cta_p">25문항, 약 5분이면 당신에게 맞는 AI 도구 처방전을 받을 수 있습니다.</p>
+      <p data-i18n="about_cta_p">25문항, 약 3분이면 나만의 AI 설정서와 추천 도구 가이드를 받을 수 있습니다.</p>
       <button class="btn-primary" data-cta-position="about" onclick="startQuiz()" style="font-size:16px;padding:16px 40px;" data-i18n="about_cta_btn">
         &#127988; 테스트 시작하기
       </button>
@@ -3192,7 +3200,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     <!-- CTA 먼저 -->
     <div class="about-cta" style="margin-bottom:40px;">
       <h3 data-i18n="personas_cta_h">내 정확한 유형이 궁금하다면</h3>
-      <p data-i18n="personas_cta_p">25문항, 약 5분이면 32가지 중 나의 유형과 맞춤 AI 처방전을 받을 수 있습니다.</p>
+      <p data-i18n="personas_cta_p">25문항, 약 3분이면 32가지 유형과 나만의 AI 설정서를 받을 수 있습니다.</p>
       <button class="btn-primary" data-cta-position="personas" onclick="startQuiz()" style="font-size:16px;padding:16px 40px;" data-i18n="personas_cta_btn">&#127988; 테스트 시작하기</button>
     </div>
 
@@ -3668,10 +3676,10 @@ function typePagePath(code) {
 const STRINGS = {
   ko: {
     nav_about: 'OCEAN이란?', nav_personas: '페르소나 유형', nav_tools: 'AI 도구 소개', nav_blog: '블로그',
-    hero_badge: '🌊 OCEAN AI Navigator · 무료 빅파이브 성격·커리어 테스트',
-    hero_title: '무료 성격 검사로<br><span class="hl">맞는 일을 찾아보세요</span>',
-    hero_sub: '빅파이브(OCEAN) 기반 무료 성격 검사입니다. 25문항, 약 3분이면 나의 유형과 다섯 가지 성향 점수, 잘 맞는 직업 방향을 알 수 있어요.',
-    hero_cta1: '무료 테스트 시작', hero_trust: '무료 · 약 3분 · 가입 없이 바로 시작', hero_about_btn: 'OCEAN이란?', hero_compare_link: '친구와 OCEAN 비교하기 →',
+    hero_badge: '🌊 OCEAN AI Navigator · 내 성향 전용 AI 설정서',
+    hero_title: '내 성향에 맞게<br><span class="hl">AI를 설정하세요</span>',
+    hero_sub: '빅파이브(OCEAN) 25문항, 약 3분이면 나의 AI 업무 스타일, Claude·ChatGPT 맞춤 지침, 12주 업무 프롬프트, 추천 직업 방향까지 한 번에 받을 수 있어요.',
+    hero_cta1: '내 AI 설정서 만들기', hero_trust: '무료 · 약 3분 · 가입 없이 바로 시작', hero_about_btn: 'OCEAN이란?', hero_compare_link: '친구와 AI 궁합 비교 →', hero_aisetup_link: 'AI 설정서 예시 →',
     stat_questions: '테스트 문항', stat_jobs: '직업군', stat_types: '성향 유형', stat_tools: 'AI 도구',
     ts_label: 'OCEAN 32가지 유형', ts_title: '나는 어떤 유형일까?',
     ts_sub: '5가지 차원의 조합으로 완전히 다른 32가지 성향 유형이 만들어집니다',
@@ -3699,15 +3707,15 @@ const STRINGS = {
     about_back: '← 테스트로 돌아가기',
     about_hero_label: '📖 심리학 기반 신뢰 지표',
     about_h2: 'Big 5 OCEAN이란<br>무엇인가?',
-    about_sub: '수십 년간 50개국 이상에서 검증된 성격 과학. 왜 이 테스트를 신뢰할 수 있는지, 각 차원이 무엇을 의미하는지 명확하게 설명합니다.',
-    trust1: '동료 심사 논문', trust2: '검증 국가 수',
+    about_sub: '현대 성격심리학의 Big Five(OCEAN) 5요인 모델과 공개 문항 저장소 IPIP를 참고해 만든 성향 테스트입니다. 이 테스트의 구조와 한계를 투명하게 안내합니다.',
+    trust1_num: '5', trust1: 'OCEAN 5요인 모델', trust2_num: '25', trust2: 'IPIP 참고 문항',
     trust3_num: '무료', trust3: 'IPIP 오픈소스<br>공공 도메인',
     trust4_num: '실사용', trust4: '기업 HR &amp; 임상<br>심리 현장 활용',
     why_trust_h: '왜 신뢰할 수 있는가?',
     compare_col1: '비교 항목', compare_col2: 'Big5 / OCEAN', compare_col3: 'MBTI',
     cmp_r1c1: '측정 방식', cmp_r1c2: '연속 스펙트럼 (0~100%)', cmp_r1c3: '이분법 유형 (I or E)',
-    cmp_r2c1: '과학적 검증', cmp_r2c2: '수천 편의 피어리뷰 논문', cmp_r2c3: '과학계 신뢰도 낮음',
-    cmp_r3c1: '문화 보편성', cmp_r3c2: '50+ 국가 교차 문화 검증', cmp_r3c3: '미국 중심, 문화 편향',
+    cmp_r2c1: '과학적 검증', cmp_r2c2: '학술 연구에서 널리 쓰이는 표준 모델', cmp_r2c3: '과학계 신뢰도 낮음',
+    cmp_r3c1: '문화 보편성', cmp_r3c2: '다양한 언어·문화권에서 연구·활용', cmp_r3c3: '미국 중심, 문화 편향',
     cmp_r4c1: '재검사 신뢰도', cmp_r4c2: '높음 &mdash; 시간이 지나도 일관', cmp_r4c3: '낮음 &mdash; 재검사 시 다른 결과',
     cmp_r5c1: '행동 예측력', cmp_r5c2: '직무 성과, 대인관계 예측 가능', cmp_r5c3: '예측력 제한적',
     cmp_r6c1: '출처', cmp_r6c2: 'IPIP 공공 도메인 (저작권 없음)', cmp_r6c3: 'Myers-Briggs 상업 저작권',
@@ -3750,7 +3758,7 @@ const STRINGS = {
     htl2_body: '<strong>요인 분석 등장</strong> — Cattell이 성격 기술 단어를 통계적으로 분석해 16개 요인을 도출. Big5의 토대가 됨.',
     htl3_body: '<strong>5요인 수렴</strong> — Lewis Goldberg, Costa &amp; McCrae 등 여러 독립 연구팀이 서로 다른 방법으로 연구했음에도 동일한 5가지 차원에 도달.',
     htl4_body: '<strong>NEO PI-R &amp; IPIP 탄생</strong> — Costa &amp; McCrae의 공식 검사(NEO PI-R), Goldberg의 무료 오픈소스 IPIP 문항 발표. 전 세계 연구자에게 공개.',
-    htl5_body: '<strong>글로벌 검증</strong> — 50개국 이상에서 교차 문화 연구 진행. 언어·문화를 막론하고 5가지 차원이 일관되게 나타남을 확인. 현재 심리학 표준으로 자리잡음.',
+    htl5_body: '<strong>국제 표준 모델로 정착</strong> — Big Five 5요인 구조는 다양한 언어권과 문화권의 후속 연구에서 널리 활용되며 성격심리학의 대표적인 참고 모델로 자리잡았습니다.',
     ocean_ai_h: 'OCEAN × AI 시대 — 왜 성향이 중요한가?',
     ocean_ai_intro: 'AI 도구의 폭발적 증가로 "어떤 AI를 써야 하나?"라는 질문이 생겼습니다. 정답은 <strong>나의 성향에 달려 있습니다.</strong>',
     air_O: '<strong>개방성 높은 사람</strong>은 창의적 AI(Midjourney, Runway)에서 폭발적 시너지를 냅니다. 반면 개방성이 낮은 사람에게는 검증된 실용 도구가 더 효과적.',
@@ -3758,7 +3766,7 @@ const STRINGS = {
     air_E: '<strong>외향성 높은 사람</strong>은 소통·발표 AI(Gamma, Otter.ai)가 강점을 증폭시킵니다. 내향형은 깊은 분석과 글쓰기 AI(Claude, Perplexity)에서 진가를 발휘.',
     air_A: '<strong>친화성 높은 사람</strong>은 협업·공감형 AI와 잘 맞습니다. 낮은 친화성의 전략가형은 데이터 기반 분석 AI에서 실력을 발휘.',
     air_N: '<strong>정서 안정성</strong>은 AI 활용 스타일에도 영향을 줍니다. 안정형은 복잡한 멀티툴 세팅에 유리하고, 예민형은 단순하고 즉각적인 피드백을 주는 AI가 적합합니다.',
-    about_cta_h: '지금 나의 OCEAN 성향을 확인해 보세요', about_cta_p: '25문항, 약 5분이면 당신에게 맞는 AI 도구 처방전을 받을 수 있습니다.', about_cta_btn: '🏁 테스트 시작하기',
+    about_cta_h: '지금 나의 OCEAN 성향을 확인해 보세요', about_cta_p: '25문항, 약 3분이면 나만의 AI 설정서와 추천 도구 가이드를 받을 수 있습니다.', about_cta_btn: '🏁 테스트 시작하기',
     ipip_pts: '5점', personas_back: '← 처음으로', personas_label: '🏆 32가지 OCEAN 유형', personas_h2: '나는 어떤 유형일까?',
     personas_sub: 'OCEAN 5가지 차원의 조합으로 2⁵ = 32가지 고유한 성향 유형이 탄생합니다. 나는 어떤 유형인지 지금 바로 확인해보세요.',
     personas_featured_h: '32가지 OCEAN 유형 전체',
@@ -3766,7 +3774,7 @@ const STRINGS = {
     code_guide_p: '결과 화면에 표시되는 5자리 코드(예: <strong style="color:var(--wave-1)">11010</strong>)는 각 차원이 50% 이상이면 <strong>1</strong>, 미만이면 <strong>0</strong>으로 표시됩니다.',
     code_O_hi: '개방성<br>높음', code_C_hi: '성실성<br>높음', code_E_lo: '외향성<br>낮음', code_A_hi: '친화성<br>높음', code_N_lo: '안정성<br>낮음',
     code_summary: '코드 <strong style="color:var(--wave-1)">11010</strong> = 개방적·성실·내향적·친화력 높음·감정 기복 있음<br><span style="color:var(--purple);margin-top:6px;display:block;font-weight:600">"조용한 완벽주의 예술가"</span>',
-    personas_cta_h: '내 정확한 유형이 궁금하다면', personas_cta_p: '25문항, 약 5분이면 32가지 중 나의 유형과 맞춤 AI 처방전을 받을 수 있습니다.', personas_cta_btn: '🏁 테스트 시작하기',
+    personas_cta_h: '내 정확한 유형이 궁금하다면', personas_cta_p: '25문항, 약 3분이면 32가지 유형과 나만의 AI 설정서를 받을 수 있습니다.', personas_cta_btn: '🏁 테스트 시작하기',
     tools_back: '← 처음으로', tools_label: '🤖 AI 도구 카탈로그', tools_h2: '당신에게 맞는 AI,<br>미리 만나보세요',
     tools_sub: '성향 테스트 결과에 따라 추천되는 AI 도구들을 카테고리별로 소개합니다. 테스트 후 당신에게 가장 잘 맞는 조합을 처방받으세요.',
     tools_match_desc: '사용자의 가장 지배적인 성향에 맞춰 메인 엔진(주요 LM AI)을 매칭하고, 15개 직업군별로 큐레이션한 전문 도구 풀에서 가장 적합한 2개를 추출합니다.',
@@ -3785,10 +3793,10 @@ const STRINGS = {
   },
   en: {
     nav_about: 'About OCEAN', nav_personas: 'Persona Types', nav_tools: 'AI Tools', nav_blog: 'Blog',
-    hero_badge: '🌊 OCEAN AI Navigator · Free Big Five personality & career test',
-    hero_title: 'Find your personality type<br><span class="hl">and careers that fit you</span>',
-    hero_sub: 'The free Big Five (OCEAN) test: 25 questions, about 3 minutes. You’ll get your personality type, five trait scores, and career directions that fit.',
-    hero_cta1: 'Start free test', hero_trust: 'Free · about 3 min · no sign-up', hero_about_btn: 'About OCEAN', hero_compare_link: 'Compare OCEAN with a friend →',
+    hero_badge: '🌊 OCEAN AI Navigator · Personal AI Setup Guide',
+    hero_title: 'Set up AI to match<br><span class="hl">how you actually work</span>',
+    hero_sub: 'Free Big Five (OCEAN) test: 25 questions, about 3 min. Get your AI work style, ready-to-paste Claude & ChatGPT instructions, a 12-week prompt plan, and fitting career paths.',
+    hero_cta1: 'Build my AI setup', hero_trust: 'Free · about 3 min · no sign-up', hero_about_btn: 'About OCEAN', hero_compare_link: 'Compare AI pairing →', hero_aisetup_link: 'Preview AI guides →',
     stat_questions: 'Questions', stat_jobs: 'Job Groups', stat_types: 'Personality Types', stat_tools: 'AI Tools',
     ts_label: '32 OCEAN Types', ts_title: 'Which type am I?',
     ts_sub: '32 unique personality types emerge from combinations of 5 dimensions',
@@ -3802,15 +3810,15 @@ const STRINGS = {
     about_back: '← Back to Test',
     about_hero_label: '📖 Science-Based Trust Indicators',
     about_h2: 'What is<br>Big 5 OCEAN?',
-    about_sub: 'Personality science validated in 50+ countries over decades. Clearly explains why you can trust this test and what each dimension means.',
-    trust1: 'Peer-reviewed Papers', trust2: 'Countries Validated',
+    about_sub: 'A personality test informed by the Big Five (OCEAN) five-factor model and the public-domain IPIP framework. We explain how it works and its limits clearly.',
+    trust1_num: '5', trust1: 'OCEAN Trait Factors', trust2_num: '25', trust2: 'IPIP-based Items',
     trust3_num: 'Free', trust3: 'IPIP Open Source<br>Public Domain',
     trust4_num: 'In Use', trust4: 'Corporate HR &amp; Clinical<br>Psychology Applications',
     why_trust_h: 'Why Trust It?',
     compare_col1: 'Category', compare_col2: 'Big5 / OCEAN', compare_col3: 'MBTI',
     cmp_r1c1: 'Measurement', cmp_r1c2: 'Continuous spectrum (0–100%)', cmp_r1c3: 'Binary type (I or E)',
-    cmp_r2c1: 'Scientific Validity', cmp_r2c2: 'Thousands of peer-reviewed studies', cmp_r2c3: 'Low scientific credibility',
-    cmp_r3c1: 'Cultural Universality', cmp_r3c2: 'Cross-cultural validation in 50+ countries', cmp_r3c3: 'US-centric, culturally biased',
+    cmp_r2c1: 'Scientific Validity', cmp_r2c2: 'Widely used standard model in academic research', cmp_r2c3: 'Low scientific credibility',
+    cmp_r3c1: 'Cultural Universality', cmp_r3c2: 'Studied and applied across many languages and cultures', cmp_r3c3: 'US-centric, culturally biased',
     cmp_r4c1: 'Test-retest Reliability', cmp_r4c2: 'High &mdash; consistent over time', cmp_r4c3: 'Low &mdash; different results on retest',
     cmp_r5c1: 'Behavioral Prediction', cmp_r5c2: 'Predicts job performance &amp; relationships', cmp_r5c3: 'Limited predictive power',
     cmp_r6c1: 'Source', cmp_r6c2: 'IPIP public domain (no copyright)', cmp_r6c3: 'Myers-Briggs commercial copyright',
@@ -3853,7 +3861,7 @@ const STRINGS = {
     htl2_body: '<strong>Factor Analysis Emerges</strong> — Cattell statistically analyzed personality-describing words to derive 16 factors — the foundation of Big5.',
     htl3_body: '<strong>5-Factor Convergence</strong> — Multiple independent teams including Lewis Goldberg, Costa &amp; McCrae arrived at the same 5 dimensions through different methods.',
     htl4_body: '<strong>NEO PI-R &amp; IPIP Born</strong> — Costa &amp; McCrae\'s official test (NEO PI-R) and Goldberg\'s free open-source IPIP questions released to researchers worldwide.',
-    htl5_body: '<strong>Global Validation</strong> — Cross-cultural research in 50+ countries confirmed the 5 dimensions appear consistently regardless of language or culture. Now the psychology standard.',
+    htl5_body: '<strong>Widely Adopted Reference Model</strong> — The five-factor structure has been studied across many languages and cultures and serves as a standard reference model in personality psychology.',
     ocean_ai_h: 'OCEAN × AI Era — Why Does Personality Matter?',
     ocean_ai_intro: 'The explosion of AI tools raises the question: "Which AI should I use?" The answer <strong>depends on your personality.</strong>',
     air_O: '<strong>High Openness people</strong> achieve explosive synergy with creative AI (Midjourney, Runway). For low-openness people, proven practical tools work better.',
@@ -3861,7 +3869,7 @@ const STRINGS = {
     air_E: '<strong>High Extraversion people</strong> amplify their strengths with communication &amp; presentation AI (Gamma, Otter.ai). Introverts shine with deep analysis &amp; writing AI (Claude, Perplexity).',
     air_A: '<strong>High Agreeableness people</strong> pair well with collaborative &amp; empathetic AI. Low-agreeableness strategists excel with data-driven analysis AI.',
     air_N: '<strong>Emotional Stability</strong> also affects AI usage style. Stable types benefit from complex multi-tool setups, while sensitive types do better with simple, immediate-feedback AI.',
-    about_cta_h: 'Discover Your OCEAN Profile Now', about_cta_p: 'In 25 questions, about 5 minutes, get your personalized AI tool prescription.', about_cta_btn: '🏁 Start Test',
+    about_cta_h: 'Discover Your OCEAN Profile Now', about_cta_p: 'In 25 questions, about 3 minutes, get your personal AI setup guide and tool ideas.', about_cta_btn: '🏁 Start Test',
     ipip_pts: '5-pt', personas_back: '← Home', personas_label: '🏆 32 OCEAN Types', personas_h2: 'Which type am I?',
     personas_sub: '2⁵ = 32 unique personality types from OCEAN\'s 5 dimensions. Find out which one you are.',
     personas_featured_h: 'All 32 OCEAN Types',
@@ -3869,7 +3877,7 @@ const STRINGS = {
     code_guide_p: 'The 5-digit code shown on the results screen (e.g. <strong style="color:var(--wave-1)">11010</strong>) shows <strong>1</strong> if each dimension is 50% or above, and <strong>0</strong> if below.',
     code_O_hi: 'Openness<br>High', code_C_hi: 'Conscientiousness<br>High', code_E_lo: 'Extraversion<br>Low', code_A_hi: 'Agreeableness<br>High', code_N_lo: 'Stability<br>Low',
     code_summary: 'Code <strong style="color:var(--wave-1)">11010</strong> = Open · Conscientious · Introverted · High Agreeableness · Emotionally variable<br><span style="color:var(--purple);margin-top:6px;display:block;font-weight:600">"The Quiet Perfectionist Artist"</span>',
-    personas_cta_h: 'Want to find your exact type?', personas_cta_p: 'In 25 questions, about 5 minutes, find your type among 32 and get your personalized AI prescription.', personas_cta_btn: '🏁 Start Test',
+    personas_cta_h: 'Want to find your exact type?', personas_cta_p: 'In 25 questions, about 3 minutes, find your type among 32 and get your personal AI setup guide.', personas_cta_btn: '🏁 Start Test',
     tools_back: '← Home', tools_label: '🤖 AI Tools Catalog', tools_h2: 'Find Your Perfect AI,<br>Before You Take the Test',
     tools_sub: 'AI tools recommended based on your personality test results, organized by category. Take the test to get your optimal combination.',
     tools_match_desc: 'Matches your dominant personality trait to the ideal LM AI engine, then extracts the 2 best-fit tools from a curated pool of 200+ AIs organized across 15 job groups.',
@@ -3888,10 +3896,10 @@ const STRINGS = {
   },
   es: {
     nav_about: '¿Qué es OCEAN?', nav_personas: 'Tipos de persona', nav_tools: 'Herramientas de IA', nav_blog: 'Blog',
-    hero_badge: '🌊 OCEAN AI Navigator · Test gratis de personalidad y carrera Big Five',
-    hero_title: 'Descubre tu tipo de personalidad<br><span class="hl">y qué carreras van contigo</span>',
-    hero_sub: 'Test Big Five (OCEAN) gratis: 25 preguntas, unos 3 minutos. Conoce tu tipo, tus cinco puntuaciones y qué carreras encajan contigo.',
-    hero_cta1: 'Empezar test gratis', hero_trust: 'Gratis · unos 3 min · sin registro', hero_about_btn: '¿Qué es OCEAN?', hero_compare_link: 'Compara tu OCEAN con un amigo →',
+    hero_badge: '🌊 OCEAN AI Navigator · Tu guía de IA personalizada',
+    hero_title: 'Configura la IA según<br><span class="hl">tu forma de trabajar</span>',
+    hero_sub: 'Test Big Five (OCEAN) gratis: 25 preguntas, unos 3 min. Recibe tu estilo de trabajo con IA, instrucciones para Claude y ChatGPT, 12 semanas de prompts y carreras afines.',
+    hero_cta1: 'Crear mi guía de IA', hero_trust: 'Gratis · unos 3 min · sin registro', hero_about_btn: '¿Qué es OCEAN?', hero_compare_link: 'Compatibilidad IA con amigo →', hero_aisetup_link: 'Ver guías IA →',
     stat_questions: 'Preguntas', stat_jobs: 'Áreas profesionales', stat_types: 'Tipos de personalidad', stat_tools: 'Herramientas de IA',
     ts_label: '32 tipos OCEAN', ts_title: '¿Cuál es mi tipo?',
     ts_sub: 'De la combinación de 5 dimensiones nacen 32 tipos de personalidad distintos',
@@ -3905,15 +3913,15 @@ const STRINGS = {
     about_back: '← Volver al test',
     about_hero_label: '📖 Indicadores de confianza basados en la ciencia',
     about_h2: '¿Qué es<br>Big Five OCEAN?',
-    about_sub: 'Ciencia de la personalidad validada en más de 50 países a lo largo de décadas. Explica con claridad por qué puedes confiar en este test y qué significa cada dimensión.',
-    trust1: 'Artículos con revisión de pares', trust2: 'Países con validación',
+    about_sub: 'Test de personalidad basado en el modelo de cinco factores Big Five (OCEAN) y el marco público IPIP. Explicamos con claridad cómo funciona y sus límites.',
+    trust1_num: '5', trust1: 'Factores OCEAN', trust2_num: '25', trust2: 'Ítems basados en IPIP',
     trust3_num: 'Gratis', trust3: 'IPIP de código abierto<br>de dominio público',
     trust4_num: 'En uso', trust4: 'RR. HH. empresariales y<br>aplicaciones de psicología clínica',
     why_trust_h: '¿Por qué confiar en él?',
     compare_col1: 'Categoría', compare_col2: 'Big Five / OCEAN', compare_col3: 'MBTI',
     cmp_r1c1: 'Medición', cmp_r1c2: 'Espectro continuo (0–100%)', cmp_r1c3: 'Tipo binario (I o E)',
-    cmp_r2c1: 'Validez científica', cmp_r2c2: 'Miles de estudios con revisión de pares', cmp_r2c3: 'Baja credibilidad científica',
-    cmp_r3c1: 'Universalidad cultural', cmp_r3c2: 'Validación transcultural en más de 50 países', cmp_r3c3: 'Centrado en EE. UU., con sesgo cultural',
+    cmp_r2c1: 'Validez científica', cmp_r2c2: 'Modelo estándar ampliamente usado en investigación', cmp_r2c3: 'Baja credibilidad científica',
+    cmp_r3c1: 'Universalidad cultural', cmp_r3c2: 'Estudiado y aplicado en muchos idiomas y culturas', cmp_r3c3: 'Centrado en EE. UU., con sesgo cultural',
     cmp_r4c1: 'Fiabilidad test-retest', cmp_r4c2: 'Alta &mdash; consistente con el tiempo', cmp_r4c3: 'Baja &mdash; resultados distintos al repetirlo',
     cmp_r5c1: 'Predicción de la conducta', cmp_r5c2: 'Predice el desempeño laboral y las relaciones', cmp_r5c3: 'Poder predictivo limitado',
     cmp_r6c1: 'Origen', cmp_r6c2: 'IPIP de dominio público (sin copyright)', cmp_r6c3: 'Copyright comercial de Myers-Briggs',
@@ -3956,7 +3964,7 @@ const STRINGS = {
     htl2_body: '<strong>Surge el análisis factorial</strong> — Cattell analizó estadísticamente las palabras que describen la personalidad y derivó 16 factores: la base de Big Five.',
     htl3_body: '<strong>Convergencia en 5 factores</strong> — Equipos independientes, entre ellos Lewis Goldberg y Costa y McCrae, llegaron a las mismas 5 dimensiones por caminos distintos.',
     htl4_body: '<strong>Nacen el NEO PI-R y el IPIP</strong> — Se publica el test oficial de Costa y McCrae (NEO PI-R) y las preguntas IPIP abiertas y gratuitas de Goldberg, para investigadores de todo el mundo.',
-    htl5_body: '<strong>Validación global</strong> — La investigación transcultural en más de 50 países confirmó que las 5 dimensiones aparecen de forma consistente, sin importar el idioma o la cultura. Hoy es el estándar en psicología.',
+    htl5_body: '<strong>Modelo de referencia ampliamente adoptado</strong> — La estructura de cinco factores se ha estudiado en diversos idiomas y culturas y es una referencia habitual en psicología de la personalidad.',
     ocean_ai_h: 'La era OCEAN × IA — ¿Por qué importa la personalidad?',
     ocean_ai_intro: 'La explosión de herramientas de IA plantea la pregunta: "¿Qué IA debería usar?" La respuesta <strong>depende de tu personalidad.</strong>',
     air_O: '<strong>Las personas con alta Apertura</strong> encuentran una sinergia enorme con la IA creativa (Midjourney, Runway). Si tu apertura es baja, te irán mejor las herramientas prácticas y bien puestas a prueba.',
@@ -3964,7 +3972,7 @@ const STRINGS = {
     air_E: '<strong>Las personas con alta Extraversión</strong> amplifican sus fortalezas con IA de comunicación y presentaciones (Gamma, Otter.ai). Las personas introvertidas brillan con IA de análisis profundo y escritura (Claude, Perplexity).',
     air_A: '<strong>Las personas con alta Amabilidad</strong> combinan bien con IA colaborativa y empática. Las personas estratégicas, con baja amabilidad, destacan con IA de análisis basada en datos.',
     air_N: '<strong>La Estabilidad emocional</strong> también influye en cómo usas la IA. Los tipos estables aprovechan configuraciones complejas con varias herramientas; los tipos sensibles rinden mejor con una IA simple y de feedback inmediato.',
-    about_cta_h: 'Descubre ahora tu perfil OCEAN', about_cta_p: 'En 25 preguntas, unos 5 minutos, recibe tu receta personalizada de herramientas de IA.', about_cta_btn: '🏁 Empezar el test',
+    about_cta_h: 'Descubre ahora tu perfil OCEAN', about_cta_p: 'En 25 preguntas, unos 3 minutos, recibe tu guía personalizada de IA.', about_cta_btn: '🏁 Empezar el test',
     ipip_pts: '5 pts',
     personas_back: '← Inicio', personas_label: '🏆 32 tipos OCEAN', personas_h2: '¿Cuál es mi tipo?',
     personas_sub: '2⁵ = 32 tipos de personalidad únicos a partir de las 5 dimensiones OCEAN. Descubre cuál es el tuyo.',
@@ -3973,7 +3981,7 @@ const STRINGS = {
     code_guide_p: 'El código de 5 dígitos que aparece en la pantalla de resultados (p. ej. <strong style="color:var(--wave-1)">11010</strong>) muestra <strong>1</strong> si cada dimensión llega al 50% o más, y <strong>0</strong> si queda por debajo.',
     code_O_hi: 'Apertura<br>alta', code_C_hi: 'Responsabilidad<br>alta', code_E_lo: 'Extraversión<br>baja', code_A_hi: 'Amabilidad<br>alta', code_N_lo: 'Estabilidad<br>baja',
     code_summary: 'Código <strong style="color:var(--wave-1)">11010</strong> = Abierto · Responsable · Introvertido · Alta amabilidad · Emocionalmente variable<br><span style="color:var(--purple);margin-top:6px;display:block;font-weight:600">"El artesano perfeccionista y callado"</span>',
-    personas_cta_h: '¿Quieres saber tu tipo exacto?', personas_cta_p: 'En 25 preguntas, unos 5 minutos, encuentra tu tipo entre 32 y recibe tu receta de IA personalizada.', personas_cta_btn: '🏁 Empezar el test',
+    personas_cta_h: '¿Quieres saber tu tipo exacto?', personas_cta_p: 'En 25 preguntas, unos 3 minutos, encuentra tu tipo entre 32 y recibe tu guía de IA personalizada.', personas_cta_btn: '🏁 Empezar el test',
     tools_back: '← Inicio', tools_label: '🤖 Catálogo de herramientas de IA', tools_h2: 'Encuentra tu IA ideal,<br>antes de hacer el test',
     tools_sub: 'Herramientas de IA recomendadas a partir de tu test de personalidad, organizadas por categoría. Haz el test para obtener tu combinación óptima.',
     tools_match_desc: 'Relaciona tu rasgo de personalidad dominante con el motor de IA (LM) ideal y luego elige las 2 herramientas que mejor encajan de un conjunto curado de más de 200 IAs, organizadas en 15 áreas profesionales.',
@@ -4015,6 +4023,8 @@ function setLang(lang, persist) {
   });
   const blogLink = document.getElementById('navBlogLink');
   if (blogLink) blogLink.setAttribute('href', lang === 'ko' ? '/blog/' : '/en/blog/');
+  const aiSetupLink = document.getElementById('heroAiSetupLink');
+  if (aiSetupLink) aiSetupLink.setAttribute('href', lang === 'en' ? '/en/ai-setup/' : lang === 'es' ? '/es/ai-setup/' : '/ai-setup/');
   document.querySelectorAll('a[data-compare-entry]').forEach((a) => {
     const placement = a.getAttribute('data-compare-entry') || 'home';
     const src = placement === 'type' ? 'type_compare' : 'home_compare';
@@ -6555,6 +6565,7 @@ function renderResults(scores, opts) {
   rc.classList.add('ra');
   rc.innerHTML = `
     ${compareSectionHTML}
+    ${peerRef && peerRef.scores ? '<div id="aiCompatMount"></div>' : ''}
     <!-- 유형 카드 -->
     <div class="ra-card ra-banner ra-hero result-banner-16p fade-up" style="background:linear-gradient(160deg,${bannerBg} 0%,#fff 78%)">
       <div class="rb-job-pill" style="background:#fff;color:${bannerColor};border:1px solid ${bannerColor}33">🌊 ${L('분석 완료', U.done)} · ${job?.icon || ''} ${jobLabel(job)}${(!selectedJob && job) ? ' · ' + L('추천 1위', 'Top match', 'Más afín') : ''}</div>
@@ -6576,7 +6587,10 @@ function renderResults(scores, opts) {
       <div class="ra-bars">${traitBars}</div>
     </div>
 
-    <!-- 이메일 구독 (점수 바로 아래) -->
+    <!-- 내 성향 전용 AI 설정서 -->
+    <div id="aiSetupResultMount"></div>
+
+    <!-- 이메일 구독 -->
     ${subscribeCardHTML(code, master.name)}
 
     <!-- 공유: 비교 초대 + 아이콘 한 줄 -->
@@ -6636,6 +6650,32 @@ function renderResults(scores, opts) {
   `;
 
   // Animate bars after render
+  // Render AI Setup Guide + Friend AI Pairing cards
+  try {
+    if (window.AI_SETUP_UI && window.AI_SETUP) {
+      const aisMount = document.getElementById('aiSetupResultMount');
+      if (aisMount) {
+        window.AI_SETUP_UI.renderSetupCard(aisMount, {
+          lang: window.LANG || 'ko',
+          scores: scores,
+          code: code,
+          source: 'result',
+          inviteUrl: typeof shareResultUrl === 'function' ? shareResultUrl('copy', 'ai_compat') : ''
+        });
+      }
+      if (peerRef && peerRef.scores) {
+        const aicMount = document.getElementById('aiCompatMount');
+        if (aicMount) {
+          const built = window.AI_SETUP_UI.buildCompatHTML(scores, peerRef.scores, window.LANG || 'ko');
+          if (built && built.html) {
+            aicMount.innerHTML = built.html;
+            window.AI_SETUP_UI.bindCompatCard(aicMount, built.duoPrompt, built.meta);
+          }
+        }
+      }
+    }
+  } catch (e) {}
+
   drawRadar(scores);
   if (peerRef && peerRef.scores) drawCompareRadar(scores, peerRef.scores);
   setTimeout(() => {
@@ -7302,7 +7342,7 @@ function renderHeroSample() {
   const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
   set('heroSampleTag', L('결과 예시', 'Sample result', 'Ejemplo de resultado'));
   set('heroSampleName', typeDisplayName(code, HERO_SAMPLE.koName));
-  set('heroSampleFoot', L('다섯 가지 성향 점수 · 나에게 맞는 직업 방향 · 친구와 비교', 'Your five trait scores · career directions that fit · compare with a friend', 'Tus cinco puntuaciones · carreras afines · compara con un amigo'));
+  set('heroSampleFoot', L('AI 업무 스타일 · Claude/ChatGPT 설정 · 12주 프롬프트 · 친구와 궁합', 'AI work style · Claude/ChatGPT setup · 12-week prompts · friend pairing', 'Estilo IA · Claude/ChatGPT · 12 semanas de prompts · compatibilidad'));
   const codeEl = document.getElementById('heroSampleCode');
   if (codeEl) {
     codeEl.innerHTML = code.split('').map((d, i) => {
@@ -7343,7 +7383,7 @@ function renderHeroSample() {
 })();
 </script>
 <div id="heroStickyCta" class="hero-sticky-cta" hidden>
-  <button type="button" class="btn-hero-start" data-cta-position="hero_sticky" onclick="startQuiz()" data-i18n="hero_cta1">무료 테스트 시작</button>
+  <button type="button" class="btn-hero-start" data-cta-position="hero_sticky" onclick="startQuiz()" data-i18n="hero_cta1">내 AI 설정서 만들기</button>
   <p class="hero-sticky-trust" data-i18n="hero_trust">무료 · 약 3분 · 가입 없이 바로 시작</p>
 </div>
 </body>
