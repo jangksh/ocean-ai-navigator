@@ -10,6 +10,8 @@ Big 5(OCEAN) 심리 측정 기반의 성향 분석 웹사이트.
 ├── index.html          # 메인 앱 (UI + 퀴즈 + 결과 렌더링 로직)
 ├── ocean-personas.js   # 32종 페르소나 데이터 + 직업군별 AI 추천 DB (444개)
 ├── v2_data.js          # 직업군×유형 480개 상세 문장/AI 도구 (약 4MB, 결과 화면에서 로드)
+├── home.css, home.js   # 첫 화면(#screen-landing.oc) 스타일·움직임
+├── mark.js             # 3D 로고(다섯 파도 고리) WebGL 렌더러. 외부 라이브러리 없음
 ├── i18n_en.js          # 영어 문항·결과 화면 문구·32유형 영어 요약
 ├── i18n_en_job04.js    # 직군 04(금융/재무/회계) 영어 결과 본문 32개 (다른 직군은 영어 본문 없음 → 유형 요약 + 안내 문구 표시)
 ├── i18n_router.js      # / ↔ /en/ 경로·?lang= 클라이언트 리다이렉트 (UTM·start·job 유지)
@@ -94,6 +96,13 @@ python3 scripts/generate_og_images.py  # og/types/ 1200×630 공유 이미지 (�
 - 홈 SPA의 KO/EN 버튼은 쌍 URL로 이동한다. 퀴즈 중간이면 sessionStorage에 상태를 저장해 복원한다. 선택은 localStorage `ocean_lang`에도 저장된다. `/`에 처음 온 방문자는 브라우저 언어가 한국어가 아니면 `/en/`으로 보낸다(언어를 알 수 없어도 영어). 한국어 브라우저·`ocean_lang=ko`는 한국어 홈에 머물고, 알려진 크롤러는 요청한 URL에 남겨 한/영 홈이 모두 크롤되게 한다.
 - 번역이 없는 블로그 글은 가짜 hreflang을 붙이지 않는다. `?lang=`은 `/blog/` 또는 `/en/blog/` 목록으로 보낸다. `/blog/` 목록은 한국어 글만, `/en/blog/` 목록은 영어 글만 보여 준다(`BLOG_POSTS.lang`). 영어 `/en/blog/index.html`은 생성기다.
 - 새 직군의 영어 본문은 `window.EN_JOB['<직군>_<코드>']`에 추가한다 (title, mainAI, specialistAIs, v2 구조는 i18n_en_job04.js 참고).
+
+## 첫 화면과 로고
+- 로고: 파도 하나 = 성향 하나(위에서 시계방향 O C E A N). 높으면 굵고 낮으면 가늘다. 평면 도형은 `index.html`의 `oc-m00/01/10/11` 심벌을 72도씩 돌려 쓰고, 3D는 `mark.js`가 그린다.
+- 첫 화면 문구는 `STRINGS`의 `oc_*` 키(ko/en/es)에 있다. 새 문구는 세 언어를 함께 넣고 `node build_type_pages.js`로 `/en/`, `/es/`를 다시 만든다.
+- 유형 이름·요약은 생성기가 TYPE-LINKS 블록의 `.tl-name`, `data-s`에 넣고 `home.js`가 읽는다.
+- `data-slot` 요소가 3D 고리의 자리, `data-g`/`data-i`가 그 구간의 배경/글자색이다. WebGL이 없으면 평면 로고, '동작 줄이기' 설정이면 정지 화면이 나온다.
+- 고정 머리글·바닥글의 `opacity:.999`는 불투명 요소가 WebGL 캔버스를 덮을 때 크롬이 캔버스를 잘라 그리는 문제를 피하려는 것이다. 지우지 않는다.
 
 ## 이메일 구독 (재방문 장치)
 - 결과 화면 `subscribeCardHTML()` → Google Apps Script 웹앱(`email/apps_script/Code.gs`)으로 POST. 더블 옵트인 후 5일 강의 + 10주 주간 팁 발송.
