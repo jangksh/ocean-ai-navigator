@@ -107,6 +107,8 @@ python3 scripts/generate_og_images.py  # og/types/ 1200×630 공유 이미지 (�
 - `data-slot` 요소가 3D 고리의 자리, `data-g`/`data-i`가 그 구간의 배경/글자색이다. WebGL이 없으면 평면 로고, '동작 줄이기' 설정이면 정지 화면이 나온다.
 - 고정 머리글·바닥글의 `opacity:.999`는 불투명 요소가 WebGL 캔버스를 덮을 때 크롬이 캔버스를 잘라 그리는 문제를 피하려는 것이다. 지우지 않는다.
 - 유형 페이지·블로그·개인정보·404는 생성기의 `applySiteLook()`이 `site.css`와 로고를 넣는다. 배경색 표는 `TYPE_GROUNDS`(생성기), `DIM_GROUND`(index.html), `GROUNDS`(scripts/generate_og_images.py) 세 곳이다. 물결 색과 같은 파랑·주황은 배경으로 쓰지 않는다(물결이 묻힌다).
+- 소개·유형·도구 화면은 `/?view=about|personas|tools`로 바로 열린다(블로그·유형 페이지 상단 메뉴가 쓴다, 생성기 `siteMenu()`). 머리의 3D 모양은 `.pg-shape`의 `data-code`, `data-ground`.
+- 로고·메뉴·본문의 좌우 줄은 `home.css`의 `--gut`로 맞춘다. 구글 검색 아이콘은 `favicon.ico`(16~96px)와 `favicon-192.png`이고 파일 주소를 바꾸지 않는다.
 - 느린 기기에서는 3D 해상도를 자동으로 낮추고, 데이터 절약 모드에서는 평면 로고를 쓴다.
 
 ## 이메일 구독 (재방문 장치)

@@ -216,9 +216,38 @@ function upsertHeadHreflang(html, tags) {
 }
 
 // 손으로 쓴 글에도 공용 스타일(site.css)과 로고를 입힌다. 다시 실행해도 결과가 같다.
+const ICON_TAGS = `<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
+// 홈과 같은 상단 메뉴. 소개·유형·도구는 홈 앱의 화면이라 /?view= 로 연결한다
+const SITE_MENU = {
+  ko: ['/', 'OCEAN이란?', '페르소나 유형', 'AI 도구 소개'],
+  en: ['/en/', 'About OCEAN', 'Persona Types', 'AI Tools'],
+  es: ['/es/', '¿Qué es OCEAN?', 'Tipos de persona', 'Herramientas de IA'],
+};
+function siteMenu(lang) {
+  const m = SITE_MENU[lang] || SITE_MENU.ko;
+  return ['about', 'personas', 'tools'].map((v, i) => `<a class="mn" href="${m[0]}?view=${v}">${m[i + 1]}</a>`).join('');
+}
 function applySiteLook(html) {
   if (!html.includes('/site.css')) html = html.replace('</head>', '<link rel="stylesheet" href="/site.css">\n</head>');
-  return html.replace(/(<a class="logo" href="[^"]*">)OCEAN AI Navigator<\/a>/, '$1<img src="/logo.svg" alt="OCEAN AI Navigator" width="184" height="40"></a>');
+  if (!html.includes('rel="icon"')) html = html.replace('</head>', ICON_TAGS + '\n</head>');
+  else if (!html.includes('favicon-192')) html = html.replace(/(<link rel="icon" href="\/favicon-32\.png"[^>]*>)/, '$1\n<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">');
+  html = html.replace(/(<a class="logo" href="[^"]*">)OCEAN AI Navigator<\/a>/, '$1<img src="/logo.svg" alt="OCEAN AI Navigator" width="184" height="40"></a>');
+  const lang = (html.match(/<html[^>]*\blang="(\w+)/) || [])[1] || 'ko';
+  html = html.replace(/<a class="mn"[^>]*>[^<]*<\/a>/g, '');
+  html = html.replace(/(<header class="site-header">[\s\S]*?<nav>)/, `$1${siteMenu(lang)}`);
+  return html.replace(/(<header class="site-header">[\s\S]*?)<a (href="[^"]*[?]start=1[^"]*")>/, '$1<a class="go" $2>');
+}
+// 블로그 목록 머리: 왼쪽 제목, 오른쪽 3D 고리
+function blogIndexHero(html) {
+  html = html.replace('<body>', '<body class="p-list">');
+  if (!html.includes('/shape.js')) html = html.replace('</head>', '<script src="/mark.js" defer></script>\n<script src="/shape.js" defer></script>\n</head>');
+  if (!html.includes('data-shape=')) html = html.replace(/<header class="hero">([\s\S]*?)<\/header>/, (m, inner) => `${SHAPE_DEFS}<header class="hero"><div class="ht">${inner}</div>
+    <div class="shape" data-shape="01011" data-ground="#FFB49E" aria-hidden="true">${shapeSVG('01011')}</div>
+  </header>`);
+  return html;
 }
 
 function patchBlogPages() {
@@ -227,7 +256,7 @@ function patchBlogPages() {
     { file: 'en/blog/index.html', tags: hreflangTags(SITE + '/blog/', SITE + '/en/blog/') },
   ];
   indexes.forEach(({ file, tags }) => {
-    writeFile(file, applySiteLook(ensureStartLang(upsertHeadHreflang(read(file), tags))));
+    writeFile(file, blogIndexHero(applySiteLook(ensureStartLang(upsertHeadHreflang(read(file), tags)))));
   });
   BLOG_POSTS.forEach((p) => {
     const file = p.path.replace(/^\//, '') + 'index.html';
@@ -625,7 +654,6 @@ function pageFor(code, lang) {
 
   const crumbHome = isEs ? 'Inicio' : isEn ? 'Home' : '홈';
   const crumbTypes = isEs ? '32 tipos OCEAN' : isEn ? '32 OCEAN types' : 'OCEAN 32가지 유형';
-  const navHome = crumbHome;
   const navStart = isEs ? 'Empezar el test' : isEn ? 'Start the test' : '테스트 시작';
   const blogHref = (isEn || isEs) ? '/en/blog/' : '/blog/';
   const blogLabel = (isEn || isEs) ? 'Blog' : '블로그';
@@ -855,6 +883,7 @@ ${ogAlts}
 <meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -868,7 +897,7 @@ ${ogAlts}
 </head>
 <body class="p-type" style="--hg:${ground[0]};--hi:${ground[1]}">
 ${SHAPE_DEFS}
-<header class="site-header"><div class="in"><a class="logo" href="${logoHref}"><img src="/logo.svg" alt="OCEAN AI Navigator" width="184" height="40"></a><nav><a href="${logoHref}">${navHome}</a><a href="${blogHref}">${blogLabel}</a><a href="${hrefHeader}">${navStart}</a>${langSwitch}</nav></div></header>
+<header class="site-header"><div class="in"><a class="logo" href="${logoHref}"><img src="/logo.svg" alt="OCEAN AI Navigator" width="184" height="40"></a><nav>${siteMenu(isEs ? 'es' : isEn ? 'en' : 'ko')}<a href="${blogHref}">${blogLabel}</a><a class="go" href="${hrefHeader}">${navStart}</a>${langSwitch}</nav></div></header>
 <main>
   <nav class="crumbs" aria-label="breadcrumb"><a href="${logoHref}">${crumbHome}</a> › ${crumbTypes} › ${esc(name)}</nav>
 
