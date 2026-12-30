@@ -11,6 +11,9 @@ Big 5(OCEAN) 심리 측정 기반의 성향 분석 웹사이트.
 ├── ocean-personas.js   # 32종 페르소나 데이터 + 직업군별 AI 추천 DB (444개)
 ├── v2_data.js          # 직업군×유형 480개 상세 문장/AI 도구 (약 4MB, 결과 화면에서 로드)
 ├── home.css, home.js   # 첫 화면(#screen-landing.oc) 스타일·움직임
+├── app.css             # 퀴즈·로딩·직업군·결과·소개·유형·도구 화면 스타일
+├── shape.js            # 유형별 3D 모양을 화면 곳곳에 끼우는 공용 캔버스 (window.oceanShape, [data-shape])
+├── site.css, logo.svg  # 유형 페이지·블로그·개인정보·404 공용 스타일과 머리글 로고
 ├── mark.js             # 3D 로고(다섯 파도 고리) WebGL 렌더러. 외부 라이브러리 없음
 ├── i18n_en.js          # 영어 문항·결과 화면 문구·32유형 영어 요약
 ├── i18n_en_job04.js    # 직군 04(금융/재무/회계) 영어 결과 본문 32개 (다른 직군은 영어 본문 없음 → 유형 요약 + 안내 문구 표시)
@@ -103,6 +106,8 @@ python3 scripts/generate_og_images.py  # og/types/ 1200×630 공유 이미지 (�
 - 유형 이름·요약은 생성기가 TYPE-LINKS 블록의 `.tl-name`, `data-s`에 넣고 `home.js`가 읽는다.
 - `data-slot` 요소가 3D 고리의 자리, `data-g`/`data-i`가 그 구간의 배경/글자색이다. WebGL이 없으면 평면 로고, '동작 줄이기' 설정이면 정지 화면이 나온다.
 - 고정 머리글·바닥글의 `opacity:.999`는 불투명 요소가 WebGL 캔버스를 덮을 때 크롬이 캔버스를 잘라 그리는 문제를 피하려는 것이다. 지우지 않는다.
+- 유형 페이지·블로그·개인정보·404는 생성기의 `applySiteLook()`이 `site.css`와 로고를 넣는다. 배경색 표는 `TYPE_GROUNDS`(생성기), `DIM_GROUND`(index.html), `GROUNDS`(scripts/generate_og_images.py) 세 곳이다. 물결 색과 같은 파랑·주황은 배경으로 쓰지 않는다(물결이 묻힌다).
+- 느린 기기에서는 3D 해상도를 자동으로 낮추고, 데이터 절약 모드에서는 평면 로고를 쓴다.
 
 ## 이메일 구독 (재방문 장치)
 - 결과 화면 `subscribeCardHTML()` → Google Apps Script 웹앱(`email/apps_script/Code.gs`)으로 POST. 더블 옵트인 후 5일 강의 + 10주 주간 팁 발송.

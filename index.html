@@ -97,6 +97,7 @@
 <!-- FAQ-LD:END -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <script src="/mark.js" defer></script>
+<script src="/shape.js" defer></script>
 <script src="/home.js" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -107,34 +108,34 @@
 
   :root {
     /* Light palette — 16personalities-inspired */
-    --ocean-deep: #F7F8FC;
-    --ocean-mid:  #EEF1F8;
-    --ocean-light: #E4E9F5;
+    --ocean-deep: #EDF6F3;
+    --ocean-mid:  #E3EEEA;
+    --ocean-light: #D3E0DC;
     --wave-1:  #1F4FE0;
     --wave-2:  #173DB5;
-    --gold:    #F59F00;
-    --coral:   #F03E3E;
-    --mint:    #0CA678;
-    --purple:  #7048E8;
-    --text-primary:   #1A1B2E;
-    --text-secondary: #6C757D;
+    --gold:    #FF5A3A;
+    --coral:   #D23A1C;
+    --mint:    #0E7391;
+    --purple:  #0B2A5B;
+    --text-primary:   #0B2A5B;
+    --text-secondary: #44597A;
     --card-bg:     #FFFFFF;
-    --card-border: #E9ECF3;
-    --shadow-sm: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
-    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
-    --shadow-lg: 0 8px 32px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06);
+    --card-border: #D3E0DC;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
 
     /* Dimension colors — muted, calm */
-    --dim-O: #7048E8;
-    --dim-O-bg: #F3F0FF;
-    --dim-C: #1971C2;
-    --dim-C-bg: #E7F5FF;
-    --dim-E: #E67700;
-    --dim-E-bg: #FFF9DB;
-    --dim-A: #0CA678;
-    --dim-A-bg: #EBFBEE;
-    --dim-N: #C92A2A;
-    --dim-N-bg: #FFF5F5;
+    --dim-O: #0B2A5B;
+    --dim-O-bg: #E4EAF6;
+    --dim-C: #1F4FE0;
+    --dim-C-bg: #E3EAFF;
+    --dim-E: #C7361A;
+    --dim-E-bg: #FFE6DF;
+    --dim-A: #0E7391;
+    --dim-A-bg: #DDF3FA;
+    --dim-N: #3F7264;
+    --dim-N-bg: #DFEEE9;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -199,7 +200,7 @@
     align-items: center;
     gap: 8px;
     background: var(--dim-O-bg);
-    border: 1px solid rgba(112,72,232,0.2);
+    border: 1px solid rgba(11,42,91,0.2);
     border-radius: 100px;
     padding: 6px 16px;
     font-size: 12px;
@@ -246,11 +247,11 @@
     font-weight: 600;
     border: 1.5px solid;
   }
-  .trait-pill.O { background: var(--dim-O-bg); border-color: rgba(112,72,232,0.25); color: var(--dim-O); }
+  .trait-pill.O { background: var(--dim-O-bg); border-color: rgba(11,42,91,0.25); color: var(--dim-O); }
   .trait-pill.C { background: var(--dim-C-bg); border-color: rgba(25,113,194,0.25); color: var(--dim-C); }
-  .trait-pill.E { background: var(--dim-E-bg); border-color: rgba(230,119,0,0.25); color: var(--dim-E); }
-  .trait-pill.A { background: var(--dim-A-bg); border-color: rgba(12,166,120,0.25); color: var(--dim-A); }
-  .trait-pill.N { background: var(--dim-N-bg); border-color: rgba(201,42,42,0.25); color: var(--dim-N); }
+  .trait-pill.E { background: var(--dim-E-bg); border-color: rgba(199,54,26,0.25); color: var(--dim-E); }
+  .trait-pill.A { background: var(--dim-A-bg); border-color: rgba(14,115,145,0.25); color: var(--dim-A); }
+  .trait-pill.N { background: var(--dim-N-bg); border-color: rgba(63,114,100,0.25); color: var(--dim-N); }
 
   .stats-row {
     display: flex;
@@ -315,7 +316,7 @@
   }
 
   .job-btn:hover { border-color: var(--wave-1); color: var(--text-primary); background: var(--dim-C-bg); box-shadow: var(--shadow-md); }
-  .job-btn.selected { border-color: var(--wave-1); color: var(--wave-1); background: var(--dim-C-bg); font-weight: 700; box-shadow: 0 0 0 3px rgba(76,110,245,0.12); }
+  .job-btn.selected { border-color: var(--wave-1); color: var(--wave-1); background: var(--dim-C-bg); font-weight: 700; box-shadow: 0 0 0 3px rgba(31,79,224,0.12); }
 
   .job-btn .job-icon { font-size: 20px; display: block; margin-bottom: 6px; }
 
@@ -332,11 +333,11 @@
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
-    box-shadow: 0 4px 14px rgba(76,110,245,0.35);
+    box-shadow: 0 4px 14px rgba(31,79,224,0.35);
     letter-spacing: -0.2px;
   }
 
-  .btn-primary:hover { background: var(--wave-2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(76,110,245,0.4); }
+  .btn-primary:hover { background: var(--wave-2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(31,79,224,0.4); }
   .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
 
   .disclaimer {
@@ -448,12 +449,12 @@
   }
 
   .likert-option:hover { border-color: var(--wave-1); background: var(--dim-C-bg); }
-  .likert-option.selected { background: var(--dim-C-bg); border-color: var(--wave-1); box-shadow: 0 0 0 3px rgba(76,110,245,0.1); }
+  .likert-option.selected { background: var(--dim-C-bg); border-color: var(--wave-1); box-shadow: 0 0 0 3px rgba(31,79,224,0.1); }
 
   .likert-dot {
     width: 20px; height: 20px;
     border-radius: 50%;
-    border: 2px solid #CBD5E1;
+    border: 2px solid #8296A8;
     flex-shrink: 0;
     transition: all 0.18s;
     display: flex; align-items: center; justify-content: center;
@@ -513,218 +514,10 @@
   }
 
   .btn-next.ready { opacity: 1; }
-  .btn-next.ready:hover { background: var(--wave-2); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(76,110,245,0.3); }
+  .btn-next.ready:hover { background: var(--wave-2); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(31,79,224,0.3); }
 
   /* ── LOADING ── */
   /* ── Nautical Loading Scene ── */
-  #screen-loading {
-    background: #060E1B;
-    padding: 0;
-    align-items: stretch;
-    justify-content: flex-start;
-    overflow: hidden;
-  }
-  .nav-scene {
-    position: relative;
-    width: 100%;
-    flex: 1;
-    min-height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding-bottom: 28px;
-  }
-  /* Sky */
-  .nav-sky {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 62%;
-    background: linear-gradient(180deg, #030B16 0%, #060F22 48%, #0C2850 100%);
-    overflow: hidden;
-  }
-  .nav-grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(76,110,245,0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(76,110,245,0.045) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-  /* Stars */
-  .nav-star {
-    position: absolute;
-    border-radius: 50%;
-    background: white;
-    animation: nav-twinkle var(--dur, 3s) ease-in-out infinite;
-    animation-delay: var(--del, 0s);
-  }
-  @keyframes nav-twinkle {
-    0%,100% { opacity: 0.1; transform: scale(0.6); }
-    50% { opacity: 1; transform: scale(1.4); }
-  }
-  /* Moon */
-  .nav-moon {
-    position: absolute;
-    top: 10%; right: 18%;
-    font-size: 34px; z-index: 2;
-    animation: nav-moon-drift 7s ease-in-out infinite;
-    filter: drop-shadow(0 0 18px rgba(255,225,100,0.45));
-  }
-  @keyframes nav-moon-drift {
-    0%,100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-10px) rotate(5deg); }
-  }
-  /* Compass */
-  .nav-compass {
-    position: absolute;
-    top: 9%; left: 8%;
-    z-index: 3;
-    display: flex; flex-direction: column;
-    align-items: center; gap: 5px;
-  }
-  .nav-compass-ring {
-    width: 62px; height: 62px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(76,110,245,0.48);
-    box-shadow: 0 0 22px rgba(76,110,245,0.22), inset 0 0 14px rgba(76,110,245,0.07);
-    display: flex; align-items: center; justify-content: center;
-    animation: nav-cmp-spin 12s linear infinite;
-  }
-  @keyframes nav-cmp-spin { to { transform: rotate(360deg); } }
-  .nav-compass-needle { font-size: 28px; animation: nav-cmp-spin 12s linear infinite reverse; }
-  .nav-compass-label { font-size: 9px; font-weight: 700; color: rgba(76,110,245,0.55); letter-spacing: 2.5px; text-transform: uppercase; }
-  /* Radar */
-  .nav-radar {
-    position: absolute;
-    top: 8%; right: 8%;
-    width: 68px; height: 68px;
-    border-radius: 50%;
-    border: 1px solid rgba(0,200,100,0.38);
-    box-shadow: 0 0 20px rgba(0,200,100,0.14);
-    z-index: 3; overflow: hidden;
-    background: rgba(0,200,100,0.03);
-  }
-  .nav-radar-rings {
-    position: absolute; inset: 0; border-radius: 50%;
-    background:
-      radial-gradient(circle at center, transparent 30%, rgba(0,200,100,0.15) 32%, transparent 34%),
-      radial-gradient(circle at center, transparent 61%, rgba(0,200,100,0.1) 63%, transparent 65%);
-  }
-  .nav-radar-sweep {
-    position: absolute; inset: 0; border-radius: 50%;
-    background: conic-gradient(rgba(0,200,100,0) 0deg, rgba(0,200,100,0.48) 60deg, rgba(0,200,100,0) 80deg);
-    animation: nav-radar-spin 2.4s linear infinite;
-  }
-  @keyframes nav-radar-spin { to { transform: rotate(360deg); } }
-  .nav-radar-dot {
-    position: absolute;
-    width: 4px; height: 4px; background: #00C864;
-    border-radius: 50%; top: 35%; left: 60%;
-    box-shadow: 0 0 6px #00C864;
-    animation: nav-dot-blink 2.4s ease-in-out infinite;
-  }
-  @keyframes nav-dot-blink { 0%,55%,100% { opacity:0; } 65%,90% { opacity:1; } }
-  /* Coordinates */
-  .nav-coords {
-    position: absolute;
-    bottom: 5%; left: 8%;
-    font-size: 10px; font-weight: 600;
-    color: rgba(76,110,245,0.5);
-    font-family: 'Courier New', monospace;
-    letter-spacing: 0.4px; line-height: 1.9; z-index: 3;
-  }
-  /* Horizon glow */
-  .nav-horizon-glow {
-    position: absolute;
-    top: 60%; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(76,110,245,0.35) 25%, rgba(255,255,255,0.18) 50%, rgba(76,110,245,0.35) 75%, transparent 100%);
-    z-index: 8;
-  }
-  /* Boat */
-  .nav-boat-area {
-    position: absolute;
-    top: 54%; transform: translateY(-50%);
-    left: 0; right: 0;
-    display: flex; justify-content: center; align-items: flex-end;
-    z-index: 12;
-  }
-  .nav-boat-group {
-    position: relative;
-    display: flex; flex-direction: column; align-items: center;
-    animation: nav-boat-bob 3.2s ease-in-out infinite;
-  }
-  @keyframes nav-boat-bob {
-    0%,100% { transform: translateY(0) rotate(0deg); }
-    28% { transform: translateY(-15px) rotate(2.5deg); }
-    72% { transform: translateY(-7px) rotate(-2deg); }
-  }
-  .nav-boat { font-size: 80px; line-height: 1; filter: drop-shadow(0 14px 30px rgba(76,110,245,0.6)); }
-  .nav-wake {
-    width: 190px; height: 14px;
-    background: radial-gradient(ellipse at center, rgba(255,255,255,0.3) 0%, transparent 70%);
-    margin-top: -4px;
-    animation: nav-wake-pulse 2.2s ease-in-out infinite;
-  }
-  @keyframes nav-wake-pulse {
-    0%,100% { opacity:0.4; transform:scaleX(0.78); }
-    50% { opacity:1; transform:scaleX(1.22); }
-  }
-  .nav-route-line {
-    position: absolute;
-    top: 42%; left: 50%;
-    transform: translateX(-260px);
-    width: 180px; height: 2px;
-    background: repeating-linear-gradient(
-      90deg,
-      rgba(76,110,245,0.55) 0px, rgba(76,110,245,0.55) 6px,
-      transparent 6px, transparent 14px
-    );
-    z-index: -1;
-  }
-  /* Ocean */
-  .nav-ocean {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 44%; z-index: 6; overflow: hidden;
-    background: linear-gradient(180deg, #0C2850 0%, #071420 35%, #040C18 100%);
-  }
-  .nav-wave {
-    position: absolute; left: -50%; width: 200%; border-radius: 50%;
-  }
-  .nav-wave-1 { height: 100px; top: -48px; background: rgba(76,110,245,0.22); animation: nav-wave-roll 5.5s ease-in-out infinite; }
-  .nav-wave-2 { height: 90px; top: -32px; background: rgba(8,36,72,0.96); animation: nav-wave-roll 8s ease-in-out infinite 0.8s reverse; }
-  .nav-wave-3 { height: 80px; top: 2px; background: rgba(76,110,245,0.1); animation: nav-wave-roll 11s ease-in-out infinite 1.5s; }
-  @keyframes nav-wave-roll {
-    0%,100% { transform: translateX(0) scaleY(1); }
-    50% { transform: translateX(-7%) scaleY(1.1); }
-  }
-  .nav-ocean-shimmer {
-    position: absolute;
-    top: 2px; left: -60%; width: 220%; height: 48px;
-    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.08) 35%, transparent 50%, transparent 65%, rgba(255,255,255,0.04) 75%, transparent 100%);
-    animation: nav-shimmer-move 6s linear infinite;
-  }
-  @keyframes nav-shimmer-move {
-    from { transform: translateX(-10%); }
-    to { transform: translateX(30%); }
-  }
-  /* Content glass card */
-  .nav-content {
-    position: relative;
-    z-index: 20;
-    width: calc(100% - 48px); max-width: 400px;
-    background: rgba(4,11,22,0.82);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(76,110,245,0.22);
-    border-radius: 22px;
-    padding: 22px 28px 26px;
-    box-shadow: 0 0 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
-    text-align: center;
-  }
-  .nav-content-title { font-size: 22px; font-weight: 800; color: white; margin-bottom: 5px; letter-spacing: -0.4px; }
-  .nav-content-sub { font-size: 13px; color: rgba(255,255,255,0.42); margin-bottom: 18px; line-height: 1.5; }
   .loading-steps { display: flex; flex-direction: column; gap: 10px; text-align: left; }
   .loading-step {
     display: flex; align-items: center; gap: 12px;
@@ -752,7 +545,7 @@
     font-weight: 700;
     margin-bottom: 20px;
     background: var(--dim-C-bg);
-    border: 1px solid rgba(76,110,245,0.25);
+    border: 1px solid rgba(31,79,224,0.25);
     color: var(--wave-1);
     letter-spacing: 0.3px;
   }
@@ -871,7 +664,7 @@
 
   .main-engine-card {
     background: linear-gradient(135deg, var(--dim-C-bg), var(--dim-O-bg));
-    border: 1px solid rgba(76,110,245,0.2);
+    border: 1px solid rgba(31,79,224,0.2);
     border-radius: 24px;
     padding: 32px;
     margin-bottom: 16px;
@@ -886,7 +679,7 @@
     top: -50%; right: -20%;
     width: 200px; height: 200px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(76,110,245,0.06) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(31,79,224,0.06) 0%, transparent 70%);
   }
 
   .rx-label {
@@ -979,7 +772,7 @@
 
   .share-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); }
   .share-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; }
-  .share-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--wave-1); border: none; border-radius: 10px; padding: 10px 20px; color: white; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 8px rgba(76,110,245,0.3); }
+  .share-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--wave-1); border: none; border-radius: 10px; padding: 10px 20px; color: white; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 8px rgba(31,79,224,0.3); }
   .share-btn:hover { background: var(--wave-2); }
 
   /* Responsive */
@@ -1010,14 +803,14 @@
   .about-hero {
     text-align: center;
     padding: 60px 20px 40px;
-    background: radial-gradient(ellipse at 50% 0%, rgba(76,110,245,0.07) 0%, transparent 70%);
+    background: radial-gradient(ellipse at 50% 0%, rgba(31,79,224,0.07) 0%, transparent 70%);
     border-bottom: 1px solid var(--card-border);
     margin-bottom: 40px;
   }
 
   .about-hero-label {
     display: inline-flex; align-items: center; gap: 8px;
-    background: var(--dim-C-bg); border: 1px solid rgba(76,110,245,0.25);
+    background: var(--dim-C-bg); border: 1px solid rgba(31,79,224,0.25);
     border-radius: 100px; padding: 6px 18px;
     font-size: 12px; color: var(--wave-1); margin-bottom: 24px; letter-spacing: 0.5px; font-weight: 600;
   }
@@ -1379,12 +1172,12 @@
 /* START-RATE: inline first question on the landing hero */
 .hero-inline-q {
   margin: 4px 0 18px; padding: 14px 16px 12px;
-  background: #fff; border: 1px solid var(--card-border, #E5E7EB); border-radius: 18px;
+  background: #fff; border: 1px solid var(--card-border, #D3E0DC); border-radius: 18px;
   box-shadow: 0 6px 22px rgba(31,42,68,0.07); max-width: 460px;
 }
 .hero-inline-q[hidden] { display: none !important; }
 .hero-inline-q .hiq-kicker { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.2px; color: var(--wave-1); }
-.hero-inline-q .hiq-text { margin: 0 0 10px; font-size: 16px; font-weight: 700; line-height: 1.45; color: #374151; text-align: center; word-break: keep-all; overflow-wrap: break-word; }
+.hero-inline-q .hiq-text { margin: 0 0 10px; font-size: 16px; font-weight: 700; line-height: 1.45; color: #0B2A5B; text-align: center; word-break: keep-all; overflow-wrap: break-word; }
 .hero-inline-q .hiq-scale { max-width: 380px; }
 .hero-inline-q .qp-opt { height: 52px; }
 .hero-inline-q .qp-sz2 .qp-circle { width: 46px; height: 46px; }
@@ -1395,20 +1188,20 @@
 /* START-RATE: sample result card in the desktop hero */
 .hero-sample {
   margin: 0; width: 100%; max-width: 380px; padding: 22px 24px 18px;
-  background: #fff; border: 1px solid var(--card-border, #E5E7EB); border-radius: 24px;
+  background: #fff; border: 1px solid var(--card-border, #D3E0DC); border-radius: 24px;
   box-shadow: 0 18px 48px rgba(31,42,68,0.12); text-align: center;
 }
-.hero-sample .hs-tag { display: inline-block; margin: 0 0 10px; padding: 4px 10px; border-radius: 99px; background: var(--dim-O-bg, #F3F0FF); color: #7048E8; font-size: 12px; font-weight: 800; }
+.hero-sample .hs-tag { display: inline-block; margin: 0 0 10px; padding: 4px 10px; border-radius: 99px; background: var(--dim-O-bg, #E4EAF6); color: #0B2A5B; font-size: 12px; font-weight: 800; }
 .hero-sample .hs-emoji { font-size: 46px; line-height: 1; margin-bottom: 6px; }
 .hero-sample .hs-name { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; color: var(--text-primary); margin-bottom: 10px; }
 .hero-sample .hs-code { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
 .hero-sample .hs-code span { width: 32px; height: 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; }
 .hero-sample .hs-bars { display: grid; grid-template-columns: max-content 1fr auto; align-items: center; column-gap: 10px; row-gap: 9px; font-size: 13px; text-align: left; }
 .hero-sample .hs-l { font-weight: 700; white-space: nowrap; }
-.hero-sample .hs-t { height: 9px; background: #F1F3F5; border-radius: 99px; overflow: hidden; }
+.hero-sample .hs-t { height: 9px; background: #E3EEEA; border-radius: 99px; overflow: hidden; }
 .hero-sample .hs-t i { display: block; height: 100%; border-radius: 99px; }
 .hero-sample .hs-p { font-weight: 800; min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
-.hero-sample .hs-foot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #E5E7EB; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); line-height: 1.5; word-break: keep-all; }
+.hero-sample .hs-foot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #D3E0DC; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); line-height: 1.5; word-break: keep-all; }
 @media (max-width: 860px) {
   .hero-inline-q { margin: 2px auto 16px; padding: 12px 12px 10px; max-width: 360px; }
   .hero-inline-q .hiq-text { font-size: 15px; }
@@ -1426,7 +1219,7 @@
 }
 .hero-badge-new {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--dim-O-bg); border: 1px solid rgba(112,72,232,0.2);
+  background: var(--dim-O-bg); border: 1px solid rgba(11,42,91,0.2);
   border-radius: 100px; padding: 7px 18px;
   font-size: 12px; font-weight: 700; color: var(--dim-O); margin-bottom: 24px; letter-spacing: 0.3px;
 }
@@ -1443,9 +1236,9 @@
 .btn-hero-start {
   background: var(--wave-1); color: white; border: none; border-radius: 14px;
   padding: 18px 44px; font-size: 17px; font-weight: 800; cursor: pointer;
-  transition: all 0.2s; letter-spacing: -0.3px; box-shadow: 0 4px 20px rgba(76,110,245,0.4);
+  transition: all 0.2s; letter-spacing: -0.3px; box-shadow: 0 4px 20px rgba(31,79,224,0.4);
 }
-.btn-hero-start:hover { background: var(--wave-2); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(76,110,245,0.45); }
+.btn-hero-start:hover { background: var(--wave-2); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(31,79,224,0.45); }
 .btn-hero-start:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn-hero-about {
   background: white; border: 2px solid var(--card-border);
@@ -1476,10 +1269,10 @@
   width: 340px; height: 340px; position: relative;
   display: flex; align-items: center; justify-content: center;
 }
-.csh-outer { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 1.5px dashed rgba(76,110,245,0.18); animation: spin-cw 22s linear infinite; }
-.csh-mid { position: absolute; width: 72%; height: 72%; border-radius: 50%; border: 1.5px dashed rgba(112,72,232,0.18); animation: spin-ccw 16s linear infinite; }
-.csh-bg { position: absolute; width: 56%; height: 56%; border-radius: 50%; background: radial-gradient(circle, rgba(76,110,245,0.12) 0%, rgba(112,72,232,0.06) 60%, transparent 100%); }
-.csh-emoji { font-size: 108px; z-index: 2; position: relative; animation: float-y 3s ease-in-out infinite; filter: drop-shadow(0 8px 24px rgba(76,110,245,0.2)); }
+.csh-outer { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 1.5px dashed rgba(31,79,224,0.18); animation: spin-cw 22s linear infinite; }
+.csh-mid { position: absolute; width: 72%; height: 72%; border-radius: 50%; border: 1.5px dashed rgba(11,42,91,0.18); animation: spin-ccw 16s linear infinite; }
+.csh-bg { position: absolute; width: 56%; height: 56%; border-radius: 50%; background: radial-gradient(circle, rgba(31,79,224,0.12) 0%, rgba(11,42,91,0.06) 60%, transparent 100%); }
+.csh-emoji { font-size: 108px; z-index: 2; position: relative; animation: float-y 3s ease-in-out infinite; filter: drop-shadow(0 8px 24px rgba(31,79,224,0.2)); }
 .csh-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--wave-1); opacity: 0.45; }
 .csh-dot-1 { top: 8%; left: 50%; animation: orbit-dot 6s linear infinite; }
 .csh-dot-2 { top: 50%; right: 6%; width: 7px; height: 7px; background: var(--dim-O); animation: orbit-dot 9s linear infinite reverse; }
@@ -1619,7 +1412,7 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
   cursor: pointer; transition: all 0.18s; text-align: center; line-height: 1.4;
 }
 .job-btn-16p:hover { border-color: var(--wave-1); color: var(--text-primary); background: var(--dim-C-bg); }
-.job-btn-16p.selected { border-color: var(--wave-1); color: var(--wave-1); background: var(--dim-C-bg); font-weight: 800; box-shadow: 0 0 0 3px rgba(76,110,245,0.12); }
+.job-btn-16p.selected { border-color: var(--wave-1); color: var(--wave-1); background: var(--dim-C-bg); font-weight: 800; box-shadow: 0 0 0 3px rgba(31,79,224,0.12); }
 .job-btn-16p .job-icon { font-size: 22px; display: block; margin-bottom: 6px; }
 
 /* ── Results Banner (16p style) ── */
@@ -1671,10 +1464,10 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
   flex: 1; min-width: 0; padding: 12px 14px; font-size: 16px; border: 1.5px solid var(--card-border);
   border-radius: 12px; background: #fff; color: var(--text-primary); font-family: inherit;
 }
-.sub-form input[type=email]:focus { outline: none; border-color: #2B7FFF; box-shadow: 0 0 0 3px rgba(43,127,255,.15); }
+.sub-form input[type=email]:focus { outline: none; border-color: #1F4FE0; box-shadow: 0 0 0 3px rgba(43,127,255,.15); }
 .sub-form button {
   padding: 12px 18px; font-size: 14px; font-weight: 700; border: none; border-radius: 12px; cursor: pointer;
-  background: #2B7FFF; color: #fff; white-space: nowrap; font-family: inherit;
+  background: #1F4FE0; color: #fff; white-space: nowrap; font-family: inherit;
 }
 .sub-form button:disabled { opacity: .6; cursor: default; }
 .sub-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -1724,7 +1517,7 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 
 .sub-msg { font-size: 14px; line-height: 1.6; margin-top: 10px; }
 .sub-msg.ok { color: #1B7F4B; font-weight: 600; }
-.sub-msg.err { color: #C92A2A; }
+.sub-msg.err { color: #3F7264; }
 @media (max-width: 480px) { .sub-form { flex-direction: column; } .sub-form button { width: 100%; } }
 
 .sns-share-section {
@@ -1881,10 +1674,10 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 /* TOP 3 직업군 + 결과 안 직업군 선택 */
 #resultsContent.ra .top-jobs-section { padding: 16px 18px; }
 .tj-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
-.tj-item { display: grid; grid-template-columns: 24px 30px 1fr; align-items: center; gap: 8px; padding: 10px 10px; border: 1px solid var(--card-border); border-radius: 12px; background: #FAFAFF; }
-.tj-item:first-child { border-color: #7048E855; background: #F3F0FF; }
-.tj-rank { width: 24px; height: 24px; border-radius: 50%; background: #7048E8; color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
-.tj-item:not(:first-child) .tj-rank { background: #E5E1FA; color: #5B3FD1; }
+.tj-item { display: grid; grid-template-columns: 24px 30px 1fr; align-items: center; gap: 8px; padding: 10px 10px; border: 1px solid var(--card-border); border-radius: 12px; background: #EDF6F3; }
+.tj-item:first-child { border-color: #7048E855; background: #E4EAF6; }
+.tj-rank { width: 24px; height: 24px; border-radius: 50%; background: #0B2A5B; color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.tj-item:not(:first-child) .tj-rank { background: #fff; color: #0B2A5B; }
 .tj-icon { font-size: 22px; text-align: center; line-height: 1; }
 .tj-body { min-width: 0; display: flex; flex-direction: column; }
 .tj-name { font-size: 15px; line-height: 1.35; }
@@ -1905,7 +1698,7 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 #resultsContent.ra .ra-muted { color: var(--text-secondary); }
 .ra-clamp1, .ra-clamp2, .ra-clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .ra-clamp1 { -webkit-line-clamp: 1; } .ra-clamp2 { -webkit-line-clamp: 2; } .ra-clamp3 { -webkit-line-clamp: 3; }
-.ra-more { background: none; border: 0; padding: 6px 0 0; color: #7048E8; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+.ra-more { background: none; border: 0; padding: 6px 0 0; color: #0B2A5B; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
 
 /* 유형 카드 */
 #resultsContent.ra .ra-banner { position: relative; overflow: hidden; display: flex; flex-direction: row; text-align: left; gap: 14px; align-items: center; padding: 18px; min-height: 0; margin: 0 0 12px; border-radius: 18px; box-shadow: var(--shadow-sm); }
@@ -1926,7 +1719,7 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 .ra-bars { display: grid; grid-template-columns: max-content 1fr auto auto; align-items: center; column-gap: 8px; row-gap: 12px; font-size: 14px; margin-top: 4px; }
 .ra-bar { display: contents; }
 .ra-bar-l { font-weight: 700; white-space: nowrap; min-width: 64px; }
-.ra-bar-t { height: 10px; min-width: 60px; background: #F1F3F5; border-radius: 99px; overflow: hidden; }
+.ra-bar-t { height: 10px; min-width: 60px; background: #E3EEEA; border-radius: 99px; overflow: hidden; }
 .ra-bar-t i { display: block; height: 100%; width: 0; border-radius: 99px; transition: width .8s ease; }
 .ra-bar-p { min-width: 38px; text-align: right; font-weight: 800; }
 .ra-badge { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
@@ -1943,8 +1736,8 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 
 /* 강점 | 보완 탭 */
 .ra-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
-.ra-tab { flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px; background: #F1F3F5; font-weight: 700; font-size: 14px; cursor: pointer; border: 0; font-family: inherit; color: #495057; }
-.ra-tab.on { background: #7048E8; color: #fff; }
+.ra-tab { flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px; background: #E3EEEA; font-weight: 700; font-size: 14px; cursor: pointer; border: 0; font-family: inherit; color: #33496B; }
+.ra-tab.on { background: #0B2A5B; color: #fff; }
 .ra-list { margin: 0; padding-left: 18px; }
 .ra-list li { margin: 4px 0; font-size: 15.5px; line-height: 1.55; }
 
@@ -1961,17 +1754,17 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 .sub-fine-fold > div { padding-top: 4px; }
 
 /* AI 섹션 */
-.ra-ai-main { background: #F3F0FF; border-radius: 12px; padding: 12px; }
+.ra-ai-main { background: #E4EAF6; border-radius: 12px; padding: 12px; }
 .ra-ai-main .ai-tool-link { font-size: 16px; font-weight: 800; }
 .ra-ai-tag { font-size: 14px; color: var(--text-secondary); }
 .ra-ai-guide { font-size: 15px; margin-top: 6px; line-height: 1.55; }
 .ra-mini { margin-top: 4px; font-size: 14px; }
-.ra-mini > summary { color: #7048E8; font-weight: 700; cursor: pointer; padding: 4px 0; }
+.ra-mini > summary { color: #0B2A5B; font-weight: 700; cursor: pointer; padding: 4px 0; }
 .ra-mini > div { padding: 2px 0 4px; font-size: 14.5px; line-height: 1.55; }
 .ra-mini .v2-prompt-box { font-size: 14px; margin-top: 4px; }
 .ra-chips-label { margin: 10px 0 2px; font-size: 13px; color: var(--text-secondary); }
 .ra-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.ra-chip { background: #F1F3F5; border-radius: 14px; font-size: 13.5px; max-width: 100%; }
+.ra-chip { background: #E3EEEA; border-radius: 14px; font-size: 13.5px; max-width: 100%; }
 .ra-chip > summary { list-style: none; cursor: pointer; padding: 5px 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ra-chip > summary::-webkit-details-marker { display: none; }
 .ra-chip[open] { flex-basis: 100%; }
@@ -1989,7 +1782,7 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 /* 마무리 버튼 */
 .ra-end { margin-top: 12px; }
 .ra-btn { display: block; width: 100%; text-align: center; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 15px; border: 0; margin-top: 8px; font-family: inherit; text-decoration: none; cursor: pointer; }
-.ra-btn.p { background: #2B7FFF; color: #fff; }
+.ra-btn.p { background: #1F4FE0; color: #fff; }
 .ra-btn.s { background: #fff; color: var(--text-primary); box-shadow: 0 0 0 1px var(--card-border); }
 .ra-home { display: block; text-align: center; margin: 10px auto 0; font-size: 13px; color: var(--text-secondary); background: none; border: 0; cursor: pointer; font-family: inherit; text-decoration: underline; }
 #resultsContent.ra .disclaimer { font-size: 11.5px; line-height: 1.5; margin-top: 14px; }
@@ -2004,7 +1797,7 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
   font-size: 14px; color: var(--text-secondary); line-height: 1.7;
   margin-top: 10px; margin-bottom: 0;
   padding: 12px 16px; border-radius: 12px;
-  background: rgba(12,166,120,0.07); border-left: 3px solid var(--mint);
+  background: rgba(14,115,145,0.07); border-left: 3px solid var(--mint);
 }
 
 /* ── AI DB stats bar ── */
@@ -2013,7 +1806,7 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 }
 .ai-db-stat {
   display: flex; align-items: center; gap: 8px;
-  background: rgba(12,166,120,0.1); border: 1px solid rgba(12,166,120,0.2);
+  background: rgba(14,115,145,0.1); border: 1px solid rgba(14,115,145,0.2);
   border-radius: 20px; padding: 7px 16px;
   font-size: 13px; font-weight: 700; color: var(--mint);
 }
@@ -2122,7 +1915,7 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 }
 .lang-menu-item.is-active { color: var(--wave-1); background: var(--dim-C-bg); }
 .lang-toggle-btn:hover {
-  background: rgba(76,110,245,0.75); border-color: rgba(76,110,245,0.5);
+  background: rgba(31,79,224,0.75); border-color: rgba(31,79,224,0.5);
   color: white; transform: translateY(-1px);
 }
 
@@ -2135,7 +1928,7 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
   gap: 8px 12px;
   padding: 8px 16px;
   background: #F1F3FF;
-  border-bottom: 1px solid rgba(76,110,245,0.18);
+  border-bottom: 1px solid rgba(31,79,224,0.18);
   color: var(--text-primary);
   font-size: 14px; line-height: 1.45;
 }
@@ -2144,7 +1937,7 @@ html[lang="es"] #screen-jobs .ts-label { letter-spacing: 0.06em; text-transform:
 .lang-hint-switch {
   border: none; border-radius: 999px;
   padding: 6px 12px;
-  background: var(--wave-1, #4C6EF5); color: #fff;
+  background: var(--wave-1, #1F4FE0); color: #fff;
   font-size: 13px; font-weight: 800;
   cursor: pointer; font-family: inherit;
 }
@@ -2164,7 +1957,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
 .friend-banner {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: linear-gradient(135deg, #EEF3FF 0%, #F7F4FF 100%);
-  border: 1.5px solid #C5D4FF; border-radius: 16px;
+  border: 1.5px solid #1F4FE0; border-radius: 16px;
   padding: 12px 16px; margin: 0 auto 20px; max-width: 680px;
   text-align: left; box-shadow: var(--shadow-sm);
 }
@@ -2208,7 +2001,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
 }
 
 .friend-compare-section {
-  background: #fff; border: 1.5px solid #C5D4FF;
+  background: #fff; border: 1.5px solid #1F4FE0;
   border-radius: 20px; padding: 24px 22px; margin-bottom: 20px;
   box-shadow: var(--shadow-sm);
 }
@@ -2225,11 +2018,11 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
   border: 1px solid var(--card-border); border-radius: 14px; padding: 12px;
   background: var(--ocean-deep); text-align: center; min-width: 0;
 }
-.fc-person-card.is-self { background: #F4F7FF; border-color: #C5D4FF; }
+.fc-person-card.is-self { background: #F4F7FF; border-color: #1F4FE0; }
 .fc-person-card.is-peer { background: #FFF9EF; border-color: #FFE0A3; }
 .fc-role { font-size: 11.5px; font-weight: 800; color: var(--text-secondary); margin-bottom: 4px; }
 .fc-person-card.is-self .fc-role { color: var(--wave-1); }
-.fc-person-card.is-peer .fc-role { color: #C25E00; }
+.fc-person-card.is-peer .fc-role { color: #C7361A; }
 .fc-emoji { font-size: 26px; line-height: 1.2; margin-bottom: 4px; }
 .fc-name { font-size: 14px; font-weight: 800; color: var(--text-primary); line-height: 1.35; word-break: keep-all; }
 .fc-code {
@@ -2255,7 +2048,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
 .fc-bar-pair { display: flex; flex-direction: column; gap: 5px; }
 .fc-bar-line { display: grid; grid-template-columns: 44px 1fr 40px; align-items: center; gap: 8px; font-size: 12px; }
 .fc-bar-who { font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
-.fc-bar-track { height: 9px; background: #F1F3F5; border-radius: 99px; overflow: hidden; }
+.fc-bar-track { height: 9px; background: #E3EEEA; border-radius: 99px; overflow: hidden; }
 .fc-bar-fill { height: 100%; border-radius: 99px; }
 .fc-bar-val { text-align: right; font-weight: 800; color: var(--text-primary); }
 .fc-footer { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--card-border); text-align: center; }
@@ -2305,14 +2098,14 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
 /* ── 결과지: AI한테 이렇게 물어보세요 (KO) ── */
 .apg-sub { font-size: 13.5px; color: var(--text-secondary); margin: -4px 0 12px; line-height: 1.5; }
 .apg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.apg-chip { flex: 0 0 auto; border: 1px solid var(--card-border); background: #F1F3F5; color: #495057; border-radius: 999px; padding: 7px 12px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
-.apg-chip.on { background: #7048E8; border-color: #7048E8; color: #fff; }
+.apg-chip { flex: 0 0 auto; border: 1px solid var(--card-border); background: #E3EEEA; color: #33496B; border-radius: 999px; padding: 7px 12px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.apg-chip.on { background: #0B2A5B; border-color: #0B2A5B; color: #fff; }
 .apg-q { font-size: 14.5px; font-weight: 800; margin: 0 0 8px; color: var(--text-primary); }
 .apg-prompt { background: var(--ocean-mid); border-left: 3px solid var(--wave-1); border-radius: 0 10px 10px 0; padding: 12px 14px; font-size: 14.5px; line-height: 1.65; color: var(--text-primary); white-space: pre-line; word-break: keep-all; overflow-wrap: break-word; }
 .apg-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .apg-actions .apg-btn.copy { grid-column: 1 / -1; }
 .apg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 10px 6px; white-space: nowrap; border-radius: 12px; font-size: 14px; font-weight: 800; font-family: inherit; text-decoration: none; cursor: pointer; border: 0; box-shadow: 0 0 0 1px var(--card-border); background: #fff; color: var(--text-primary); }
-.apg-btn.copy { background: #2B7FFF; color: #fff; box-shadow: none; }
+.apg-btn.copy { background: #1F4FE0; color: #fff; box-shadow: none; }
 .apg-btn.copy.done { background: var(--mint); }
 .apg-note { margin: 10px 0 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
 .apg-foot { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--card-border); font-size: 13px; color: var(--text-secondary); text-align: center; word-break: keep-all; }
@@ -2326,7 +2119,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
   .qp-list { background: #fff; }
   .qp-q {
     padding: 26px 4px 22px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid #D3E0DC;
     transition: opacity 0.25s ease;
   }
   .qp-q:first-child { padding-top: 8px; }
@@ -2335,15 +2128,15 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     font-weight: 700;
     line-height: 1.45;
     text-align: center;
-    color: #4B5563;
+    color: #0B2A5B;
     letter-spacing: -0.3px;
     margin: 0 0 18px;
     transition: color 0.25s ease;
     word-break: keep-all; overflow-wrap: break-word;
   }
-  .qp-q.is-answered .qp-text, .qp-q.is-current .qp-text { color: #374151; }
+  .qp-q.is-answered .qp-text, .qp-q.is-current .qp-text { color: #0B2A5B; }
   .qp-q.is-upcoming { opacity: 0.55; }
-  .qp-q.is-upcoming .qp-text { color: #6B7280; }
+  .qp-q.is-upcoming .qp-text { color: #33496B; }
   .qp-scale {
     display: flex;
     align-items: center;
@@ -2367,7 +2160,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
-  .qp-opt:focus-visible { outline: 3px solid rgba(76,110,245,0.45); outline-offset: -4px; }
+  .qp-opt:focus-visible { outline: 3px solid rgba(31,79,224,0.45); outline-offset: -4px; }
   .qp-circle {
     display: block;
     border-radius: 50%;
@@ -2402,8 +2195,8 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
   .qp-end-pos { color: #2E8B66; }
   .quiz-next-hint { text-align: center; font-size: 13.5px; color: var(--text-secondary); margin: 18px 0 -6px; }
   .quiz-next-hint[hidden] { display: none; }
-  #screen-quiz .btn-next { border-radius: 999px; padding: 16px; font-size: 17px; background: #7048E8; }
-  #screen-quiz .btn-next.ready:hover { background: #5B36C9; }
+  #screen-quiz .btn-next { border-radius: 999px; padding: 16px; font-size: 17px; background: #0B2A5B; }
+  #screen-quiz .btn-next.ready:hover { background: #173DB5; }
   #screen-quiz .btn-secondary { border-radius: 999px; }
   @media (max-width: 380px) {
     .qp-sz2 .qp-circle { width: 50px; height: 50px; }
@@ -2441,7 +2234,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
 .ra-hero .rb-code-d small { font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; line-height: 1; }
 .ra-hero .rb-code-d b { font-size: 22px; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .ra-hero .rb-quote {
-  margin: 0; padding: 4px 0 4px 14px; border-left: 4px solid #7048E8;
+  margin: 0; padding: 4px 0 4px 14px; border-left: 4px solid #0B2A5B;
   text-align: left; font-size: 16px; line-height: 1.55; color: var(--text-primary); font-weight: 500;
   max-width: 440px;
   word-break: keep-all; overflow-wrap: break-word;
@@ -2454,7 +2247,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
 
 /* ── 결과: 강점/보완 불릿 (제목 + 접힌 설명) ── */
 #resultsContent.ra .ra-list { list-style: none; padding-left: 0; }
-#resultsContent.ra .ra-list li.ra-pt { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 0; border-bottom: 1px solid #F1F3F5; }
+#resultsContent.ra .ra-list li.ra-pt { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 0; border-bottom: 1px solid #E3EEEA; }
 #resultsContent.ra .ra-list li.ra-pt:last-child { border-bottom: 0; padding-bottom: 2px; }
 .ra-pt-ico { flex-shrink: 0; font-size: 15px; line-height: 1.55; }
 .ra-pt-body { min-width: 0; font-size: 15.5px; line-height: 1.6; }
@@ -2467,6 +2260,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
   #screen-quiz #btnPrev[hidden] { display: none; }
 </style>
 <link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/app.css">
 </head>
 <body>
 <!-- OCEAN AI 로고 도형: oc-m<이 성향><다음 성향> (1=높음, 0=낮음), oc-mark=심벌, oc-lock=심벌+글자 -->
@@ -2703,10 +2497,11 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
      SCREEN 5: ABOUT / SCIENCE
 ══════════════════════════════════════ -->
 <div id="screen-about" class="screen">
+  <header class="ap-top"><button type="button" class="oc-logo" onclick="goHome()" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></button></header>
   <div class="about-hero">
     <div class="container">
       <button class="btn-back" onclick="showScreen('landing')" style="margin-bottom:24px;" data-i18n="about_back">&larr; 테스트로 돌아가기</button>
-      <div class="about-hero-label" data-i18n="about_hero_label">&#128209; 심리학 기반 신뢰 지표</div>
+      <div class="about-hero-label" data-i18n="about_hero_label">심리학 기반 신뢰 지표</div>
       <h2 data-i18n="about_h2">Big 5 OCEAN이란<br>무엇인가?</h2>
       <p data-i18n="about_sub">수십 년간 50개국 이상에서 검증된 성격 과학. 왜 이 테스트를 신뢰할 수 있는지, 각 차원이 무엇을 의미하는지 명확하게 설명합니다.</p>
 
@@ -2885,11 +2680,11 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
       <div class="dim-cards">
 
         <!-- O -->
-        <div class="dim-card" id="dim-O" onclick="toggleDim('O')" style="border-color:rgba(168,85,247,0.3)">
+        <div class="dim-card" id="dim-O" onclick="toggleDim('O')" style="border-color:rgba(11,42,91,0.3)">
           <div class="dim-card-header">
-            <div class="dim-letter" style="background:rgba(168,85,247,0.15);color:#c084fc">O</div>
+            <div class="dim-letter" style="background:rgba(11,42,91,0.15);color:#0B2A5B">O</div>
             <div class="dim-card-title">
-              <h4 style="color:#c084fc" data-i18n="dim_O_title">개방성 &mdash; Openness to Experience</h4>
+              <h4 style="color:#0B2A5B" data-i18n="dim_O_title">개방성 &mdash; Openness to Experience</h4>
               <p data-i18n="dim_O_sub">새로운 경험, 아이디어, 창의성에 얼마나 열려 있는가</p>
             </div>
             <span class="dim-toggle">&#8964;</span>
@@ -2897,7 +2692,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
           <div class="dim-card-body" id="dim-O-body">
             <div class="dim-spectrum">
               <div class="spectrum-side">
-                <div class="spectrum-label" style="color:#c084fc" data-i18n="dim_O_hi">높음 (70%+)</div>
+                <div class="spectrum-label" style="color:#0B2A5B" data-i18n="dim_O_hi">높음 (70%+)</div>
                 <div class="spectrum-traits" data-i18n="dim_O_hi_traits">
                   호기심 왕성<br>창의적 사고<br>예술&middot;철학 관심<br>변화 수용<br>상상력 풍부
                 </div>
@@ -2909,14 +2704,14 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
                 </div>
               </div>
             </div>
-            <div class="dim-analogy" style="border-color:#c084fc" data-i18n="dim_O_analogy">
+            <div class="dim-analogy" style="border-color:#0B2A5B" data-i18n="dim_O_analogy">
               <strong>한국인 공감 표현:</strong> 유튜브 알고리즘을 타다 새벽 3시에 우주론을 공부하고 있는 사람 vs. 늘 보던 채널만 보는 사람
             </div>
           </div>
         </div>
 
         <!-- C -->
-        <div class="dim-card" id="dim-C" onclick="toggleDim('C')" style="border-color:rgba(76,110,245,0.3)">
+        <div class="dim-card" id="dim-C" onclick="toggleDim('C')" style="border-color:rgba(31,79,224,0.3)">
           <div class="dim-card-header">
             <div class="dim-letter" style="background:var(--dim-C-bg);color:var(--wave-1)">C</div>
             <div class="dim-card-title">
@@ -2947,9 +2742,9 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         </div>
 
         <!-- E -->
-        <div class="dim-card" id="dim-E" onclick="toggleDim('E')" style="border-color:rgba(245,197,24,0.3)">
+        <div class="dim-card" id="dim-E" onclick="toggleDim('E')" style="border-color:rgba(255,90,58,0.3)">
           <div class="dim-card-header">
-            <div class="dim-letter" style="background:rgba(245,197,24,0.15);color:var(--gold)">E</div>
+            <div class="dim-letter" style="background:rgba(255,90,58,0.15);color:var(--gold)">E</div>
             <div class="dim-card-title">
               <h4 style="color:var(--gold)" data-i18n="dim_E_title">외향성 &mdash; Extraversion</h4>
               <p data-i18n="dim_E_sub">사람과 함께할 때 에너지를 얻는가, 혼자일 때 에너지를 얻는가</p>
@@ -2978,7 +2773,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         </div>
 
         <!-- A -->
-        <div class="dim-card" id="dim-A" onclick="toggleDim('A')" style="border-color:rgba(12,166,120,0.3)">
+        <div class="dim-card" id="dim-A" onclick="toggleDim('A')" style="border-color:rgba(14,115,145,0.3)">
           <div class="dim-card-header">
             <div class="dim-letter" style="background:var(--dim-A-bg);color:var(--mint)">A</div>
             <div class="dim-card-title">
@@ -3011,9 +2806,9 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         <!-- N -->
         <div class="dim-card" id="dim-N" onclick="toggleDim('N')" style="border-color:rgba(255,107,107,0.3)">
           <div class="dim-card-header">
-            <div class="dim-letter" style="background:rgba(255,107,107,0.15);color:var(--coral)">N</div>
+            <div class="dim-letter" style="background:rgba(255,107,107,0.15);color:var(--dim-N)">N</div>
             <div class="dim-card-title">
-              <h4 style="color:var(--coral)" data-i18n="dim_N_title">정서 안정성 &mdash; Neuroticism (역방향)</h4>
+              <h4 style="color:var(--dim-N)" data-i18n="dim_N_title">정서 안정성 &mdash; Neuroticism (역방향)</h4>
               <p data-i18n="dim_N_sub">감정 기복 없이 안정적으로 스트레스를 처리하는 능력</p>
             </div>
             <span class="dim-toggle">&#8964;</span>
@@ -3021,7 +2816,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
           <div class="dim-card-body" id="dim-N-body">
             <div class="dim-spectrum">
               <div class="spectrum-side">
-                <div class="spectrum-label" style="color:var(--coral)" data-i18n="dim_N_hi">높음 = 안정 (70%+)</div>
+                <div class="spectrum-label" style="color:var(--dim-N)" data-i18n="dim_N_hi">높음 = 안정 (70%+)</div>
                 <div class="spectrum-traits" data-i18n="dim_N_hi_traits">
                   스트레스 침착 대처<br>사소한 걱정 없음<br>감정 기복 적음<br>위기에 냉정<br>회복 탄력성 강함
                 </div>
@@ -3033,7 +2828,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
                 </div>
               </div>
             </div>
-            <div class="dim-analogy" style="border-color:var(--coral)" data-i18n="dim_N_analogy">
+            <div class="dim-analogy" style="border-color:var(--dim-N)" data-i18n="dim_N_analogy">
               <strong>한국인 공감 표현:</strong> 발표 전날 바로 잠드는 사람 vs. 1000가지 시나리오를 머릿속으로 돌리며 새벽 4시까지 못 자는 사람
             </div>
           </div>
@@ -3095,7 +2890,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         <h3 data-i18n="sample_q_label">실제 문항 예시</h3>
       </div>
       <div class="sample-questions">
-        <div class="sq-dim-label" style="color:#c084fc" data-i18n="sample_O_label">개방성 (O)</div>
+        <div class="sq-dim-label" style="color:#0B2A5B" data-i18n="sample_O_label">개방성 (O)</div>
         <div class="sq-item" data-i18n="sample_O_q1">나는 새로운 아이디어를 떠올리는 것을 즐긴다.</div>
         <div class="sq-item" data-i18n="sample_O_q2">나는 익숙한 방식보다 새로운 방식을 시도하는 것을 꺼린다. <span class="sq-r-badge" data-i18n="r_badge">역채점</span></div>
 
@@ -3111,7 +2906,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         <div class="sq-item" data-i18n="sample_A_q1">나는 타인의 감정에 진심으로 공감한다.</div>
         <div class="sq-item" data-i18n="sample_A_q2">나는 타인의 기분을 상하게 하는 말을 서슴지 않는다. <span class="sq-r-badge" data-i18n="r_badge">역채점</span></div>
 
-        <div class="sq-dim-label" style="color:var(--coral)" data-i18n="sample_N_label">정서 안정성 (N)</div>
+        <div class="sq-dim-label" style="color:var(--dim-N)" data-i18n="sample_N_label">정서 안정성 (N)</div>
         <div class="sq-item" data-i18n="sample_N_q1">나는 스트레스를 받아도 평정심을 잘 유지한다.</div>
         <div class="sq-item" data-i18n="sample_N_q2">나는 가끔 이유 없이 불안하거나 초조해진다. <span class="sq-r-badge" data-i18n="r_badge">역채점</span></div>
       </div>
@@ -3120,9 +2915,9 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     <!-- ── CTA ── -->
     <div class="about-cta">
       <h3 data-i18n="about_cta_h">지금 나의 OCEAN 성향을 확인해 보세요</h3>
-      <p data-i18n="about_cta_p">25문항, 약 5분이면 당신에게 맞는 AI 도구 처방전을 받을 수 있습니다.</p>
+      <p data-i18n="about_cta_p">25문항, 약 3분이면 당신에게 맞는 AI 도구 처방전을 받을 수 있습니다.</p>
       <button class="btn-primary" data-cta-position="about" onclick="startQuiz()" style="font-size:16px;padding:16px 40px;" data-i18n="about_cta_btn">
-        &#127988; 테스트 시작하기
+        테스트 시작하기
       </button>
     </div>
 
@@ -3133,9 +2928,11 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
      SCREEN 2: QUIZ
 ══════════════════════════════════════ -->
 <div id="screen-quiz" class="screen">
+  <header class="ap-top"><span class="oc-logo" role="img" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></span></header>
   <div class="container" style="width:100%;">
     <div class="quiz-header">
       <div class="progress-info">
+        <svg class="qz-ring" id="quizRing" viewBox="-185 -185 370 370" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)" fill="#0B2A5B"/><use href="#oc-m11" transform="rotate(72)" fill="#1F4FE0"/><use href="#oc-m11" transform="rotate(144)" fill="#FF5A3A"/><use href="#oc-m11" transform="rotate(216)" fill="#5CC6E6"/><use href="#oc-m11" transform="rotate(288)" fill="#FFFFFF"/></svg>
         <span class="progress-text" id="progressText">질문 1–5 / 25</span>
         <span class="progress-page" id="progressPage">1 / 5 페이지</span>
         <span class="progress-pct" id="progressPct">0%</span>
@@ -3165,48 +2962,8 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
      SCREEN 3: LOADING — Nautical Navigator
 ══════════════════════════════════════ -->
 <div id="screen-loading" class="screen">
-  <div class="nav-scene">
-
-    <!-- Sky: stars, grid, compass, radar, moon -->
-    <div class="nav-sky">
-      <div class="nav-grid"></div>
-      <div class="nav-stars" id="navStars"></div>
-      <div class="nav-moon">🌙</div>
-      <div class="nav-compass">
-        <div class="nav-compass-ring">
-          <div class="nav-compass-needle">🧭</div>
-        </div>
-        <div class="nav-compass-label">COURSE</div>
-      </div>
-      <div class="nav-radar">
-        <div class="nav-radar-rings"></div>
-        <div class="nav-radar-sweep"></div>
-        <div class="nav-radar-dot"></div>
-      </div>
-      <div class="nav-coords">36°31'N 127°14'E<br>HEADING: 045° NE</div>
-    </div>
-
-    <!-- Horizon glow -->
-    <div class="nav-horizon-glow"></div>
-
-    <!-- Boat at horizon -->
-    <div class="nav-boat-area">
-      <div class="nav-boat-group">
-        <div class="nav-route-line"></div>
-        <div class="nav-boat">⛵</div>
-        <div class="nav-wake"></div>
-      </div>
-    </div>
-
-    <!-- Ocean with animated waves -->
-    <div class="nav-ocean">
-      <div class="nav-wave nav-wave-1"></div>
-      <div class="nav-wave nav-wave-2"></div>
-      <div class="nav-wave nav-wave-3"></div>
-      <div class="nav-ocean-shimmer"></div>
-    </div>
-
-    <!-- Glass-morphism content card -->
+  <div class="ld-scene">
+    <div class="ld-shape" id="ldShape"><svg viewBox="-185 -185 370 370" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)" fill="#0B2A5B"/><use href="#oc-m11" transform="rotate(72)" fill="#1F4FE0"/><use href="#oc-m11" transform="rotate(144)" fill="#FF5A3A"/><use href="#oc-m11" transform="rotate(216)" fill="#5CC6E6"/><use href="#oc-m11" transform="rotate(288)" fill="#EDF6F3"/></svg></div>
     <div class="nav-content">
       <div class="nav-content-title" id="loadTitle">항로 분석 중...</div>
       <div class="nav-content-sub" id="loadSub">OCEAN Navigator가 당신의 성향을 탐색합니다</div>
@@ -3225,6 +2982,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
      SCREEN 4: RESULTS
 ══════════════════════════════════════ -->
 <div id="screen-results" class="screen">
+  <header class="ap-top"><button type="button" class="oc-logo" onclick="goHome()" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></button></header>
   <div class="container" style="width:100%;" id="resultsContent"></div>
 </div>
 
@@ -3232,10 +2990,11 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
      SCREEN 6: PERSONAS
 ══════════════════════════════════════ -->
 <div id="screen-personas" class="screen">
-  <div class="info-screen-hero" style="background:radial-gradient(ellipse at 50% 0%,rgba(112,72,232,0.07) 0%,transparent 70%)">
+  <header class="ap-top"><button type="button" class="oc-logo" onclick="goHome()" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></button></header>
+  <div class="info-screen-hero" style="background:radial-gradient(ellipse at 50% 0%,rgba(11,42,91,0.07) 0%,transparent 70%)">
     <div class="container">
       <button class="btn-back" onclick="showScreen('landing')" style="margin-bottom:24px;" data-i18n="personas_back">&larr; 처음으로</button>
-      <div class="about-hero-label" data-i18n="personas_label">&#127937; 32가지 OCEAN 유형</div>
+      <div class="about-hero-label" data-i18n="personas_label">32가지 OCEAN 유형</div>
       <h2 data-i18n="personas_h2">나는 어떤 유형일까?</h2>
       <p data-i18n="personas_sub">OCEAN 5가지 차원의 조합으로 2⁵ = 32가지 고유한 성향 유형이 탄생합니다. 나는 어떤 유형인지 지금 바로 확인해보세요.</p>
     </div>
@@ -3246,8 +3005,8 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     <!-- CTA 먼저 -->
     <div class="about-cta" style="margin-bottom:40px;">
       <h3 data-i18n="personas_cta_h">내 정확한 유형이 궁금하다면</h3>
-      <p data-i18n="personas_cta_p">25문항, 약 5분이면 32가지 중 나의 유형과 맞춤 AI 처방전을 받을 수 있습니다.</p>
-      <button class="btn-primary" data-cta-position="personas" onclick="startQuiz()" style="font-size:16px;padding:16px 40px;" data-i18n="personas_cta_btn">&#127988; 테스트 시작하기</button>
+      <p data-i18n="personas_cta_p">25문항, 약 3분이면 32가지 중 나의 유형과 맞춤 AI 처방전을 받을 수 있습니다.</p>
+      <button class="btn-primary" data-cta-position="personas" onclick="startQuiz()" style="font-size:16px;padding:16px 40px;" data-i18n="personas_cta_btn">테스트 시작하기</button>
     </div>
 
     <!-- 성향 코드 읽는 법 -->
@@ -3260,33 +3019,33 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         결과 화면에 표시되는 5자리 코드(예: <strong style="color:var(--wave-1)">11010</strong>)는 각 차원이 50% 이상이면 <strong>1</strong>, 미만이면 <strong>0</strong>으로 표시됩니다.
       </p>
       <div class="score-code-demo">
-        <div class="code-digit" style="border-color:rgba(112,72,232,0.4)">
+        <div class="code-digit" style="border-color:rgba(11,42,91,0.4)">
           <div class="code-digit-letter" style="color:var(--dim-O)">O</div>
           <div class="code-digit-val" style="color:var(--dim-O)">1</div>
           <div class="code-digit-meaning" data-i18n="code_O_hi">개방성<br>높음</div>
         </div>
-        <div class="code-digit" style="border-color:rgba(76,110,245,0.4)">
+        <div class="code-digit" style="border-color:rgba(31,79,224,0.4)">
           <div class="code-digit-letter" style="color:var(--wave-1)">C</div>
           <div class="code-digit-val" style="color:var(--wave-1)">1</div>
           <div class="code-digit-meaning" data-i18n="code_C_hi">성실성<br>높음</div>
         </div>
         <div class="code-digit" style="border-color:var(--card-border)">
           <div class="code-digit-letter" style="color:var(--text-secondary)">E</div>
-          <div class="code-digit-val" style="color:#CBD5E1">0</div>
+          <div class="code-digit-val" style="color:#8296A8">0</div>
           <div class="code-digit-meaning" data-i18n="code_E_lo">외향성<br>낮음</div>
         </div>
-        <div class="code-digit" style="border-color:rgba(12,166,120,0.4)">
+        <div class="code-digit" style="border-color:rgba(14,115,145,0.4)">
           <div class="code-digit-letter" style="color:var(--mint)">A</div>
           <div class="code-digit-val" style="color:var(--mint)">1</div>
           <div class="code-digit-meaning" data-i18n="code_A_hi">친화성<br>높음</div>
         </div>
         <div class="code-digit" style="border-color:var(--card-border)">
           <div class="code-digit-letter" style="color:var(--text-secondary)">N</div>
-          <div class="code-digit-val" style="color:#CBD5E1">0</div>
+          <div class="code-digit-val" style="color:#8296A8">0</div>
           <div class="code-digit-meaning" data-i18n="code_N_lo">안정성<br>낮음</div>
         </div>
       </div>
-      <div style="text-align:center;background:var(--dim-C-bg);border:1px solid rgba(76,110,245,0.2);border-radius:14px;padding:16px;margin-top:16px;font-size:14px;color:var(--text-secondary)" data-i18n="code_summary">
+      <div style="text-align:center;background:var(--dim-C-bg);border:1px solid rgba(31,79,224,0.2);border-radius:14px;padding:16px;margin-top:16px;font-size:14px;color:var(--text-secondary)" data-i18n="code_summary">
         코드 <strong style="color:var(--wave-1)">11010</strong> = 개방적·성실·내향적·친화력 높음·감정 기복 있음<br>
         <span style="color:var(--purple);margin-top:6px;display:block;font-weight:600">"조용한 완벽주의 예술가"</span>
       </div>
@@ -3308,17 +3067,18 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
      SCREEN 7: AI TOOLS
 ══════════════════════════════════════ -->
 <div id="screen-tools" class="screen">
-  <div class="info-screen-hero" style="background:radial-gradient(ellipse at 50% 0%,rgba(12,166,120,0.07) 0%,transparent 70%)">
+  <header class="ap-top"><button type="button" class="oc-logo" onclick="goHome()" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></button></header>
+  <div class="info-screen-hero" style="background:radial-gradient(ellipse at 50% 0%,rgba(14,115,145,0.07) 0%,transparent 70%)">
     <div class="container">
       <button class="btn-back" onclick="showScreen('landing')" style="margin-bottom:24px;" data-i18n="tools_back">&larr; 처음으로</button>
-      <div class="about-hero-label" data-i18n="tools_label">&#129302; AI 도구 카탈로그</div>
+      <div class="about-hero-label" data-i18n="tools_label">AI 도구 카탈로그</div>
       <h2 data-i18n="tools_h2">당신에게 맞는 AI,<br>미리 만나보세요</h2>
       <p data-i18n="tools_sub">성향 테스트 결과에 따라 추천되는 AI 도구들을 카테고리별로 소개합니다. 테스트 후 당신에게 가장 잘 맞는 조합을 처방받으세요.</p>
       <p class="tools-match-desc" data-i18n="tools_match_desc">사용자의 가장 지배적인 성향에 맞춰 메인 엔진(주요 LM AI)을 매칭하고, 15개 직업군별로 큐레이션한 전문 도구 풀에서 가장 적합한 2개를 추출합니다.</p>
       <div class="ai-db-stats">
-        <div class="ai-db-stat">🗄️ 200+ <span data-i18n="tools_db_total">AI 도구 DB 보유</span></div>
-        <div class="ai-db-stat">💼 15 <span data-i18n="tools_db_cats">개 직업군</span></div>
-        <div class="ai-db-stat">🎯 <span data-i18n="tools_db_each">직업군별 전문 도구 큐레이션</span></div>
+        <div class="ai-db-stat">200+ <span data-i18n="tools_db_total">AI 도구 DB 보유</span></div>
+        <div class="ai-db-stat">15 <span data-i18n="tools_db_cats">개 직업군</span></div>
+        <div class="ai-db-stat"><span data-i18n="tools_db_each">직업군별 전문 도구 큐레이션</span></div>
       </div>
     </div>
   </div>
@@ -3329,7 +3089,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     <div class="about-cta">
       <h3 data-i18n="tools_cta_h">나에게 맞는 AI 조합을 처방받으세요</h3>
       <p data-i18n="tools_cta_p">성향 테스트 결과에 따라 위 도구 중 당신의 OCEAN 유형에 최적화된 AI 세트를 추천해드립니다.</p>
-      <button class="btn-primary" data-cta-position="tools" onclick="startQuiz()" style="font-size:16px;padding:16px 40px;" data-i18n="tools_cta_btn">&#127988; 테스트 시작하기</button>
+      <button class="btn-primary" data-cta-position="tools" onclick="startQuiz()" style="font-size:16px;padding:16px 40px;" data-i18n="tools_cta_btn">테스트 시작하기</button>
     </div>
   </div>
 </div>
@@ -3489,7 +3249,7 @@ const LIKERT = [
   { label: '매우 그렇다', value: 5 },
 ];
 
-const DIM_COLORS = { O: '#7048E8', C: '#1971C2', E: '#E67700', A: '#0CA678', N: '#C92A2A' };
+const DIM_COLORS = { O: '#0B2A5B', C: '#1F4FE0', E: '#C7361A', A: '#0E7391', N: '#3F7264' };
 const DIM_NAMES = { O: '개방성', C: '성실성', E: '외향성', A: '친화성', N: '정서안정성' };
 
 // ── 32 Persona Emoji Map ──
@@ -3588,8 +3348,8 @@ const FEATURED_PERSONAS = [
     ai:'GitHub Copilot + WolframAlpha' },
 ];
 
-const DIM_CODE_COLORS = ['#7048E8','#1971C2','#E67700','#0CA678','#C92A2A'];
-const DIM_CODE_BG = ['#F3F0FF','#E7F5FF','#FFF9DB','#EBFBEE','#FFF5F5'];
+const DIM_CODE_COLORS = ['#0B2A5B','#1F4FE0','#C7361A','#0E7391','#3F7264'];
+const DIM_CODE_BG = ['#E4EAF6','#E3EAFF','#FFE6DF','#DDF3FA','#DFEEE9'];
 
 const PERSONA_EN_NAME = {
   '11111':'The Harmonist',     '11110':'The Passionate Dynamo',
@@ -3632,48 +3392,48 @@ const PERSONA_AI_REC = {
 const TOOL_CATEGORIES = [
   { name:'창작 & 이미지 생성', en_name:'Creation & Image Generation', es_name:'Creación e imagen', icon:'🎨', bg:'var(--dim-O-bg)', color:'var(--dim-O)',
     tools:[
-      { icon:'🎨', name:'Midjourney', domain:'midjourney.com', url:'https://www.midjourney.com', desc:'텍스트 프롬프트로 최고 품질 아트워크 생성', en_desc:'Generate stunning artwork from text prompts', es_desc:'Genera ilustraciones de gran calidad a partir de un texto', tag:'개방성 높음(O↑)', en_tag:'High Openness (O↑)', es_tag:'Alta Apertura (O↑)', tagColor:'#7048E8', tagBg:'#F3F0FF' },
-      { icon:'🔥', name:'Adobe Firefly', domain:'firefly.adobe.com', url:'https://firefly.adobe.com', desc:'전문가 수준의 AI 이미지·그래픽 편집', en_desc:'Professional-grade AI image & graphic editing', es_desc:'Edición profesional de imagen y gráficos con IA', tag:'디자이너·크리에이터', en_tag:'Designers & Creators', es_tag:'Diseño y creación', tagColor:'#7048E8', tagBg:'#F3F0FF' },
-      { icon:'🖼️', name:'DALL-E 3', domain:'openai.com', url:'https://chat.openai.com', desc:'OpenAI 텍스트→이미지 AI, ChatGPT에 내장', en_desc:"OpenAI's text-to-image AI, built into ChatGPT", es_desc:'La IA de texto a imagen de OpenAI, integrada en ChatGPT', tag:'창의형(O↑)', en_tag:'Creative (O↑)', es_tag:'Perfil creativo (O↑)', tagColor:'#7048E8', tagBg:'#F3F0FF' },
-      { icon:'🎬', name:'Runway', domain:'runwayml.com', url:'https://runwayml.com', desc:'AI 영상 생성·편집·인페인팅 최강자', en_desc:'AI video generation, editing & inpainting', es_desc:'Generación, edición e inpainting de video con IA', tag:'영상 크리에이터', en_tag:'Video Creators', es_tag:'Creación de video', tagColor:'#7048E8', tagBg:'#F3F0FF' },
-      { icon:'🎨', name:'Canva AI', domain:'canva.com', url:'https://www.canva.com', desc:'누구나 쉬운 AI 기반 SNS·발표 디자인', en_desc:'Easy AI-powered design for everyone', es_desc:'Diseño fácil con IA, para todo el mundo', tag:'마케터·외향형', en_tag:'Marketers & Extroverts', es_tag:'Marketing y extraversión', tagColor:'#7048E8', tagBg:'#F3F0FF' },
-      { icon:'⚗️', name:'Stable Diffusion', domain:'stability.ai', url:'https://stability.ai', desc:'오픈소스 이미지 생성 AI, 로컬 실행 가능', en_desc:'Open-source image generation AI, runs locally', es_desc:'IA de imagen de código abierto, que puedes correr en local', tag:'개발자·DIY형', en_tag:'Developers & DIY', es_tag:'Desarrollo y DIY', tagColor:'#7048E8', tagBg:'#F3F0FF' },
+      { icon:'🎨', name:'Midjourney', domain:'midjourney.com', url:'https://www.midjourney.com', desc:'텍스트 프롬프트로 최고 품질 아트워크 생성', en_desc:'Generate stunning artwork from text prompts', es_desc:'Genera ilustraciones de gran calidad a partir de un texto', tag:'개방성 높음(O↑)', en_tag:'High Openness (O↑)', es_tag:'Alta Apertura (O↑)', tagColor:'#0B2A5B', tagBg:'#E4EAF6' },
+      { icon:'🔥', name:'Adobe Firefly', domain:'firefly.adobe.com', url:'https://firefly.adobe.com', desc:'전문가 수준의 AI 이미지·그래픽 편집', en_desc:'Professional-grade AI image & graphic editing', es_desc:'Edición profesional de imagen y gráficos con IA', tag:'디자이너·크리에이터', en_tag:'Designers & Creators', es_tag:'Diseño y creación', tagColor:'#0B2A5B', tagBg:'#E4EAF6' },
+      { icon:'🖼️', name:'DALL-E 3', domain:'openai.com', url:'https://chat.openai.com', desc:'OpenAI 텍스트→이미지 AI, ChatGPT에 내장', en_desc:"OpenAI's text-to-image AI, built into ChatGPT", es_desc:'La IA de texto a imagen de OpenAI, integrada en ChatGPT', tag:'창의형(O↑)', en_tag:'Creative (O↑)', es_tag:'Perfil creativo (O↑)', tagColor:'#0B2A5B', tagBg:'#E4EAF6' },
+      { icon:'🎬', name:'Runway', domain:'runwayml.com', url:'https://runwayml.com', desc:'AI 영상 생성·편집·인페인팅 최강자', en_desc:'AI video generation, editing & inpainting', es_desc:'Generación, edición e inpainting de video con IA', tag:'영상 크리에이터', en_tag:'Video Creators', es_tag:'Creación de video', tagColor:'#0B2A5B', tagBg:'#E4EAF6' },
+      { icon:'🎨', name:'Canva AI', domain:'canva.com', url:'https://www.canva.com', desc:'누구나 쉬운 AI 기반 SNS·발표 디자인', en_desc:'Easy AI-powered design for everyone', es_desc:'Diseño fácil con IA, para todo el mundo', tag:'마케터·외향형', en_tag:'Marketers & Extroverts', es_tag:'Marketing y extraversión', tagColor:'#0B2A5B', tagBg:'#E4EAF6' },
+      { icon:'⚗️', name:'Stable Diffusion', domain:'stability.ai', url:'https://stability.ai', desc:'오픈소스 이미지 생성 AI, 로컬 실행 가능', en_desc:'Open-source image generation AI, runs locally', es_desc:'IA de imagen de código abierto, que puedes correr en local', tag:'개발자·DIY형', en_tag:'Developers & DIY', es_tag:'Desarrollo y DIY', tagColor:'#0B2A5B', tagBg:'#E4EAF6' },
     ]},
   { name:'글쓰기 & 대화 AI', en_name:'Writing & Conversational AI', es_name:'Escritura e IA conversacional', icon:'✍️', bg:'var(--dim-C-bg)', color:'var(--dim-C)',
     tools:[
-      { icon:'🟣', name:'Claude', domain:'claude.ai', url:'https://claude.ai', desc:'긴 문서 분석·창의적 글쓰기·깊은 추론', en_desc:'Long document analysis, creative writing & deep reasoning', es_desc:'Análisis de documentos largos, escritura creativa y razonamiento profundo', tag:'분석형(O↑C↑)', en_tag:'Analytical (O↑C↑)', es_tag:'Perfil analítico (O↑C↑)', tagColor:'#1971C2', tagBg:'#E7F5FF' },
-      { icon:'🤖', name:'ChatGPT', domain:'chat.openai.com', url:'https://chat.openai.com', desc:'다목적 범용 AI 어시스턴트, 최대 생태계', en_desc:'Multi-purpose AI assistant with the largest ecosystem', es_desc:'Asistente de IA versátil, con el ecosistema más amplio', tag:'모든 유형', en_tag:'All Types', es_tag:'Todos los tipos', tagColor:'#1971C2', tagBg:'#E7F5FF' },
-      { icon:'🌐', name:'Gemini', domain:'gemini.google.com', url:'https://gemini.google.com', desc:'Google Workspace 완전 연동 멀티모달 AI', en_desc:'Google Workspace-integrated multimodal AI', es_desc:'IA multimodal integrada con Google Workspace', tag:'실용형(C↑)', en_tag:'Practical (C↑)', es_tag:'Perfil práctico (C↑)', tagColor:'#1971C2', tagBg:'#E7F5FF' },
-      { icon:'📝', name:'Notion AI', domain:'notion.so', url:'https://www.notion.so', desc:'문서 작성·정리·요약·번역 올인원', en_desc:'All-in-one writing, organizing, summarizing & translation', es_desc:'Escritura, organización, resúmenes y traducción, todo en uno', tag:'성실형(C↑)', en_tag:'Conscientious (C↑)', es_tag:'Alta Responsabilidad (C↑)', tagColor:'#1971C2', tagBg:'#E7F5FF' },
-      { icon:'✍️', name:'Jasper', domain:'jasper.ai', url:'https://www.jasper.ai', desc:'마케팅 특화 AI 카피라이터', en_desc:'Marketing-specialized AI copywriter', es_desc:'Redactor de IA especializado en marketing', tag:'마케터·광고기획자', en_tag:'Marketers & Ad Planners', es_tag:'Marketing y publicidad', tagColor:'#1971C2', tagBg:'#E7F5FF' },
-      { icon:'📋', name:'Copy.ai', domain:'copy.ai', url:'https://www.copy.ai', desc:'빠른 SNS·이메일·광고 카피 자동 생성', en_desc:'Fast SNS, email & ad copy auto-generation', es_desc:'Generación rápida de copys para redes, correo y anuncios', tag:'창업자·마케터', en_tag:'Entrepreneurs & Marketers', es_tag:'Emprendimiento y marketing', tagColor:'#1971C2', tagBg:'#E7F5FF' },
+      { icon:'🟣', name:'Claude', domain:'claude.ai', url:'https://claude.ai', desc:'긴 문서 분석·창의적 글쓰기·깊은 추론', en_desc:'Long document analysis, creative writing & deep reasoning', es_desc:'Análisis de documentos largos, escritura creativa y razonamiento profundo', tag:'분석형(O↑C↑)', en_tag:'Analytical (O↑C↑)', es_tag:'Perfil analítico (O↑C↑)', tagColor:'#1F4FE0', tagBg:'#E3EAFF' },
+      { icon:'🤖', name:'ChatGPT', domain:'chat.openai.com', url:'https://chat.openai.com', desc:'다목적 범용 AI 어시스턴트, 최대 생태계', en_desc:'Multi-purpose AI assistant with the largest ecosystem', es_desc:'Asistente de IA versátil, con el ecosistema más amplio', tag:'모든 유형', en_tag:'All Types', es_tag:'Todos los tipos', tagColor:'#1F4FE0', tagBg:'#E3EAFF' },
+      { icon:'🌐', name:'Gemini', domain:'gemini.google.com', url:'https://gemini.google.com', desc:'Google Workspace 완전 연동 멀티모달 AI', en_desc:'Google Workspace-integrated multimodal AI', es_desc:'IA multimodal integrada con Google Workspace', tag:'실용형(C↑)', en_tag:'Practical (C↑)', es_tag:'Perfil práctico (C↑)', tagColor:'#1F4FE0', tagBg:'#E3EAFF' },
+      { icon:'📝', name:'Notion AI', domain:'notion.so', url:'https://www.notion.so', desc:'문서 작성·정리·요약·번역 올인원', en_desc:'All-in-one writing, organizing, summarizing & translation', es_desc:'Escritura, organización, resúmenes y traducción, todo en uno', tag:'성실형(C↑)', en_tag:'Conscientious (C↑)', es_tag:'Alta Responsabilidad (C↑)', tagColor:'#1F4FE0', tagBg:'#E3EAFF' },
+      { icon:'✍️', name:'Jasper', domain:'jasper.ai', url:'https://www.jasper.ai', desc:'마케팅 특화 AI 카피라이터', en_desc:'Marketing-specialized AI copywriter', es_desc:'Redactor de IA especializado en marketing', tag:'마케터·광고기획자', en_tag:'Marketers & Ad Planners', es_tag:'Marketing y publicidad', tagColor:'#1F4FE0', tagBg:'#E3EAFF' },
+      { icon:'📋', name:'Copy.ai', domain:'copy.ai', url:'https://www.copy.ai', desc:'빠른 SNS·이메일·광고 카피 자동 생성', en_desc:'Fast SNS, email & ad copy auto-generation', es_desc:'Generación rápida de copys para redes, correo y anuncios', tag:'창업자·마케터', en_tag:'Entrepreneurs & Marketers', es_tag:'Emprendimiento y marketing', tagColor:'#1F4FE0', tagBg:'#E3EAFF' },
     ]},
   { name:'리서치 & 데이터 분석', en_name:'Research & Data Analysis', es_name:'Investigación y análisis de datos', icon:'🔍', bg:'var(--dim-A-bg)', color:'var(--dim-A)',
     tools:[
-      { icon:'🔍', name:'Perplexity', domain:'perplexity.ai', url:'https://www.perplexity.ai', desc:'실시간 웹 검색 기반 AI 리서치 엔진', en_desc:'Real-time web search-based AI research engine', es_desc:'Motor de investigación con IA y búsqueda web en tiempo real', tag:'연구자·지식탐구형', en_tag:'Researchers & Knowledge Seekers', es_tag:'Investigación y curiosidad', tagColor:'#0CA678', tagBg:'#EBFBEE' },
-      { icon:'🧮', name:'WolframAlpha', domain:'wolframalpha.com', url:'https://www.wolframalpha.com', desc:'수학·과학·데이터 정밀 계산 엔진', en_desc:'Precise math, science & data computation engine', es_desc:'Motor preciso de cálculo para matemáticas, ciencia y datos', tag:'분석적(O↑C↑)', en_tag:'Analytical (O↑C↑)', es_tag:'Perfil analítico (O↑C↑)', tagColor:'#0CA678', tagBg:'#EBFBEE' },
-      { icon:'📚', name:'Consensus', domain:'consensus.app', url:'https://consensus.app', desc:'논문 기반 과학적 근거 AI 답변', en_desc:'Science-backed answers sourced from research papers', es_desc:'Respuestas con respaldo científico, extraídas de papers', tag:'연구자·의료·법률', en_tag:'Research / Medical / Legal', es_tag:'Investigación / salud / legal', tagColor:'#0CA678', tagBg:'#EBFBEE' },
-      { icon:'🧪', name:'Elicit', domain:'elicit.com', url:'https://elicit.com', desc:'AI로 학술 논문 분석·요약·비교', en_desc:'AI-powered academic paper analysis & comparison', es_desc:'Análisis y comparación de papers académicos con IA', tag:'대학원생·연구자', en_tag:'Graduate Students & Researchers', es_tag:'Posgrado e investigación', tagColor:'#0CA678', tagBg:'#EBFBEE' },
-      { icon:'📓', name:'NotebookLM', domain:'notebooklm.google.com', url:'https://notebooklm.google.com', desc:'자료 업로드 후 AI 맞춤 Q&A·팟캐스트 생성', en_desc:'Upload sources, get AI-tailored Q&A & podcast generation', es_desc:'Sube tus fuentes y obtén preguntas, respuestas y pódcast a medida', tag:'학습자·지식관리형', en_tag:'Learners & Knowledge Managers', es_tag:'Aprendizaje y gestión del conocimiento', tagColor:'#0CA678', tagBg:'#EBFBEE' },
-      { icon:'🔬', name:'Semantic Scholar', domain:'semanticscholar.org', url:'https://www.semanticscholar.org', desc:'AI 기반 학술 논문 검색·인용 그래프 분석', en_desc:'AI-powered academic search & citation graph analysis', es_desc:'Búsqueda académica con IA y análisis de grafos de citas', tag:'연구자·박사과정', en_tag:'Researchers & PhD Students', es_tag:'Investigación y doctorado', tagColor:'#0CA678', tagBg:'#EBFBEE' },
+      { icon:'🔍', name:'Perplexity', domain:'perplexity.ai', url:'https://www.perplexity.ai', desc:'실시간 웹 검색 기반 AI 리서치 엔진', en_desc:'Real-time web search-based AI research engine', es_desc:'Motor de investigación con IA y búsqueda web en tiempo real', tag:'연구자·지식탐구형', en_tag:'Researchers & Knowledge Seekers', es_tag:'Investigación y curiosidad', tagColor:'#0E7391', tagBg:'#DDF3FA' },
+      { icon:'🧮', name:'WolframAlpha', domain:'wolframalpha.com', url:'https://www.wolframalpha.com', desc:'수학·과학·데이터 정밀 계산 엔진', en_desc:'Precise math, science & data computation engine', es_desc:'Motor preciso de cálculo para matemáticas, ciencia y datos', tag:'분석적(O↑C↑)', en_tag:'Analytical (O↑C↑)', es_tag:'Perfil analítico (O↑C↑)', tagColor:'#0E7391', tagBg:'#DDF3FA' },
+      { icon:'📚', name:'Consensus', domain:'consensus.app', url:'https://consensus.app', desc:'논문 기반 과학적 근거 AI 답변', en_desc:'Science-backed answers sourced from research papers', es_desc:'Respuestas con respaldo científico, extraídas de papers', tag:'연구자·의료·법률', en_tag:'Research / Medical / Legal', es_tag:'Investigación / salud / legal', tagColor:'#0E7391', tagBg:'#DDF3FA' },
+      { icon:'🧪', name:'Elicit', domain:'elicit.com', url:'https://elicit.com', desc:'AI로 학술 논문 분석·요약·비교', en_desc:'AI-powered academic paper analysis & comparison', es_desc:'Análisis y comparación de papers académicos con IA', tag:'대학원생·연구자', en_tag:'Graduate Students & Researchers', es_tag:'Posgrado e investigación', tagColor:'#0E7391', tagBg:'#DDF3FA' },
+      { icon:'📓', name:'NotebookLM', domain:'notebooklm.google.com', url:'https://notebooklm.google.com', desc:'자료 업로드 후 AI 맞춤 Q&A·팟캐스트 생성', en_desc:'Upload sources, get AI-tailored Q&A & podcast generation', es_desc:'Sube tus fuentes y obtén preguntas, respuestas y pódcast a medida', tag:'학습자·지식관리형', en_tag:'Learners & Knowledge Managers', es_tag:'Aprendizaje y gestión del conocimiento', tagColor:'#0E7391', tagBg:'#DDF3FA' },
+      { icon:'🔬', name:'Semantic Scholar', domain:'semanticscholar.org', url:'https://www.semanticscholar.org', desc:'AI 기반 학술 논문 검색·인용 그래프 분석', en_desc:'AI-powered academic search & citation graph analysis', es_desc:'Búsqueda académica con IA y análisis de grafos de citas', tag:'연구자·박사과정', en_tag:'Researchers & PhD Students', es_tag:'Investigación y doctorado', tagColor:'#0E7391', tagBg:'#DDF3FA' },
     ]},
-  { name:'생산성 & 자동화', en_name:'Productivity & Automation', es_name:'Productividad y automatización', icon:'⚙️', bg:'var(--dim-E-bg)', color:'#E67700',
+  { name:'생산성 & 자동화', en_name:'Productivity & Automation', es_name:'Productividad y automatización', icon:'⚙️', bg:'var(--dim-E-bg)', color:'#C7361A',
     tools:[
-      { icon:'⚙️', name:'Zapier', domain:'zapier.com', url:'https://zapier.com', desc:'앱 간 AI 자동화 워크플로우 설계', en_desc:'Design AI-powered automated workflows between apps', es_desc:'Diseña flujos automáticos con IA entre tus aplicaciones', tag:'성실형(C↑)', en_tag:'Conscientious (C↑)', es_tag:'Alta Responsabilidad (C↑)', tagColor:'#E67700', tagBg:'#FFF9DB' },
-      { icon:'🔀', name:'Make', domain:'make.com', url:'https://www.make.com', desc:'드래그앤드롭 시각화 자동화 플랫폼', en_desc:'Visual drag-and-drop automation platform', es_desc:'Plataforma visual de automatización, de arrastrar y soltar', tag:'시스템 구축형', en_tag:'Systems Builders', es_tag:'Construcción de sistemas', tagColor:'#E67700', tagBg:'#FFF9DB' },
-      { icon:'🦦', name:'Otter.ai', domain:'otter.ai', url:'https://otter.ai', desc:'회의 음성 자동 기록·요약·검색', en_desc:'Auto-record, summarize & search meeting audio', es_desc:'Graba, resume y busca el audio de tus reuniones, en automático', tag:'외향형(E↑)', en_tag:'Extroverts (E↑)', es_tag:'Alta Extraversión (E↑)', tagColor:'#E67700', tagBg:'#FFF9DB' },
-      { icon:'📊', name:'Gamma', domain:'gamma.app', url:'https://gamma.app', desc:'AI 기반 자동 프레젠테이션·문서 생성', en_desc:'AI-powered automatic presentation & document generation', es_desc:'Generación automática de presentaciones y documentos con IA', tag:'발표형(E↑C↑)', en_tag:'Presenters (E↑C↑)', es_tag:'Presentaciones (E↑C↑)', tagColor:'#E67700', tagBg:'#FFF9DB' },
-      { icon:'🗂️', name:'Notion', domain:'notion.so', url:'https://www.notion.so', desc:'AI 올인원 워크스페이스·프로젝트 관리', en_desc:'AI-powered all-in-one workspace & project management', es_desc:'Espacio de trabajo y gestión de proyectos, todo en uno con IA', tag:'성실형(C↑)', en_tag:'Conscientious (C↑)', es_tag:'Alta Responsabilidad (C↑)', tagColor:'#E67700', tagBg:'#FFF9DB' },
-      { icon:'📅', name:'Motion', domain:'usemotion.com', url:'https://www.usemotion.com', desc:'AI가 일정·업무를 자동 최적화 스케줄링', en_desc:'AI automatically optimizes your schedule & tasks', es_desc:'La IA optimiza tu agenda y tus tareas en automático', tag:'생산성 극대화형', en_tag:'Productivity Maximizers', es_tag:'Máxima productividad', tagColor:'#E67700', tagBg:'#FFF9DB' },
+      { icon:'⚙️', name:'Zapier', domain:'zapier.com', url:'https://zapier.com', desc:'앱 간 AI 자동화 워크플로우 설계', en_desc:'Design AI-powered automated workflows between apps', es_desc:'Diseña flujos automáticos con IA entre tus aplicaciones', tag:'성실형(C↑)', en_tag:'Conscientious (C↑)', es_tag:'Alta Responsabilidad (C↑)', tagColor:'#C7361A', tagBg:'#FFE6DF' },
+      { icon:'🔀', name:'Make', domain:'make.com', url:'https://www.make.com', desc:'드래그앤드롭 시각화 자동화 플랫폼', en_desc:'Visual drag-and-drop automation platform', es_desc:'Plataforma visual de automatización, de arrastrar y soltar', tag:'시스템 구축형', en_tag:'Systems Builders', es_tag:'Construcción de sistemas', tagColor:'#C7361A', tagBg:'#FFE6DF' },
+      { icon:'🦦', name:'Otter.ai', domain:'otter.ai', url:'https://otter.ai', desc:'회의 음성 자동 기록·요약·검색', en_desc:'Auto-record, summarize & search meeting audio', es_desc:'Graba, resume y busca el audio de tus reuniones, en automático', tag:'외향형(E↑)', en_tag:'Extroverts (E↑)', es_tag:'Alta Extraversión (E↑)', tagColor:'#C7361A', tagBg:'#FFE6DF' },
+      { icon:'📊', name:'Gamma', domain:'gamma.app', url:'https://gamma.app', desc:'AI 기반 자동 프레젠테이션·문서 생성', en_desc:'AI-powered automatic presentation & document generation', es_desc:'Generación automática de presentaciones y documentos con IA', tag:'발표형(E↑C↑)', en_tag:'Presenters (E↑C↑)', es_tag:'Presentaciones (E↑C↑)', tagColor:'#C7361A', tagBg:'#FFE6DF' },
+      { icon:'🗂️', name:'Notion', domain:'notion.so', url:'https://www.notion.so', desc:'AI 올인원 워크스페이스·프로젝트 관리', en_desc:'AI-powered all-in-one workspace & project management', es_desc:'Espacio de trabajo y gestión de proyectos, todo en uno con IA', tag:'성실형(C↑)', en_tag:'Conscientious (C↑)', es_tag:'Alta Responsabilidad (C↑)', tagColor:'#C7361A', tagBg:'#FFE6DF' },
+      { icon:'📅', name:'Motion', domain:'usemotion.com', url:'https://www.usemotion.com', desc:'AI가 일정·업무를 자동 최적화 스케줄링', en_desc:'AI automatically optimizes your schedule & tasks', es_desc:'La IA optimiza tu agenda y tus tareas en automático', tag:'생산성 극대화형', en_tag:'Productivity Maximizers', es_tag:'Máxima productividad', tagColor:'#C7361A', tagBg:'#FFE6DF' },
     ]},
   { name:'감성 & 웰빙 AI', en_name:'Emotional & Wellbeing AI', es_name:'IA emocional y de bienestar', icon:'💆', bg:'var(--dim-N-bg)', color:'var(--dim-N)',
     tools:[
-      { icon:'💆', name:'Wysa', domain:'wysa.com', url:'https://www.wysa.com', desc:'AI 기반 심리 상담·마음 챙김 가이드', en_desc:'AI-based mental health support & mindfulness guide', es_desc:'Acompañamiento de salud mental y guía de mindfulness con IA', tag:'공감형(A↑) 추천', en_tag:'Empathetic (A↑) Recommended', es_tag:'Recomendado si hay alta Amabilidad (A↑)', tagColor:'#C92A2A', tagBg:'#FFF5F5' },
-      { icon:'🤝', name:'Replika', domain:'replika.ai', url:'https://replika.ai', desc:'감정적 지지·대화를 나누는 AI 친구', en_desc:'AI companion for emotional support and meaningful conversation', es_desc:'Compañero de IA para apoyo emocional y conversaciones con sentido', tag:'외로움 극복·감성형', en_tag:'Emotional Support Seekers', es_tag:'Apoyo emocional', tagColor:'#C92A2A', tagBg:'#FFF5F5' },
-      { icon:'🎵', name:'Suno', domain:'suno.ai', url:'https://suno.ai', desc:'텍스트로 완성곡을 만드는 AI 작곡', en_desc:'Create complete songs from text with AI composition', es_desc:'Crea canciones completas a partir de un texto, con composición de IA', tag:'창의형(O↑)', en_tag:'Creative (O↑)', es_tag:'Perfil creativo (O↑)', tagColor:'#C92A2A', tagBg:'#FFF5F5' },
-      { icon:'🎶', name:'Udio', domain:'udio.com', url:'https://www.udio.com', desc:'고품질 AI 음악 생성·편곡 플랫폼', en_desc:'High-quality AI music generation & arrangement platform', es_desc:'Plataforma de generación y arreglo musical de alta calidad con IA', tag:'음악 창작형(O↑)', en_tag:'Music Creatives (O↑)', es_tag:'Creación musical (O↑)', tagColor:'#C92A2A', tagBg:'#FFF5F5' },
-      { icon:'🌍', name:'DeepL', domain:'deepl.com', url:'https://www.deepl.com', desc:'세계 최고 수준의 AI 번역기', en_desc:'World-class AI translation with unmatched accuracy', es_desc:'Traducción con IA de primer nivel, con una precisión difícil de igualar', tag:'글로벌 업무자', en_tag:'Global Workers', es_tag:'Trabajo global', tagColor:'#C92A2A', tagBg:'#FFF5F5' },
-      { icon:'🎙️', name:'ElevenLabs', domain:'elevenlabs.io', url:'https://elevenlabs.io', desc:'AI 음성 복제·더빙·TTS 최강자', en_desc:'AI voice cloning, dubbing & TTS leader', es_desc:'Líder en clonación de voz, doblaje y TTS con IA', tag:'크리에이터·강사', en_tag:'Creators & Instructors', es_tag:'Creación y docencia', tagColor:'#C92A2A', tagBg:'#FFF5F5' },
+      { icon:'💆', name:'Wysa', domain:'wysa.com', url:'https://www.wysa.com', desc:'AI 기반 심리 상담·마음 챙김 가이드', en_desc:'AI-based mental health support & mindfulness guide', es_desc:'Acompañamiento de salud mental y guía de mindfulness con IA', tag:'공감형(A↑) 추천', en_tag:'Empathetic (A↑) Recommended', es_tag:'Recomendado si hay alta Amabilidad (A↑)', tagColor:'#3F7264', tagBg:'#DFEEE9' },
+      { icon:'🤝', name:'Replika', domain:'replika.ai', url:'https://replika.ai', desc:'감정적 지지·대화를 나누는 AI 친구', en_desc:'AI companion for emotional support and meaningful conversation', es_desc:'Compañero de IA para apoyo emocional y conversaciones con sentido', tag:'외로움 극복·감성형', en_tag:'Emotional Support Seekers', es_tag:'Apoyo emocional', tagColor:'#3F7264', tagBg:'#DFEEE9' },
+      { icon:'🎵', name:'Suno', domain:'suno.ai', url:'https://suno.ai', desc:'텍스트로 완성곡을 만드는 AI 작곡', en_desc:'Create complete songs from text with AI composition', es_desc:'Crea canciones completas a partir de un texto, con composición de IA', tag:'창의형(O↑)', en_tag:'Creative (O↑)', es_tag:'Perfil creativo (O↑)', tagColor:'#3F7264', tagBg:'#DFEEE9' },
+      { icon:'🎶', name:'Udio', domain:'udio.com', url:'https://www.udio.com', desc:'고품질 AI 음악 생성·편곡 플랫폼', en_desc:'High-quality AI music generation & arrangement platform', es_desc:'Plataforma de generación y arreglo musical de alta calidad con IA', tag:'음악 창작형(O↑)', en_tag:'Music Creatives (O↑)', es_tag:'Creación musical (O↑)', tagColor:'#3F7264', tagBg:'#DFEEE9' },
+      { icon:'🌍', name:'DeepL', domain:'deepl.com', url:'https://www.deepl.com', desc:'세계 최고 수준의 AI 번역기', en_desc:'World-class AI translation with unmatched accuracy', es_desc:'Traducción con IA de primer nivel, con una precisión difícil de igualar', tag:'글로벌 업무자', en_tag:'Global Workers', es_tag:'Trabajo global', tagColor:'#3F7264', tagBg:'#DFEEE9' },
+      { icon:'🎙️', name:'ElevenLabs', domain:'elevenlabs.io', url:'https://elevenlabs.io', desc:'AI 음성 복제·더빙·TTS 최강자', en_desc:'AI voice cloning, dubbing & TTS leader', es_desc:'Líder en clonación de voz, doblaje y TTS con IA', tag:'크리에이터·강사', en_tag:'Creators & Instructors', es_tag:'Creación y docencia', tagColor:'#3F7264', tagBg:'#DFEEE9' },
     ]},
 ];
 
@@ -3714,6 +3474,13 @@ function typeDisplayName(code, fallback) {
   if (window.LANG === 'en') return (typeof PERSONA_EN_NAME !== 'undefined' && PERSONA_EN_NAME[code]) || fallback || code;
   return fallback || code;
 }
+const SHAPE_COLORS = ['#0B2A5B', '#1F4FE0', '#FF5A3A', '#5CC6E6', '#EDF6F3'];
+// 유형 코드의 평면 로고. mono=true면 글자색 한 가지로, 낮은 성향은 흐리게 그린다.
+function shapeSVG(code, mono, cls) {
+  const uses = [0, 1, 2, 3, 4].map(i => `<use href="#oc-m${code[i]}${code[(i + 1) % 5]}" transform="rotate(${72 * i})"${mono ? (code[i] === '1' ? '' : ' opacity=".38"') : ` fill="${SHAPE_COLORS[i]}"`}/>`).join('');
+  return `<svg class="${cls || 'ty-shape'}" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true">${uses}</svg>`;
+}
+const DIM_GROUND = { O: ['#BFE7F0', '#0B2A5B'], C: ['#F6C9B8', '#0B2A5B'], E: ['#0B2A5B', '#EDF6F3'], A: ['#B9C6FA', '#0B2A5B'], N: ['#FFB49E', '#0B2A5B'] };
 function typePagePath(code) {
   const prefix = window.LANG === 'es' ? '/es/types/' : window.LANG === 'en' ? '/en/types/' : '/types/';
   return prefix + code + '/';
@@ -3723,7 +3490,7 @@ const STRINGS = {
   ko: {
     oc_start: '테스트 시작', oc_hi: '높으면', oc_lo: '낮으면', oc_on: '높음', oc_off: '낮음', oc_d0: '개방성', oc_q0: '새로운 것을 얼마나 반기나요', oc_h0: '새로운 아이디어에 먼저 손이 갑니다', oc_l0: '검증된 방법이 편합니다', oc_d1: '성실성', oc_q1: '계획을 얼마나 지키나요', oc_h1: '계획을 세우고 꼼꼼하게 끝냅니다', oc_l1: '그때그때 유연하게 움직입니다', oc_d2: '외향성', oc_q2: '어디서 힘을 얻나요', oc_h2: '사람을 만나면 힘이 납니다', oc_l2: '혼자 깊이 파고들 때 힘이 납니다', oc_d3: '친화성', oc_q3: '사람과 어떻게 맞춰 가나요', oc_h3: '공감하고 맞춰 가는 편입니다', oc_l3: '관계보다 결과를 먼저 봅니다', oc_d4: '정서안정성', oc_q4: '압박을 어떻게 견디나요', oc_h4: '압박 속에서도 침착합니다', oc_l4: '감정의 변화를 섬세하게 느낍니다', oc_pick_sub: '다섯 성향을 하나씩 바꿔 보세요. 조합마다 모양도 이름도 달라집니다.', oc_more: '이 유형 자세히 보기', oc_mix: '아무거나 섞기', oc_sam_t: '끝나면 이런 결과를 바로 봅니다', oc_sam_p: '다섯 성향을 점수로 보여 주고, 내 직업군에 맞는 AI 도구까지 이어서 추천합니다.', oc_end_t: '내 모양은 어떻게 생겼을까요?', oc_all_t: 'OCEAN 32가지 유형, 32가지 모양',
     nav_about: 'OCEAN이란?', nav_personas: '페르소나 유형', nav_tools: 'AI 도구 소개', nav_blog: '블로그',
-    hero_badge: '🌊 OCEAN AI Navigator · 무료 빅파이브 성격·커리어 테스트',
+    hero_badge: 'OCEAN AI Navigator · 무료 빅파이브 성격·커리어 테스트',
     hero_title: '무료 성격 검사로<br><span class="hl">맞는 일을 찾아보세요</span>',
     hero_sub: '빅파이브(OCEAN) 기반 무료 성격 검사입니다. 25문항, 약 3분이면 나의 유형과 다섯 가지 성향 점수, 잘 맞는 직업 방향을 알 수 있어요.',
     hero_cta1: '무료 테스트 시작', hero_trust: '무료 · 약 3분 · 가입 없이 바로 시작', hero_about_btn: 'OCEAN이란?', hero_compare_link: '친구와 OCEAN 비교하기 →',
@@ -3752,7 +3519,7 @@ const STRINGS = {
     compareQ_A_similar: '서로 편하게 기대게 되는 순간은 언제예요?',
     compareQ_N_similar: '마음이 비슷할 때, 요즘 둘 다 편한 점은 뭐예요?',
     about_back: '← 테스트로 돌아가기',
-    about_hero_label: '📖 심리학 기반 신뢰 지표',
+    about_hero_label: '심리학 기반 신뢰 지표',
     about_h2: 'Big 5 OCEAN이란<br>무엇인가?',
     about_sub: '수십 년간 50개국 이상에서 검증된 성격 과학. 왜 이 테스트를 신뢰할 수 있는지, 각 차원이 무엇을 의미하는지 명확하게 설명합니다.',
     trust1: '동료 심사 논문', trust2: '검증 국가 수',
@@ -3813,21 +3580,21 @@ const STRINGS = {
     air_E: '<strong>외향성 높은 사람</strong>은 소통·발표 AI(Gamma, Otter.ai)가 강점을 증폭시킵니다. 내향형은 깊은 분석과 글쓰기 AI(Claude, Perplexity)에서 진가를 발휘.',
     air_A: '<strong>친화성 높은 사람</strong>은 협업·공감형 AI와 잘 맞습니다. 낮은 친화성의 전략가형은 데이터 기반 분석 AI에서 실력을 발휘.',
     air_N: '<strong>정서 안정성</strong>은 AI 활용 스타일에도 영향을 줍니다. 안정형은 복잡한 멀티툴 세팅에 유리하고, 예민형은 단순하고 즉각적인 피드백을 주는 AI가 적합합니다.',
-    about_cta_h: '지금 나의 OCEAN 성향을 확인해 보세요', about_cta_p: '25문항, 약 5분이면 당신에게 맞는 AI 도구 처방전을 받을 수 있습니다.', about_cta_btn: '🏁 테스트 시작하기',
-    ipip_pts: '5점', personas_back: '← 처음으로', personas_label: '🏆 32가지 OCEAN 유형', personas_h2: '나는 어떤 유형일까?',
+    about_cta_h: '지금 나의 OCEAN 성향을 확인해 보세요', about_cta_p: '25문항, 약 3분이면 당신에게 맞는 AI 도구 처방전을 받을 수 있습니다.', about_cta_btn: '테스트 시작하기',
+    ipip_pts: '5점', personas_back: '← 처음으로', personas_label: '32가지 OCEAN 유형', personas_h2: '나는 어떤 유형일까?',
     personas_sub: 'OCEAN 5가지 차원의 조합으로 2⁵ = 32가지 고유한 성향 유형이 탄생합니다. 나는 어떤 유형인지 지금 바로 확인해보세요.',
     personas_featured_h: '32가지 OCEAN 유형 전체',
     code_guide_h: '성향 코드 읽는 법',
     code_guide_p: '결과 화면에 표시되는 5자리 코드(예: <strong style="color:var(--wave-1)">11010</strong>)는 각 차원이 50% 이상이면 <strong>1</strong>, 미만이면 <strong>0</strong>으로 표시됩니다.',
     code_O_hi: '개방성<br>높음', code_C_hi: '성실성<br>높음', code_E_lo: '외향성<br>낮음', code_A_hi: '친화성<br>높음', code_N_lo: '안정성<br>낮음',
     code_summary: '코드 <strong style="color:var(--wave-1)">11010</strong> = 개방적·성실·내향적·친화력 높음·감정 기복 있음<br><span style="color:var(--purple);margin-top:6px;display:block;font-weight:600">"조용한 완벽주의 예술가"</span>',
-    personas_cta_h: '내 정확한 유형이 궁금하다면', personas_cta_p: '25문항, 약 5분이면 32가지 중 나의 유형과 맞춤 AI 처방전을 받을 수 있습니다.', personas_cta_btn: '🏁 테스트 시작하기',
-    tools_back: '← 처음으로', tools_label: '🤖 AI 도구 카탈로그', tools_h2: '당신에게 맞는 AI,<br>미리 만나보세요',
+    personas_cta_h: '내 정확한 유형이 궁금하다면', personas_cta_p: '25문항, 약 3분이면 32가지 중 나의 유형과 맞춤 AI 처방전을 받을 수 있습니다.', personas_cta_btn: '테스트 시작하기',
+    tools_back: '← 처음으로', tools_label: 'AI 도구 카탈로그', tools_h2: '당신에게 맞는 AI,<br>미리 만나보세요',
     tools_sub: '성향 테스트 결과에 따라 추천되는 AI 도구들을 카테고리별로 소개합니다. 테스트 후 당신에게 가장 잘 맞는 조합을 처방받으세요.',
     tools_match_desc: '사용자의 가장 지배적인 성향에 맞춰 메인 엔진(주요 LM AI)을 매칭하고, 15개 직업군별로 큐레이션한 전문 도구 풀에서 가장 적합한 2개를 추출합니다.',
     tools_db_total: 'AI 도구 DB 보유', tools_db_cats: '개 직업군', tools_db_each: '직업군별 전문 도구 큐레이션',
     tools_lm_title: '주요 LM AI 비교 가이드', tools_lm_sub: '언어 모델 AI(LLM)는 텍스트 기반 작업의 핵심 도구입니다. 대표적인 5가지 LM AI의 특징과 최적 활용 상황을 비교해 보세요.',
-    tools_cta_h: '나에게 맞는 AI 조합을 처방받으세요', tools_cta_p: '성향 테스트 결과에 따라 위 도구 중 당신의 OCEAN 유형에 최적화된 AI 세트를 추천해드립니다.', tools_cta_btn: '🏁 테스트 시작하기',
+    tools_cta_h: '나에게 맞는 AI 조합을 처방받으세요', tools_cta_p: '성향 테스트 결과에 따라 위 도구 중 당신의 OCEAN 유형에 최적화된 AI 세트를 추천해드립니다.', tools_cta_btn: '테스트 시작하기',
     faq_title: '자주 묻는 질문',
     faq_q1: '무료로 이용할 수 있고 테스트 시간은 얼마나 걸리나요?',
     faq_a1: '네, 회원가입이나 결제 없이 무료로 진행할 수 있습니다. 총 25문항으로 구성되어 있어 보통 약 3분이면 끝나며, 문항을 마치면 바로 결과를 확인할 수 있습니다.',
@@ -3841,7 +3608,7 @@ const STRINGS = {
   en: {
     oc_start: 'Start test', oc_hi: 'If high', oc_lo: 'If low', oc_on: 'High', oc_off: 'Low', oc_d0: 'Openness', oc_q0: 'How much do you enjoy new things?', oc_h0: 'You reach for new ideas first', oc_l0: 'You prefer what already works', oc_d1: 'Conscientiousness', oc_q1: 'How closely do you stick to a plan?', oc_h1: 'You plan ahead and finish with care', oc_l1: 'You adapt as you go', oc_d2: 'Extraversion', oc_q2: 'Where do you get your energy?', oc_h2: 'Being around people recharges you', oc_l2: 'Focusing on your own recharges you', oc_d3: 'Agreeableness', oc_q3: 'How do you get along with people?', oc_h3: 'You tend to empathize and cooperate', oc_l3: 'You look at results before harmony', oc_d4: 'Emotional stability', oc_q4: 'How do you handle pressure?', oc_h4: 'You stay calm under pressure', oc_l4: 'You notice every shift in emotion', oc_pick_sub: 'Switch one trait at a time. Every combination has its own shape and its own name.', oc_more: 'Read about this type', oc_mix: 'Shuffle', oc_sam_t: 'What you see when you finish', oc_sam_p: 'Your five traits as scores, followed by AI tools that suit your line of work.', oc_end_t: 'What does your shape look like?', oc_all_t: '32 OCEAN types, 32 shapes',
     nav_about: 'About OCEAN', nav_personas: 'Persona Types', nav_tools: 'AI Tools', nav_blog: 'Blog',
-    hero_badge: '🌊 OCEAN AI Navigator · Free Big Five personality & career test',
+    hero_badge: 'OCEAN AI Navigator · Free Big Five personality & career test',
     hero_title: 'Find your personality type<br><span class="hl">and careers that fit you</span>',
     hero_sub: 'The free Big Five (OCEAN) test: 25 questions, about 3 minutes. You’ll get your personality type, five trait scores, and career directions that fit.',
     hero_cta1: 'Start free test', hero_trust: 'Free · about 3 min · no sign-up', hero_about_btn: 'About OCEAN', hero_compare_link: 'Compare OCEAN with a friend →',
@@ -3856,7 +3623,7 @@ const STRINGS = {
     proof_taken: '{n} people have taken the test',
     disclaimer: 'Based on the Big Five (OCEAN) model — referencing the IPIP open framework, with questions independently created in Korean. This test is not a medical diagnosis and is for reference only.',
     about_back: '← Back to Test',
-    about_hero_label: '📖 Science-Based Trust Indicators',
+    about_hero_label: 'Science-Based Trust Indicators',
     about_h2: 'What is<br>Big 5 OCEAN?',
     about_sub: 'Personality science validated in 50+ countries over decades. Clearly explains why you can trust this test and what each dimension means.',
     trust1: 'Peer-reviewed Papers', trust2: 'Countries Validated',
@@ -3917,21 +3684,21 @@ const STRINGS = {
     air_E: '<strong>High Extraversion people</strong> amplify their strengths with communication &amp; presentation AI (Gamma, Otter.ai). Introverts shine with deep analysis &amp; writing AI (Claude, Perplexity).',
     air_A: '<strong>High Agreeableness people</strong> pair well with collaborative &amp; empathetic AI. Low-agreeableness strategists excel with data-driven analysis AI.',
     air_N: '<strong>Emotional Stability</strong> also affects AI usage style. Stable types benefit from complex multi-tool setups, while sensitive types do better with simple, immediate-feedback AI.',
-    about_cta_h: 'Discover Your OCEAN Profile Now', about_cta_p: 'In 25 questions, about 5 minutes, get your personalized AI tool prescription.', about_cta_btn: '🏁 Start Test',
-    ipip_pts: '5-pt', personas_back: '← Home', personas_label: '🏆 32 OCEAN Types', personas_h2: 'Which type am I?',
+    about_cta_h: 'Discover Your OCEAN Profile Now', about_cta_p: 'In 25 questions, about 3 minutes, get your personalized AI tool prescription.', about_cta_btn: 'Start Test',
+    ipip_pts: '5-pt', personas_back: '← Home', personas_label: '32 OCEAN Types', personas_h2: 'Which type am I?',
     personas_sub: '2⁵ = 32 unique personality types from OCEAN\'s 5 dimensions. Find out which one you are.',
     personas_featured_h: 'All 32 OCEAN Types',
     code_guide_h: 'How to Read Your Personality Code',
     code_guide_p: 'The 5-digit code shown on the results screen (e.g. <strong style="color:var(--wave-1)">11010</strong>) shows <strong>1</strong> if each dimension is 50% or above, and <strong>0</strong> if below.',
     code_O_hi: 'Openness<br>High', code_C_hi: 'Conscientiousness<br>High', code_E_lo: 'Extraversion<br>Low', code_A_hi: 'Agreeableness<br>High', code_N_lo: 'Stability<br>Low',
     code_summary: 'Code <strong style="color:var(--wave-1)">11010</strong> = Open · Conscientious · Introverted · High Agreeableness · Emotionally variable<br><span style="color:var(--purple);margin-top:6px;display:block;font-weight:600">"The Quiet Perfectionist Artist"</span>',
-    personas_cta_h: 'Want to find your exact type?', personas_cta_p: 'In 25 questions, about 5 minutes, find your type among 32 and get your personalized AI prescription.', personas_cta_btn: '🏁 Start Test',
-    tools_back: '← Home', tools_label: '🤖 AI Tools Catalog', tools_h2: 'Find Your Perfect AI,<br>Before You Take the Test',
+    personas_cta_h: 'Want to find your exact type?', personas_cta_p: 'In 25 questions, about 3 minutes, find your type among 32 and get your personalized AI prescription.', personas_cta_btn: 'Start Test',
+    tools_back: '← Home', tools_label: 'AI Tools Catalog', tools_h2: 'Find Your Perfect AI,<br>Before You Take the Test',
     tools_sub: 'AI tools recommended based on your personality test results, organized by category. Take the test to get your optimal combination.',
     tools_match_desc: 'Matches your dominant personality trait to the ideal LM AI engine, then extracts the 2 best-fit tools from a curated pool of 200+ AIs organized across 15 job groups.',
     tools_db_total: 'AI Tools in DB', tools_db_cats: 'Job Groups', tools_db_each: 'Expert Tools per Job Group',
     tools_lm_title: 'Major LM AI Comparison Guide', tools_lm_sub: 'Large Language Models are the backbone of text-based AI work. Compare the 5 leading LM AIs — their strengths, specializations, and best use cases.',
-    tools_cta_h: 'Get Your Personalized AI Combination', tools_cta_p: 'Based on your personality test results, we\'ll recommend the optimal AI set for your OCEAN type from the tools above.', tools_cta_btn: '🏁 Start Test',
+    tools_cta_h: 'Get Your Personalized AI Combination', tools_cta_p: 'Based on your personality test results, we\'ll recommend the optimal AI set for your OCEAN type from the tools above.', tools_cta_btn: 'Start Test',
     faq_title: 'Frequently asked questions',
     faq_q1: 'Is the test free, and how long does it take?',
     faq_a1: 'Yes, it is free with no sign-up or payment required. It has 25 questions and typically takes about 3 minutes; your results appear as soon as you finish the questions.',
@@ -3945,7 +3712,7 @@ const STRINGS = {
   es: {
     oc_start: 'Empezar test', oc_hi: 'Si es alta', oc_lo: 'Si es baja', oc_on: 'Alta', oc_off: 'Baja', oc_d0: 'Apertura', oc_q0: '¿Cuánto te atrae lo nuevo?', oc_h0: 'Te lanzas primero a las ideas nuevas', oc_l0: 'Prefieres lo que ya funciona', oc_d1: 'Responsabilidad', oc_q1: '¿Qué tanto sigues un plan?', oc_h1: 'Planificas y terminas con cuidado', oc_l1: 'Te adaptas sobre la marcha', oc_d2: 'Extraversión', oc_q2: '¿De dónde sacas tu energía?', oc_h2: 'Estar con gente te recarga', oc_l2: 'Concentrarte a solas te recarga', oc_d3: 'Amabilidad', oc_q3: '¿Cómo te llevas con la gente?', oc_h3: 'Sueles empatizar y cooperar', oc_l3: 'Miras primero los resultados', oc_d4: 'Estabilidad emocional', oc_q4: '¿Cómo manejas la presión?', oc_h4: 'Mantienes la calma bajo presión', oc_l4: 'Notas cada cambio de ánimo', oc_pick_sub: 'Cambia un rasgo a la vez. Cada combinación tiene su propia forma y su propio nombre.', oc_more: 'Ver este tipo en detalle', oc_mix: 'Mezclar', oc_sam_t: 'Esto es lo que ves al terminar', oc_sam_p: 'Tus cinco rasgos en puntuaciones y, después, herramientas de IA para tu área de trabajo.', oc_end_t: '¿Qué forma tiene tu personalidad?', oc_all_t: '32 tipos OCEAN, 32 formas',
     nav_about: '¿Qué es OCEAN?', nav_personas: 'Tipos de persona', nav_tools: 'Herramientas de IA', nav_blog: 'Blog',
-    hero_badge: '🌊 OCEAN AI Navigator · Test gratis de personalidad y carrera Big Five',
+    hero_badge: 'OCEAN AI Navigator · Test gratis de personalidad y carrera Big Five',
     hero_title: 'Descubre tu tipo de personalidad<br><span class="hl">y qué carreras van contigo</span>',
     hero_sub: 'Test Big Five (OCEAN) gratis: 25 preguntas, unos 3 minutos. Conoce tu tipo, tus cinco puntuaciones y qué carreras encajan contigo.',
     hero_cta1: 'Empezar test gratis', hero_trust: 'Gratis · unos 3 min · sin registro', hero_about_btn: '¿Qué es OCEAN?', hero_compare_link: 'Compara tu OCEAN con un amigo →',
@@ -3960,7 +3727,7 @@ const STRINGS = {
     proof_taken: '{n} personas han completado el test',
     disclaimer: 'Basado en el modelo Big Five (OCEAN) — con referencia al marco abierto IPIP. Este test no es un diagnóstico médico; es una guía de personalidad para ayudarte a usar la IA.',
     about_back: '← Volver al test',
-    about_hero_label: '📖 Indicadores de confianza basados en la ciencia',
+    about_hero_label: 'Indicadores de confianza basados en la ciencia',
     about_h2: '¿Qué es<br>Big Five OCEAN?',
     about_sub: 'Ciencia de la personalidad validada en más de 50 países a lo largo de décadas. Explica con claridad por qué puedes confiar en este test y qué significa cada dimensión.',
     trust1: 'Artículos con revisión de pares', trust2: 'Países con validación',
@@ -4021,22 +3788,22 @@ const STRINGS = {
     air_E: '<strong>Las personas con alta Extraversión</strong> amplifican sus fortalezas con IA de comunicación y presentaciones (Gamma, Otter.ai). Las personas introvertidas brillan con IA de análisis profundo y escritura (Claude, Perplexity).',
     air_A: '<strong>Las personas con alta Amabilidad</strong> combinan bien con IA colaborativa y empática. Las personas estratégicas, con baja amabilidad, destacan con IA de análisis basada en datos.',
     air_N: '<strong>La Estabilidad emocional</strong> también influye en cómo usas la IA. Los tipos estables aprovechan configuraciones complejas con varias herramientas; los tipos sensibles rinden mejor con una IA simple y de feedback inmediato.',
-    about_cta_h: 'Descubre ahora tu perfil OCEAN', about_cta_p: 'En 25 preguntas, unos 5 minutos, recibe tu receta personalizada de herramientas de IA.', about_cta_btn: '🏁 Empezar el test',
+    about_cta_h: 'Descubre ahora tu perfil OCEAN', about_cta_p: 'En 25 preguntas, unos 3 minutos, recibe tu receta personalizada de herramientas de IA.', about_cta_btn: 'Empezar el test',
     ipip_pts: '5 pts',
-    personas_back: '← Inicio', personas_label: '🏆 32 tipos OCEAN', personas_h2: '¿Cuál es mi tipo?',
+    personas_back: '← Inicio', personas_label: '32 tipos OCEAN', personas_h2: '¿Cuál es mi tipo?',
     personas_sub: '2⁵ = 32 tipos de personalidad únicos a partir de las 5 dimensiones OCEAN. Descubre cuál es el tuyo.',
     personas_featured_h: 'Los 32 tipos OCEAN',
     code_guide_h: 'Cómo leer tu código de personalidad',
     code_guide_p: 'El código de 5 dígitos que aparece en la pantalla de resultados (p. ej. <strong style="color:var(--wave-1)">11010</strong>) muestra <strong>1</strong> si cada dimensión llega al 50% o más, y <strong>0</strong> si queda por debajo.',
     code_O_hi: 'Apertura<br>alta', code_C_hi: 'Responsabilidad<br>alta', code_E_lo: 'Extraversión<br>baja', code_A_hi: 'Amabilidad<br>alta', code_N_lo: 'Estabilidad<br>baja',
     code_summary: 'Código <strong style="color:var(--wave-1)">11010</strong> = Abierto · Responsable · Introvertido · Alta amabilidad · Emocionalmente variable<br><span style="color:var(--purple);margin-top:6px;display:block;font-weight:600">"El artesano perfeccionista y callado"</span>',
-    personas_cta_h: '¿Quieres saber tu tipo exacto?', personas_cta_p: 'En 25 preguntas, unos 5 minutos, encuentra tu tipo entre 32 y recibe tu receta de IA personalizada.', personas_cta_btn: '🏁 Empezar el test',
-    tools_back: '← Inicio', tools_label: '🤖 Catálogo de herramientas de IA', tools_h2: 'Encuentra tu IA ideal,<br>antes de hacer el test',
+    personas_cta_h: '¿Quieres saber tu tipo exacto?', personas_cta_p: 'En 25 preguntas, unos 3 minutos, encuentra tu tipo entre 32 y recibe tu receta de IA personalizada.', personas_cta_btn: 'Empezar el test',
+    tools_back: '← Inicio', tools_label: 'Catálogo de herramientas de IA', tools_h2: 'Encuentra tu IA ideal,<br>antes de hacer el test',
     tools_sub: 'Herramientas de IA recomendadas a partir de tu test de personalidad, organizadas por categoría. Haz el test para obtener tu combinación óptima.',
     tools_match_desc: 'Relaciona tu rasgo de personalidad dominante con el motor de IA (LM) ideal y luego elige las 2 herramientas que mejor encajan de un conjunto curado de más de 200 IAs, organizadas en 15 áreas profesionales.',
     tools_db_total: 'Herramientas de IA en la base', tools_db_cats: 'Áreas profesionales', tools_db_each: 'Herramientas expertas por área',
     tools_lm_title: 'Guía comparativa de las principales IA de lenguaje', tools_lm_sub: 'Los modelos de lenguaje grandes son la base del trabajo de IA con texto. Compara las 5 IA de lenguaje líderes: sus fortalezas, especialidades y mejores usos.',
-    tools_cta_h: 'Recibe tu combinación personalizada de IA', tools_cta_p: 'A partir de tu test de personalidad, te recomendaremos el set de IA óptimo para tu tipo OCEAN, entre las herramientas de arriba.', tools_cta_btn: '🏁 Empezar el test',
+    tools_cta_h: 'Recibe tu combinación personalizada de IA', tools_cta_p: 'A partir de tu test de personalidad, te recomendaremos el set de IA óptimo para tu tipo OCEAN, entre las herramientas de arriba.', tools_cta_btn: 'Empezar el test',
     faq_title: 'Preguntas frecuentes',
     faq_q1: '¿El test es gratis y cuánto tiempo toma?',
     faq_a1: 'Sí, es gratis y no requiere registro ni pago. Consta de 25 preguntas y suele tomar unos 3 minutos; ves tus resultados en cuanto terminas las preguntas.',
@@ -4747,12 +4514,11 @@ function renderPersonaGrid() {
     const desc = p.summary || p.desc || '';
     const digits = p.code.split('').map((d, i) => {
       const on = d === '1';
-      return `<div class="pp-digit" style="background:${on ? DIM_CODE_BG[i] : '#F0F2F8'};color:${on ? DIM_CODE_COLORS[i] : '#A0AEC0'}">${['O','C','E','A','N'][i]}</div>`;
+      return `<div class="pp-digit" style="background:${on ? DIM_CODE_BG[i] : '#E3EEEA'};color:${on ? DIM_CODE_COLORS[i] : '#8296A8'}">${['O','C','E','A','N'][i]}</div>`;
     }).join('');
     return `
       <a class="persona-preview-card" href="${typePagePath(p.code)}">
-        <div class="pp-emoji">${emoji}</div>
-        <div class="pp-code">${digits}</div>
+        <div class="pp-emoji">${shapeSVG(p.code)}</div>
         <div class="pp-name">${loc ? enName : p.name}</div>
         <div class="pp-en">${loc ? '' : enName}</div>
         <div class="pp-desc">${loc && window.LANG === 'es' && window.ES && ES.master[p.code] ? ES.master[p.code].summary : (loc && window.EN && EN.master[p.code] ? EN.master[p.code][0] : desc)}</div>
@@ -4765,7 +4531,7 @@ const LM_AIS = [
   {
     icon: '🟣', name: 'Claude', maker: 'Anthropic',
     domain: 'claude.ai', url: 'https://claude.ai',
-    color: '#8B5CF6', tagColor: 'rgba(139,92,246,0.15)',
+    color: '#0B2A5B', tagColor: 'rgba(11,42,91,0.15)',
     tagline: '깊은 사고력·윤리적 판단·장문 분석의 최강자',
     en_tagline: 'Deep reasoning, ethical judgment, and long-document analysis',
     es_tagline: 'Razonamiento profundo, juicio ético y análisis de documentos largos',
@@ -4861,7 +4627,7 @@ const LM_AIS = [
   {
     icon: '⚡', name: 'Grok', maker: 'xAI (Elon Musk)',
     domain: 'grok.com', url: 'https://grok.com',
-    color: '#E7E7E7', tagColor: 'rgba(231,231,231,0.1)',
+    color: '#33496B', tagColor: 'rgba(51,73,107,0.12)',
     tagline: 'X(트위터) 실시간 데이터 · 거침없는 솔직함 · 빠른 응답',
     en_tagline: 'Real-time X/Twitter data · unfiltered honesty · lightning fast',
     es_tagline: 'Datos de X/Twitter en tiempo real · honestidad directa · respuesta rápida',
@@ -4957,7 +4723,7 @@ function renderLMGuide() {
 
     const iconHtml = faviconSrc
       ? '<div class="lm-icon lm-icon-logo" style="background:' + ai.tagColor + ';border:1.5px solid ' + ai.color + '33">'
-        + '<span class="lm-icon-fallback">' + ai.icon + '</span>'
+        + '<span class="lm-icon-fallback">' + ai.name[0] + '</span>'
         + '<img class="lm-icon-img" src="' + faviconSrc + '" width="36" height="36" alt="' + ai.name + '" loading="lazy" />'
         + '</div>'
       : '<div class="lm-icon" style="background:' + ai.tagColor + ';border:1.5px solid ' + ai.color + '33">' + ai.icon + '</div>';
@@ -4970,7 +4736,7 @@ function renderLMGuide() {
       + '<div class="lm-card-header">'
       +   iconHtml
       +   '<div>'
-      +     '<div class="lm-name" style="color:' + ai.color + '">' + ai.name + linkBtn + '</div>'
+      +     '<div class="lm-name" ">' + ai.name + linkBtn + '</div>'
       +     '<div class="lm-maker">' + ai.maker + '</div>'
       +   '</div>'
       +   '<div class="lm-tagline">' + tagline + '</div>'
@@ -5020,7 +4786,7 @@ function renderToolsCatalog() {
       const faviconSrc = 'https://www.google.com/s2/favicons?domain=' + t.domain + '&sz=64';
       toolsHtml += '<a class="tool-preview-card" href="' + t.url + '" target="_blank" rel="noopener noreferrer">'
         + '<div class="tp-icon tp-icon-logo">'
-        +   '<span class="tp-icon-fallback">' + t.icon + '</span>'
+        +   '<span class="tp-icon-fallback">' + t.name[0] + '</span>'
         +   '<img class="tp-icon-img" src="' + faviconSrc + '" width="36" height="36" alt="' + t.name + '" loading="lazy" />'
         + '</div>'
         + '<div class="tp-info">'
@@ -5033,7 +4799,6 @@ function renderToolsCatalog() {
     const catName = isEs ? (cat.es_name || cat.en_name || cat.name) : isEn ? (cat.en_name || cat.name) : cat.name;
     html += '<div class="tools-category about-section">'
       + '<div class="tools-cat-header">'
-      +   '<div class="tools-cat-icon" style="background:' + cat.bg + '">' + cat.icon + '</div>'
       +   '<span class="tools-cat-title">' + catName + '</span>'
       +   '<span class="tools-cat-count">' + cat.tools.length + (isEs ? ' herramientas' : isEn ? ' tools' : '개 도구') + '</span>'
       +   '<span class="tools-cat-db-note">' + dbNote + '</span>'
@@ -5057,7 +4822,6 @@ function renderJobGrid() {
   const grid = document.getElementById('jobGrid');
   grid.innerHTML = JOBS.map(j => `
     <button class="job-btn-16p" onclick="selectJob(${j.id})">
-      <span class="job-icon">${j.icon}</span>
       ${jobLabel(j)}
     </button>
   `).join('');
@@ -5073,6 +4837,7 @@ function selectJob(id) {
 }
 
 function showScreen(id) {
+  document.body.dataset.screen = id;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screen-' + id).classList.add('active');
   window.scrollTo(0, 0);
@@ -5101,6 +4866,7 @@ function showScreen(id) {
     }
   }
   if (id === 'jobs' || id === 'quiz' || id === 'loading' || id === 'results') prefetchResultData();
+  if (id === 'results') mountResultShape();
   if (typeof updateHeroStickyCta === 'function') updateHeroStickyCta();
 }
 
@@ -5261,6 +5027,7 @@ function updateQuizProgress() {
   const pc = document.getElementById('progressPct');
   if (pc) pc.textContent = `${pct}%`;
   document.getElementById('progressFill').style.width = pct + '%';
+  document.querySelectorAll('#quizRing use').forEach((u, i) => { u.style.opacity = String(0.14 + 0.86 * Math.min(1, Math.max(0, answered / total * 5 - i))); });
   const bar = document.querySelector('#screen-quiz .progress-bar');
   if (bar) { bar.setAttribute('aria-valuenow', String(answered)); bar.setAttribute('aria-valuemax', String(total)); }
 }
@@ -5409,39 +5176,14 @@ function prevQuestion() {
 }
 
 // ═══════════════════════════════════════════════════════
-//  NAV STARS — inject star elements into loading scene
-// ═══════════════════════════════════════════════════════
-function initNavStars() {
-  const container = document.getElementById('navStars');
-  if (!container) return;
-  container.innerHTML = '';
-  // [x%, y%, sizePx, durSec, delaySec]
-  const stars = [
-    [8,15,1.5,3.2,0],[22,8,2,4.1,0.5],[38,22,1,3.6,1.1],[55,11,1.8,4.8,1.6],
-    [70,18,1.2,3.3,0.3],[85,7,2,5.2,2.1],[14,38,1,4.4,0.8],[30,30,1.5,3.9,1.3],
-    [50,42,1,4.7,1.9],[68,33,1.8,3.1,0.5],[82,44,1.2,5,1.1],[94,28,1,3.7,0.7],
-    [6,52,1.5,4.3,1.5],[28,50,1,3.3,0.2],[44,55,2,4.6,0.9],[66,48,1.2,3.8,1.4],
-    [78,57,1,4.1,0.6],[20,24,1.8,3.4,1.8],[52,17,1,5.3,0.4],[74,9,2,4.2,1.2],
-    [32,12,1.2,3.7,0.8],[58,27,1,4.4,2.2],[12,44,1.5,3.1,1.4],[42,40,1,4.8,0.3],
-    [76,50,2,3.6,1.7],[90,38,1,4.5,0.5],[24,58,1.5,5.1,1.1],[64,40,1,3.2,0.6],
-    [96,12,1.8,4.6,1.3],[40,6,1,3.9,0.2],[18,5,1.6,4.3,0.9],[60,4,1,5,1.7]
-  ];
-  stars.forEach(function(d) {
-    var el = document.createElement('div');
-    el.className = 'nav-star';
-    el.style.cssText = 'left:'+d[0]+'%;top:'+d[1]+'%;width:'+d[2]+'px;height:'+d[2]+'px;--dur:'+d[3]+'s;--del:'+d[4]+'s;';
-    container.appendChild(el);
-  });
-}
-
-// ═══════════════════════════════════════════════════════
 //  CALCULATE
 // ═══════════════════════════════════════════════════════
 function calculateResults() {
   const activeRef = getActiveFriendRef();
   track('test_complete', Object.assign(activeRef ? { has_ref: 1 } : {}, jobParams()));
-  initNavStars();
+  ['ls1','ls2','ls3','ls4'].forEach(id => document.getElementById(id).classList.remove('done'));
   showScreen('loading');
+  if (window.oceanShape) oceanShape(document.getElementById('ldShape'), { load: true, ground: '#F6C9B8' });
 
   // Animate loading steps
   const steps = ['ls1','ls2','ls3','ls4'];
@@ -5800,7 +5542,7 @@ function subscribeCardHTML(code, typeName) {
   if (!subEnabled()) return '';
   const priv = window.LANG === 'ko' ? '/privacy/' : window.LANG === 'es' ? '/es/privacy/' : '/en/privacy/';
   const U = UI();
-  const title = L('📬 내 유형 가이드를 메일로 받기', U.subTitle || '📬 Get your type\'s guide by email', U.subTitle || '📬 Recibe por correo la guía de tu tipo');
+  const title = L('내 유형 가이드를 메일로 받기', U.subTitle || 'Get your type\'s guide by email', U.subTitle || 'Recibe por correo la guía de tu tipo');
   const sub = L('결과는 이 기기에 저장됩니다. 확인 메일을 보낸 뒤, 내 유형에 맞춘 5일 강의와 10주 팁을 보내드려요. 무료 · 언제든 취소', U.subSub || 'Your results stay on this device. We\'ll send a confirmation email, then a 5-day course and 10 weekly tips written for your type. Free — unsubscribe anytime.', U.subSub || 'Tus resultados se quedan en este dispositivo. Te enviaremos un correo de confirmación y, después, un curso de 5 días y 10 consejos semanales pensados para tu tipo. Gratis · cancela cuando quieras.');
   const subLong = L('5일 동안 하루 한 통씩 짧은 강의, 이후 10주 동안 매주 한 통씩 내 유형에 맞춘 팁을 보내드립니다. 무료이고 언제든 취소할 수 있습니다.',
                 'Five short daily lessons, then one tip a week for 10 weeks, written for your type. Free. Unsubscribe anytime.',
@@ -5808,7 +5550,7 @@ function subscribeCardHTML(code, typeName) {
   setTimeout(() => track('subscribe_view', Object.assign({ persona_code: code, preview: SUB_PREVIEW ? 1 : 0 }, jobParams())), 0);
   if (subDone()) {
     return `<div class="sub-card fade-up-d2"><div class="sub-title">${title}</div>
-      <div class="sub-msg ok">${L('✅ 이 기기에서 이미 신청 완료되었습니다.', '✅ You\'re already subscribed on this device.', '✅ En este dispositivo ya estás suscrito.')}</div>
+      <div class="sub-msg ok">${L('이 기기에서 이미 신청 완료되었습니다.', 'You\'re already subscribed on this device.', 'En este dispositivo ya estás suscrito.')}</div>
       <div class="sub-fine"><a href="#" onclick="subReset();return false">${L('다른 이메일로 다시 신청', 'Use a different email', 'Usar otro correo')}</a></div></div>`;
   }
   return `<div class="sub-card fade-up-d2" id="subCard">
@@ -5845,7 +5587,7 @@ async function submitSubscribe(ev) {
     f.style.display = 'none';
     msg.classList.add('ok');
     msg.textContent = SUB_PREVIEW ? L('(미리보기) 실제 전송은 하지 않았습니다.', '(Preview) Nothing was sent.', '(Vista previa) No se envió nada.')
-      : L('✅ 신청 완료! 확인 메일을 보내드렸어요. 받은편지함(스팸함 포함)을 확인한 뒤, 링크를 눌러 구독을 완료해 주세요.', '✅ You\'re subscribed! We sent a confirmation email. Check your inbox (and spam) and click the link to confirm.', '✅ ¡Listo, estás suscrito! Te enviamos un correo de confirmación. Revisa tu bandeja (y el spam) y haz clic en el enlace para confirmar.');
+      : L('신청 완료! 확인 메일을 보내드렸어요. 받은편지함(스팸함 포함)을 확인한 뒤, 링크를 눌러 구독을 완료해 주세요.', 'You\'re subscribed! We sent a confirmation email. Check your inbox (and spam) and click the link to confirm.', '¡Listo, estás suscrito! Te enviamos un correo de confirmación. Revisa tu bandeja (y el spam) y haz clic en el enlace para confirmar.');
   } catch (e) {
     track('subscribe_error', p);
     btn.disabled = false;
@@ -6090,13 +5832,13 @@ function aiPromptGuideHTML(scores) {
   const enc = encodeURIComponent(first);
   return `
     <div class="ra-card apg-section fade-up-d3" id="aiPromptGuide">
-      <div class="ra-h">💬 AI한테 이렇게 물어보세요</div>
+      <div class="ra-h">AI한테 이렇게 물어보세요</div>
       <p class="apg-sub">상황을 고르고 <b>복사</b>를 누른 뒤, 자주 쓰는 AI 채팅창에 붙여 넣으세요. 내 점수 다섯 개가 이미 들어가 있어요.</p>
       <div class="apg-chips" role="tablist" aria-label="상황별 질문">${chips}</div>
       <div class="apg-q" id="apgQ" hidden></div>
       <div class="apg-prompt" id="apgPrompt">${apgEsc(first)}</div>
       <div class="apg-actions">
-        <button type="button" class="apg-btn copy" id="apgCopy" onclick="apgCopy()">📋 복사</button>
+        <button type="button" class="apg-btn copy" id="apgCopy" onclick="apgCopy()">복사</button>
         <a class="apg-btn" id="apgChatGPT" href="https://chatgpt.com/?q=${enc}" target="_blank" rel="noopener noreferrer" onclick="apgOpen('chatgpt')">ChatGPT ↗</a>
         <a class="apg-btn" id="apgClaude" href="https://claude.ai/new?q=${enc}" target="_blank" rel="noopener noreferrer" onclick="apgOpen('claude')">Claude ↗</a>
       </div>
@@ -6272,13 +6014,12 @@ function topJobsHTML(scores) {
     const j = JOBS.find(x => x.id === r.id) || {};
     return '<li class="tj-item" data-job="' + r.key + '">' +
       '<span class="tj-rank" aria-hidden="true">' + (idx + 1) + '</span>' +
-      '<span class="tj-icon" aria-hidden="true">' + (j.icon || '') + '</span>' +
       '<span class="tj-body"><b class="tj-name">' + jobLabel(j) + '</b><span class="tj-reason">' + topJobsReason(r) + '</span></span>' +
       
       '</li>';
   }).join('');
   return '<div class="ra-card top-jobs-section fade-up-d1" id="topJobsBlock" data-top1="' + (ranked[0] ? ranked[0].key : '') + '">' +
-    '<div class="ra-scores-head"><div class="ra-h">💼 ' + L('나와 잘 맞는 직업군 TOP 3', 'Top 3 job fields for you', 'Tus 3 áreas profesionales más afines') + '</div></div>' +
+    '<div class="ra-scores-head"><div class="ra-h">' + L('나와 잘 맞는 직업군 TOP 3', 'Top 3 job fields for you', 'Tus 3 áreas profesionales más afines') + '</div></div>' +
     '<ol class="tj-list">' + rows + '</ol>' +
     '<p class="tj-note">' + L('내 OCEAN 점수 다섯 개와 직업군별 성향 기준을 비교한 참고용 순위예요. 아래에서 직업군을 고르면 맞춤 가이드를 볼 수 있어요.', 'A guide based on how your five OCEAN scores compare with each job field. Pick a field below to see its guide.', 'Una guía según cómo se comparan tus cinco puntajes OCEAN con cada área. Elige un área abajo para ver su guía.') + '</p>' +
     '</div>';
@@ -6325,7 +6066,7 @@ function resultJobPickerHTML() {
     ? L('지금 보는 직업군: ', 'Showing: ', 'Mostrando: ') + cur.icon + ' ' + jobLabel(cur)
     : L('직업군을 고르면 그 분야에 맞춘 페르소나 이름, 공감 리포트, 강점과 AI 가이드로 바뀌어요.', 'Pick a field to see its persona title, insight, strengths and AI guide.', 'Elige un área para ver su título de persona, análisis, fortalezas y guía de IA.');
   return '<details class="ra-fold ra-job-picker fade-up-d3" id="resultJobPicker"' + (window._resultJobPickerOpen ? ' open' : '') + ' ontoggle="window._resultJobPickerOpen = this.open; if(this.open)track(\'detail_open\',{section:\'job_picker\'})">' +
-    '<summary>🧭 ' + L('다른 직업군으로 보기', 'See another job field', 'Ver otra área profesional') + '</summary>' +
+    '<summary>' + L('다른 직업군으로 보기', 'See another job field', 'Ver otra área profesional') + '</summary>' +
     '<div><p class="rjp-cur" id="resultJobCurrent">' + curTxt + '</p>' +
     '<div class="job-grid-16p rjp-grid">' + btns + '</div></div></details>';
 }
@@ -6390,19 +6131,19 @@ function renderResults(scores, opts) {
   const mainAI = jobPersona?.mainAI || (locMode ? { name: _rec[0], reason: U.generalAI } : { name: 'ChatGPT', reason: '다양한 업무에 활용 가능한 범용 AI 파트너입니다.' });
   const specialistAIs = jobPersona?.specialistAIs || (enNoJob && _rec[1] ? [{ name: _rec[1], reason: U.companion }] : []);
 
-  const barColors = { O: '#7048E8', C: '#1971C2', E: '#E67700', A: '#0CA678', N: '#C92A2A' };
+  const barColors = { O: '#0B2A5B', C: '#1F4FE0', E: '#C7361A', A: '#0E7391', N: '#3F7264' };
   const dimLabels = ['개방성', '성실성', '외향성', '친화성', '정서안정성'];
   const dimKeys = ['O', 'C', 'E', 'A', 'N'];
 
   // Dominant dimension for banner color
   const dominantDim = dimKeys.reduce((a, b) => scores[a] >= scores[b] ? a : b);
   const bannerColor = barColors[dominantDim];
-  const bannerBg = { O: '#F3F0FF', C: '#E7F5FF', E: '#FFF9DB', A: '#EBFBEE', N: '#FFF5F5' }[dominantDim];
+  const heroGround = DIM_GROUND[dominantDim];
 
   const rbCodeItems = dimKeys.map((k, i) => `
     <div class="rbc-item">
       <div class="rbc-letter" style="color:${barColors[k]}">${['O','C','E','A','N'][i]}</div>
-      <div class="rbc-val" style="color:${code[i]==='1' ? barColors[k] : '#CBD5E1'}">${code[i]==='1' ? '▲' : '▽'}</div>
+      <div class="rbc-val" style="color:${code[i]==='1' ? barColors[k] : '#8296A8'}">${code[i]==='1' ? '▲' : '▽'}</div>
     </div>
   `).join('');
 
@@ -6414,14 +6155,14 @@ function renderResults(scores, opts) {
     const pct = scores[dim.key];
     const col = barColors[dim.key];
     const badge = locMode ? (isHigh ? U.strengthBadge : U.growBadge) : (isHigh ? '강점' : '보완');
-    return `<div class="ra-bar"><span class="ra-bar-l" style="color:${col}">${barLabel(dim, i)}</span><span class="ra-bar-t"><i class="op-dim-bar-fill" style="background:${col}" data-pct="${pct}"></i></span><span class="ra-bar-p" style="color:${col}">${pct}%</span><span class="ra-badge" style="background:${isHigh ? col + '18' : '#F1F3F5'};color:${isHigh ? col : '#888'}">${badge}</span></div>`;
+    return `<div class="ra-bar"><span class="ra-bar-l" style="color:${col}">${barLabel(dim, i)}</span><span class="ra-bar-t"><i class="op-dim-bar-fill" style="background:${col}" data-pct="${pct}"></i></span><span class="ra-bar-p" style="color:${col}">${pct}%</span><span class="ra-badge" style="background:${isHigh ? col + '18' : '#E3EEEA'};color:${isHigh ? col : '#888'}">${badge}</span></div>`;
   }).join('');
 
   // 특성별 상세 (접힘)
   const traitDetails = OCEAN_DIM_META.map((dim, i) => {
     const isHigh = code[i] === '1';
     const insight = locMode ? (isHigh ? pack.dims[i].hi : pack.dims[i].lo) : (isHigh ? dim.highInsight : dim.lowInsight);
-    return `<p class="ra-trait"><b style="color:${barColors[dim.key]}">${dim.icon} ${dimLabel(dim, i)} ${scores[dim.key]}%</b>${insight}</p>`;
+    return `<p class="ra-trait"><b style="color:${barColors[dim.key]}">${dimLabel(dim, i)} ${scores[dim.key]}%</b>${insight}</p>`;
   }).join('');
 
   // ── 강점 | 보완 탭 (각 3개까지) ──
@@ -6439,20 +6180,20 @@ function renderResults(scores, opts) {
     const moreHTML = parts.rest ? ` <button type="button" class="ra-more ra-pt-more" aria-expanded="false" aria-controls="${id}" onclick="raTogglePoint(this)">${moreLbl}</button>` : '';
     return `<li class="ra-pt"><span class="ra-pt-ico" aria-hidden="true">${icon}</span><div class="ra-pt-body">${title ? `<b class="ra-pt-title">${title}</b>` : ''}${parts.lead ? `<span class="ra-pt-lead">${parts.lead}</span>` : ''}${parts.lead && restHTML ? ' ' : ''}${restHTML}${moreHTML}</div></li>`;
   };
-  const raStrengths = v2 && v2.strengths?.length ? v2.strengths.slice(0, 3).map(x => raItem(x, '✅')).join('') : '';
-  const raGrowth = v2 ? (v2.growth_points || []).slice(0, 3).map(x => raItem(x, '🔧')).join('') : '';
+  const raStrengths = v2 && v2.strengths?.length ? v2.strengths.slice(0, 3).map(x => raItem(x, '')).join('') : '';
+  const raGrowth = v2 ? (v2.growth_points || []).slice(0, 3).map(x => raItem(x, '')).join('') : '';
   const v2StrengthsSection = v2 && v2.strengths?.length ? `
     <div class="ra-card ocean-profile-section fade-up-d2" id="raSG">
       <div class="ra-tabs" role="tablist">
-        <button class="ra-tab on" role="tab" aria-selected="true" data-n="1" onclick="raTab(this)">✅ ${L('핵심 강점', U.strengths)}</button>
-        ${(v2.growth_points || []).length ? `<button class="ra-tab" role="tab" aria-selected="false" data-n="2" onclick="raTab(this)">🔧 ${L('보완 포인트', U.growth)}</button>` : ''}
+        <button class="ra-tab on" role="tab" aria-selected="true" data-n="1" onclick="raTab(this)">${L('핵심 강점', U.strengths)}</button>
+        ${(v2.growth_points || []).length ? `<button class="ra-tab" role="tab" aria-selected="false" data-n="2" onclick="raTab(this)">${L('보완 포인트', U.growth)}</button>` : ''}
       </div>
       <ul class="ra-list" data-n="1">${raStrengths}</ul>
       <ul class="ra-list" data-n="2" style="display:none">${raGrowth}</ul>
     </div>` : '';
 
   // ── AI 섹션: 메인 도구 1개 + 나머지는 한 줄 칩 ──
-  const aiTitle = `<div class="ra-h">🤖 ${L('AI 맞춤형 생존 전략', U.aiTitle)}</div>`;
+  const aiTitle = `<div class="ra-h">${L('AI 맞춤형 생존 전략', U.aiTitle)}</div>`;
   const otherLabel = L('함께 쓰면 좋은 AI', 'Also useful for you', 'También te sirven');
   let prescriptionHTML;
   if (v2 && v2.ai_tools?.length) {
@@ -6460,9 +6201,9 @@ function renderResults(scores, opts) {
     const main = v2.ai_tools[mainIdx];
     const others = v2.ai_tools.filter((_, i) => i !== mainIdx);
     const tips = [
-      main.morning_tip ? `<div>☀️ <b>${L('아침 루틴 활용법', U.morning)}</b><br>${main.morning_tip}</div>` : '',
-      main.power_use ? `<div style="margin-top:6px">⚡ <b>${L('이 성향을 위한 파워 활용', U.power)}</b><br>${main.power_use}</div>` : '',
-      main.prompt_example ? `<div style="margin-top:6px">💬 <b>${L('추천 프롬프트', U.prompt)}</b><div class="v2-prompt-box">${main.prompt_example}</div></div>` : ''
+      main.morning_tip ? `<div><b>${L('아침 루틴 활용법', U.morning)}</b><br>${main.morning_tip}</div>` : '',
+      main.power_use ? `<div style="margin-top:6px"><b>${L('이 성향을 위한 파워 활용', U.power)}</b><br>${main.power_use}</div>` : '',
+      main.prompt_example ? `<div style="margin-top:6px"><b>${L('추천 프롬프트', U.prompt)}</b><div class="v2-prompt-box">${main.prompt_example}</div></div>` : ''
     ].join('');
     const chips = others.map(t => `
       <details class="ra-chip" ontoggle="if(this.open)track('detail_open',{section:'ai_tool',tool_name:${JSON.stringify(String(t.name || '')).replace(/"/g, '&quot;')}})">
@@ -6475,7 +6216,7 @@ function renderResults(scores, opts) {
         <div class="ra-ai-main">
           <span class="ra-badge" style="background:${bannerColor};color:#fff">MAIN</span>
           ${makeAILink(main.name)} <span class="ra-ai-tag">${main.tagline ? '— ' + main.tagline : ''}</span>
-          ${main.daily_guide ? `<div class="ra-ai-guide ra-clamp2">📱 ${main.daily_guide}</div>` : ''}
+          ${main.daily_guide ? `<div class="ra-ai-guide ra-clamp2">${main.daily_guide}</div>` : ''}
           ${tips ? `<details class="ra-mini" ontoggle="if(this.open)track('detail_open',{section:'ai_tips'})"><summary>${L('아침 루틴 · 파워 활용 · 추천 프롬프트', 'Morning routine · Power use · Prompt', 'Rutina matutina · Uso avanzado · Prompt')}</summary><div>${tips}</div></details>` : ''}
         </div>
         ${chips ? `<div class="ra-chips-label">${otherLabel}</div><div class="ra-chips">${chips}</div>` : ''}
@@ -6488,11 +6229,11 @@ function renderResults(scores, opts) {
       </details>`).join('');
     prescriptionHTML = `
       <div class="ra-card prescription-section fade-up-d3">
-        <div class="ra-h">🤖 ${L('나의 AI 처방전', U.rxTitle)}</div>
+        <div class="ra-h">${L('나의 AI 처방전', U.rxTitle)}</div>
         <div class="ra-ai-main">
           <span class="ra-badge" style="background:${bannerColor};color:#fff">MAIN</span>
           ${makeAILink(mainAI.name)}
-          <div class="ra-ai-guide ra-clamp2">💊 ${fixTraitPct(mainAI.reason, scores, code)}</div>
+          <div class="ra-ai-guide ra-clamp2">${fixTraitPct(mainAI.reason, scores, code)}</div>
         </div>
         ${chips ? `<div class="ra-chips-label">${otherLabel}</div><div class="ra-chips">${chips}</div>` : ''}
       </div>`;
@@ -6504,9 +6245,9 @@ function renderResults(scores, opts) {
       <summary>${title}</summary><div>${body}</div>
     </details>` : '';
   const foldsHTML =
-    fold('traits', `🧬 ${L('특성별 상세 (5가지)', 'Trait details (5)', 'Detalle por rasgo (5)')}`, traitDetails) +
-    fold('synergy', `🏆 ${L('AI × 성향 시너지 전략', U.synergy)}`, v2?.synergy_strategy || '') +
-    fold('daily_routine', `📅 ${L('AI와 함께하는 나의 하루', U.day)}`, v2?.daily_routine || '');
+    fold('traits', `${L('특성별 상세 (5가지)', 'Trait details (5)', 'Detalle por rasgo (5)')}`, traitDetails) +
+    fold('synergy', `${L('AI × 성향 시너지 전략', U.synergy)}`, v2?.synergy_strategy || '') +
+    fold('daily_routine', `${L('AI와 함께하는 나의 하루', U.day)}`, v2?.daily_routine || '');
 
   const typeLink = typePagePath(code).replace(/^https:\/\/thepersonalityai\.com/, '');
   const shareBtn = (cls, fn, label, svg) => `<button class="sns-btn ${cls}" onclick="${fn}()" aria-label="${label}" title="${label}">${svg}</button>`;
@@ -6554,12 +6295,12 @@ function renderResults(scores, opts) {
           </div>
           <div class="fc-bar-pair">
             <div class="fc-bar-line">
-              <span class="fc-bar-who" style="color:#C25E00">${friendRoleLabel}</span>
-              <div class="fc-bar-track"><div class="fc-bar-fill" style="width:${pv}%;background:#E67700"></div></div>
+              <span class="fc-bar-who" style="color:#C7361A">${friendRoleLabel}</span>
+              <div class="fc-bar-track"><div class="fc-bar-fill" style="width:${pv}%;background:#C7361A"></div></div>
               <span class="fc-bar-val">${pv}%</span>
             </div>
             <div class="fc-bar-line">
-              <span class="fc-bar-who" style="color:#3451D1">${selfRoleLabel}</span>
+              <span class="fc-bar-who" style="color:#173DB5">${selfRoleLabel}</span>
               <div class="fc-bar-track"><div class="fc-bar-fill" style="width:${sv}%;background:${dm.color}"></div></div>
               <span class="fc-bar-val">${sv}%</span>
             </div>
@@ -6570,18 +6311,18 @@ function renderResults(scores, opts) {
     compareSectionHTML = `
       <div class="friend-compare-section fade-up" id="friendCompareSection">
         <div class="fc-similarity"><span class="fc-similarity-pct">${escapeCompareHtml(compareCopy('compareSimilarity', { n: similarityPct }))}</span></div>
-        <div class="fc-eyebrow">🤝 ${L('친구와 OCEAN 비교', 'Friend OCEAN Compare', 'Comparación OCEAN')}</div>
+        <div class="fc-eyebrow">${L('친구와 OCEAN 비교', 'Friend OCEAN Compare', 'Comparación OCEAN')}</div>
         <h2 class="fc-title">${L('두 사람의 OCEAN 비교', 'Your OCEAN, side by side', 'Sus perfiles OCEAN lado a lado')}</h2>
         <div class="fc-pair-grid">
           <div class="fc-person-card is-peer">
             <div class="fc-role">${friendRoleLabel}</div>
-            <div class="fc-emoji">${peerEmoji}</div>
+            <div class="fc-emoji">${shapeSVG(peerCode)}</div>
             <div class="fc-name">${peerName}</div>
             <div class="fc-code">${peerCode}</div>
           </div>
           <div class="fc-person-card is-self">
             <div class="fc-role">${selfRoleLabel}</div>
-            <div class="fc-emoji">${emoji}</div>
+            <div class="fc-emoji">${shapeSVG(code)}</div>
             <div class="fc-name">${master.name}</div>
             <div class="fc-code">${code}</div>
           </div>
@@ -6589,15 +6330,15 @@ function renderResults(scores, opts) {
         <div class="fc-summary">${compareSummary}</div>
         <div class="fc-radar-wrap">
           <div class="fc-legend">
-            <span class="fc-legend-item"><i class="fc-dot" style="background:#E67700"></i>${friendRoleLabel}</span>
-            <span class="fc-legend-item"><i class="fc-dot" style="background:#4C6EF5"></i>${selfRoleLabel}</span>
+            <span class="fc-legend-item"><i class="fc-dot" style="background:#C7361A"></i>${friendRoleLabel}</span>
+            <span class="fc-legend-item"><i class="fc-dot" style="background:#1F4FE0"></i>${selfRoleLabel}</span>
           </div>
           <canvas id="compareRadarChart" width="340" height="280"></canvas>
         </div>
         ${talkHTML}
         <div class="fc-bars">${compareBarsHTML}</div>
         <div class="fc-footer">
-          <button type="button" class="fc-loop-btn" data-share-method="copy" onclick="copyCompareLink()">🔗 ${L('다른 친구와도 비교하기', 'Compare with another friend', 'Comparar con otro amigo')}</button>
+          <button type="button" class="fc-loop-btn" data-share-method="copy" onclick="copyCompareLink()">${L('다른 친구와도 비교하기', 'Compare with another friend', 'Comparar con otro amigo')}</button>
           <div class="fc-loop-note">${L('내 점수 다섯 개로 새 비교 링크를 만들어요 (이름·이메일 없음)', 'Creates a new invite link with your five scores (no name or email)', 'Crea un nuevo enlace con tus cinco puntajes (sin nombre ni correo)')}</div>
         </div>
       </div>`;
@@ -6610,14 +6351,17 @@ function renderResults(scores, opts) {
   rc.innerHTML = `
     ${compareSectionHTML}
     <!-- 유형 카드 -->
-    <div class="ra-card ra-banner ra-hero result-banner-16p fade-up" style="background:linear-gradient(160deg,${bannerBg} 0%,#fff 78%)">
-      <div class="rb-job-pill" style="background:#fff;color:${bannerColor};border:1px solid ${bannerColor}33">🌊 ${L('분석 완료', U.done)} · ${job?.icon || ''} ${jobLabel(job)}${(!selectedJob && job) ? ' · ' + L('추천 1위', 'Top match', 'Más afín') : ''}</div>
-      <div class="rb-kicker">${L('당신의 성격 유형은', 'Your personality type is', 'Tu tipo de personalidad es')}</div>
-      <div class="ra-emoji rb-hero-emoji" aria-hidden="true" style="background:${bannerColor};box-shadow:0 0 0 8px ${bannerColor}1f">${emoji}</div>
-      <div class="rb-name" style="color:${bannerColor}">${master.name}</div>
-      <div class="rb-code" aria-label="${L('성향 코드', 'Personality code', 'Código de personalidad')} ${code}">${dimKeys.map((k, i) => `<span class="rb-code-d"><small style="color:${barColors[k]}">${k}</small><b style="color:${code[i] === '1' ? barColors[k] : '#9CA3AF'}">${code[i]}</b></span>`).join('')}</div>
-      ${master.summary ? `<blockquote class="rb-quote" style="border-left-color:${bannerColor}">${master.summary}</blockquote>` : ''}
-      ${personaTitle ? `<div class="rb-persona-title" style="color:${bannerColor}">"${personaTitle}"</div>` : ''}
+    <div class="rs-hero ra-hero fade-up" style="--rg:${heroGround[0]};--ri:${heroGround[1]}">
+      <div class="rs-in">
+        <div class="rs-shape" id="resultShape">${shapeSVG(code)}</div>
+        <div class="rs-text">
+          <div class="rb-kicker">${L('당신의 성격 유형은', 'Your personality type is', 'Tu tipo de personalidad es')}</div>
+          <h1 class="rb-name">${master.name}</h1>
+          ${master.summary ? `<p class="rb-quote">${master.summary}</p>` : ''}
+          <div class="rb-code" aria-label="${L('성향 코드', 'Personality code', 'Código de personalidad')} ${code}">${dimKeys.map((k, i) => `<span class="rb-code-d${code[i] === '1' ? ' is-hi' : ''}">${barLabel(OCEAN_DIM_META[i], i)}</span>`).join('')}</div>
+          <p class="rb-job">${L('분석 완료', U.done)} · ${jobLabel(job)}${(!selectedJob && job) ? ' · ' + L('추천 1위', 'Top match', 'Más afín') : ''}${personaTitle ? `<br>“${personaTitle}”` : ''}</p>
+        </div>
+      </div>
     </div>
 
     <!-- TOP 3 추천 직업군 -->
@@ -6625,7 +6369,7 @@ function renderResults(scores, opts) {
 
     <!-- OCEAN 점수: 레이더 + 5개 막대 -->
     <div class="ra-card ra-scores chart-section fade-up-d1">
-      <div class="ra-scores-head"><div class="ra-h">📊 ${L('나의 OCEAN 점수', 'My OCEAN scores', 'Mis puntajes OCEAN')}</div><small>${L('50% 이상 = 강점', '50%+ = strength', '50% o más = fortaleza')}</small></div>
+      <div class="ra-scores-head"><div class="ra-h">${L('나의 OCEAN 점수', 'My OCEAN scores', 'Mis puntajes OCEAN')}</div><small>${L('50% 이상 = 강점', '50%+ = strength', '50% o más = fortaleza')}</small></div>
       <canvas id="radarChart" width="340" height="260" aria-hidden="true"></canvas>
       <div class="ra-bars">${traitBars}</div>
     </div>
@@ -6635,7 +6379,7 @@ function renderResults(scores, opts) {
 
     <!-- 공유: 비교 초대 + 아이콘 한 줄 -->
     <div class="ra-card ra-share sns-share-section fade-up-d1">
-      <div class="sns-section-title">🤝 ${L('친구도 해보고 OCEAN 비교하기', U.shareTitle)}</div>
+      <div class="sns-section-title">${L('친구도 해보고 OCEAN 비교하기', U.shareTitle)}</div>
       <div class="sns-section-sub">${L('링크를 받은 친구가 테스트를 마치면, 두 사람의 성향을 나란히 볼 수 있어요. 무료 · 약 3분.', U.shareSub)}</div>
       <div class="fc-primary-actions">
         <button type="button" class="fc-cta-btn fc-cta-kakao" data-share-method="kakao" onclick="shareKakao()">
@@ -6643,7 +6387,7 @@ function renderResults(scores, opts) {
           ${L('카카오톡으로 비교 초대', 'Share to KakaoTalk', 'Invitar por KakaoTalk')}
         </button>
         <button type="button" class="fc-cta-btn fc-cta-copy" data-share-method="copy" onclick="copyCompareLink()">
-          🔗 ${L('링크 복사', 'Copy link', 'Copiar enlace')}
+          ${L('링크 복사', 'Copy link', 'Copiar enlace')}
         </button>
       </div>
       <div class="fc-share-notice">${L('링크를 받은 사람이 내 점수 다섯 개를 보게 됩니다. 이름과 이메일은 들어가지 않아요.', 'Anyone with this link can see your five scores. It does not include your name or email.', 'Quien tenga este enlace podrá ver tus cinco puntajes. No incluye tu nombre ni correo.')}</div>
@@ -6658,7 +6402,7 @@ function renderResults(scores, opts) {
 
     <!-- 성향 공감 리포트 (3줄 + 더 보기) -->
     <div class="ra-card insight-section fade-up-d2">
-      <div class="ra-h">🎭 ${L('성향 공감 리포트', U.insight)}</div>
+      <div class="ra-h">${L('성향 공감 리포트', U.insight)}</div>
       <div class="insight-text" id="raInsight">${insightParts.rest ? `<span class="ra-lead">${insightParts.lead}</span> <span class="ra-rest" id="raInsightRest" hidden>${insightParts.rest}</span>` : insightText}</div>
       ${insightParts.rest ? `<button class="ra-more" id="raInsightMore" type="button" aria-expanded="false" aria-controls="raInsightRest" onclick="raToggleInsight(this)">${L('더 보기 ▾', 'Read more ▾', 'Leer más ▾')}</button>` : ''}
       ${enNoJob ? `<div style="margin-top:10px;font-size:13.5px;color:var(--text-secondary)">${U.koNote}</div>` : ''}
@@ -6681,15 +6425,17 @@ function renderResults(scores, opts) {
 
     <!-- 마무리 -->
     <div class="ra-end retake-section" style="display:block;padding:0">
-      <button class="ra-btn p btn-retake btn-primary" data-cta-position="result_retake" onclick="startQuiz()">🔄 ${L('다시 테스트하기', U.retake)}</button>
-      <a class="ra-btn s" href="${typeLink}" data-cta-position="result_type_page">📖 ${L(`내 유형(${code}) 자세히 보기`, `More about my type (${code})`, `Más sobre mi tipo (${code})`)}</a>
-      <button class="ra-home" onclick="goHome()">🏠 ${L('처음으로', U.home)}</button>
+      <button class="ra-btn p btn-retake btn-primary" data-cta-position="result_retake" onclick="startQuiz()">${L('다시 테스트하기', U.retake)}</button>
+      <a class="ra-btn s" href="${typeLink}" data-cta-position="result_type_page">${L(`내 유형(${code}) 자세히 보기`, `More about my type (${code})`, `Más sobre mi tipo (${code})`)}</a>
+      <button class="ra-home" onclick="goHome()">${L('처음으로', U.home)}</button>
     </div>
 
     <p class="disclaimer" style="text-align:center;padding-bottom:32px">${L('본 테스트는 의학적 진단이 아니며, AI 활용을 돕기 위한 성향 참고용입니다. Big Five(OCEAN) 모델 기반 — IPIP 공개 프레임워크 참조, 한국어 문항 자체 제작.', U.disclaimer)}</p>
   `;
 
   // Animate bars after render
+  window._resultShape = { lv: ['O','C','E','A','N'].map(k => Math.min(1.1, Math.max(0, scores[k] / 80))), ground: heroGround[0], ink: heroGround[1] };
+  if (document.getElementById('screen-results').classList.contains('active')) mountResultShape();
   drawRadar(scores);
   if (peerRef && peerRef.scores) drawCompareRadar(scores, peerRef.scores);
   setTimeout(() => {
@@ -6716,6 +6462,13 @@ function renderResults(scores, opts) {
 // ═══════════════════════════════════════════════════════
 //  RADAR CHART (vanilla canvas)
 // ═══════════════════════════════════════════════════════
+function mountResultShape() {
+  const el = document.getElementById('resultShape');
+  const top = document.querySelector('#screen-results > .ap-top');
+  if (top && window._resultShape) { const hero = document.querySelector('#resultsContent > .rs-hero:first-child'); document.body.style.setProperty('--res-g', hero ? window._resultShape.ground : '#EDF6F3'); document.body.style.setProperty('--res-i', hero ? window._resultShape.ink : '#0B2A5B'); }
+  if (el && window._resultShape && window.oceanShape) oceanShape(el, window._resultShape);
+}
+
 function drawRadar(scores) {
   const canvas = document.getElementById('radarChart');
   if (!canvas) return;
@@ -6726,7 +6479,7 @@ function drawRadar(scores) {
   const dims = ['O', 'C', 'E', 'A', 'N'];
   const pack = i18nPack();
   const labels = pack && pack.dimShort ? pack.dimShort : ['개방성', '성실성', '외향성', '친화성', '안정성'];
-  const colors = ['#7048E8', '#1971C2', '#E67700', '#0CA678', '#C92A2A'];
+  const colors = ['#0B2A5B', '#1F4FE0', '#C7361A', '#0E7391', '#3F7264'];
   const n = dims.length;
 
   ctx.clearRect(0, 0, W, H);
@@ -6765,9 +6518,9 @@ function drawRadar(scores) {
     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   });
   ctx.closePath();
-  ctx.fillStyle = 'rgba(76,110,245,0.12)';
+  ctx.fillStyle = 'rgba(31,79,224,0.12)';
   ctx.fill();
-  ctx.strokeStyle = '#4C6EF5';
+  ctx.strokeStyle = '#1F4FE0';
   ctx.lineWidth = 2;
   ctx.stroke();
 
@@ -6783,7 +6536,7 @@ function drawRadar(scores) {
   });
 
   // Labels
-  ctx.font = '600 13px Segoe UI, "Noto Sans KR", sans-serif';
+  ctx.font = '700 13px "Pretendard Variable", Pretendard, Inter, "Noto Sans KR", sans-serif';
   ctx.textAlign = 'center';
   dims.forEach((d, i) => {
     const lx = cx + Math.cos(angle(i)) * (R + 24);
@@ -6935,7 +6688,7 @@ function drawCompareRadar(selfScores, peerScores) {
   const dims = ['O', 'C', 'E', 'A', 'N'];
   const pack = i18nPack();
   const labels = pack && pack.dimShort ? pack.dimShort : ['개방성', '성실성', '외향성', '친화성', '안정성'];
-  const colors = ['#7048E8', '#1971C2', '#E67700', '#0CA678', '#C92A2A'];
+  const colors = ['#0B2A5B', '#1F4FE0', '#C7361A', '#0E7391', '#3F7264'];
   const n = dims.length;
   const angle = (i) => (Math.PI * 2 * i / n) - Math.PI / 2;
 
@@ -6988,8 +6741,8 @@ function drawCompareRadar(selfScores, peerScores) {
     });
   }
 
-  plotPoly(peerScores, 'rgba(230,119,0,0.12)', '#E67700', true);
-  plotPoly(selfScores, 'rgba(76,110,245,0.14)', '#4C6EF5', false);
+  plotPoly(peerScores, 'rgba(199,54,26,0.12)', '#C7361A', true);
+  plotPoly(selfScores, 'rgba(31,79,224,0.14)', '#1F4FE0', false);
 
   ctx.font = '600 12.5px Segoe UI, "Noto Sans KR", sans-serif';
   ctx.textAlign = 'center';
@@ -7054,7 +6807,7 @@ function renderTypeShowcase() {
   grid.innerHTML = FEATURED_PERSONAS.map(p => {
     const digits = p.code.split('').map((d, i) => {
       const on = d === '1';
-      return `<div class="tcc-dot" style="background:${on ? DIM_CODE_BG[i] : '#F0F2F8'};color:${on ? DIM_CODE_COLORS[i] : '#A0AEC0'}">${['O','C','E','A','N'][i]}</div>`;
+      return `<div class="tcc-dot" style="background:${on ? DIM_CODE_BG[i] : '#E3EEEA'};color:${on ? DIM_CODE_COLORS[i] : '#8296A8'}">${['O','C','E','A','N'][i]}</div>`;
     }).join('');
     return `
       <a class="type-card-16p" href="${typePagePath(p.code)}">
@@ -7197,7 +6950,7 @@ function copyInstagram() {
     text = '🌊 OCEAN AI Navigator personality result\n\n✨ "' + name + '" (' + code + ')\n\n📊 My OCEAN scores\n🔮 Openness: ' + (scores.O||0) + '%\n📐 Conscientiousness: ' + (scores.C||0) + '%\n⚡ Extraversion: ' + (scores.E||0) + '%\n💚 Agreeableness: ' + (scores.A||0) + '%\n🌊 Stability: ' + (scores.N||0) + '%\n\n🔗 ' + shareResultUrl('instagram') + '\n\n#AIPersonality #OCEANTest #BigFive #PersonalityTest';
   }
   navigator.clipboard.writeText(text).then(function() {
-    showShareToast(L('📸 인스타그램용 텍스트 복사 완료! 앱 열고 새 게시물에 붙여넣으세요.', UI().igCopied));
+    showShareToast(L('인스타그램용 텍스트 복사 완료! 앱 열고 새 게시물에 붙여넣으세요.', UI().igCopied));
   }).catch(function() {
     showShareToast(L('복사 실패 — 브라우저 설정에서 클립보드 권한을 허용해주세요.', UI().clipFail));
   });
@@ -7283,12 +7036,12 @@ function shareTiktok() {
     navigator.share({ title: L('OCEAN AI Navigator 성향 분석 — ', 'OCEAN AI Navigator Personality Result — ', 'Resultado de personalidad de OCEAN AI Navigator — ') + name, text: text, url: shareResultUrl('tiktok') })
       .catch(function() {
         navigator.clipboard.writeText(text).then(function() {
-          showShareToast(L('🎵 텍스트 복사 완료! TikTok 앱에서 게시물 작성 후 붙여넣으세요.', UI().tiktokCopied));
+          showShareToast(L('텍스트 복사 완료! TikTok 앱에서 게시물 작성 후 붙여넣으세요.', UI().tiktokCopied));
         });
       });
   } else {
     navigator.clipboard.writeText(text).then(function() {
-      showShareToast(L('🎵 텍스트 복사 완료! TikTok 앱에서 게시물 작성 후 붙여넣으세요.', UI().tiktokCopied));
+      showShareToast(L('텍스트 복사 완료! TikTok 앱에서 게시물 작성 후 붙여넣으세요.', UI().tiktokCopied));
     }).catch(function() {
       showShareToast(L('복사 실패 — 브라우저 설정에서 클립보드 권한을 허용해주세요.', UI().clipFail));
     });

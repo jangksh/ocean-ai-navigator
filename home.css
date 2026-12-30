@@ -222,3 +222,19 @@ body::before{display:none}
 #screen-landing.oc{background:var(--oc-shell)}
 .oc .oc-hero .oc-w{padding-top:16px}
 html[lang=es] .oc h1{font-size:clamp(33px,3.7vw,54px)}
+/* 휴대폰: 제목·시작 버튼·1번 질문이 첫 화면에 함께 보이도록 */
+@media(max-width:820px){
+  .oc .oc-top,.oc .friend-banner,.oc .oc-hero{order:-1}.oc .oc-top{order:-2}
+  .oc .oc-navm{padding:14px 16px;background:#F6C9B8}
+  .oc .oc-hero .oc-w{padding:0 0 18px}
+  .oc .oc-hero [data-slot]{height:min(25svh,70vw)}
+  html[lang=ko] .oc h1{font-size:clamp(32px,9.6vw,58px)}
+  html:not([lang=ko]) .oc h1{font-size:clamp(26px,7.5vw,46px)}
+  .oc .oc-hero .oc-lead{font-size:15.5px;line-height:1.45;margin:10px 0 14px}
+  .oc .oc-hero .oc-go{min-height:54px}
+  .oc .oc-hero .hero-trust-line{margin-top:8px;font-size:14px}
+  .oc .oc-hero .hero-inline-q{margin-top:12px;padding:12px 14px 10px;border-radius:24px}
+  .oc .hero-inline-q .hiq-text{font-size:17px;margin-bottom:4px}.oc .hero-inline-q .hiq-kicker{margin-bottom:2px}
+}
+@media(max-width:820px) and (max-height:740px){.oc .oc-hero [data-slot]{height:18svh}}
+@media(max-width:820px){.oc .hero-compare-link{white-space:nowrap}}
