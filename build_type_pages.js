@@ -124,8 +124,8 @@ function cleanAI(name) {
 }
 const digitsOf = (code) => code.split('').map((d) => d === '1');
 const DIM_ORDER = ['O', 'C', 'E', 'A', 'N'];
-const DIM_COLOR = { O: '#7048E8', C: '#1971C2', E: '#E67700', A: '#0CA678', N: '#C92A2A' };
-const DIM_BG = { O: '#F3F0FF', C: '#E7F5FF', E: '#FFF9DB', A: '#EBFBEE', N: '#FFF5F5' };
+const DIM_COLOR = { O: '#0B2A5B', C: '#1F4FE0', E: '#C7361A', A: '#0E7391', N: '#3F7264' };
+const DIM_BG = { O: '#E4EAF6', C: '#E3EAFF', E: '#FFE6DF', A: '#DDF3FA', N: '#DFEEE9' };
 const typeUrl = (code, lang) => lang === 'en' ? `${SITE}/en/types/${code}/` : lang === 'es' ? `${SITE}/es/types/${code}/` : `${SITE}/types/${code}/`;
 const typePath = (code, lang) => lang === 'en' ? `/en/types/${code}/` : lang === 'es' ? `/es/types/${code}/` : `/types/${code}/`;
 const homeUrl = (lang) => lang === 'en' ? `${SITE}/en/` : lang === 'es' ? `${SITE}/es/` : `${SITE}/`;
@@ -215,17 +215,23 @@ function upsertHeadHreflang(html, tags) {
   return html.replace(/(<link rel="canonical" href="[^"]*">)/, `$1\n${tags}`);
 }
 
+// 손으로 쓴 글에도 공용 스타일(site.css)과 로고를 입힌다. 다시 실행해도 결과가 같다.
+function applySiteLook(html) {
+  if (!html.includes('/site.css')) html = html.replace('</head>', '<link rel="stylesheet" href="/site.css">\n</head>');
+  return html.replace(/(<a class="logo" href="[^"]*">)OCEAN AI Navigator<\/a>/, '$1<img src="/logo.svg" alt="OCEAN AI Navigator" width="184" height="40"></a>');
+}
+
 function patchBlogPages() {
   const indexes = [
     { file: 'blog/index.html', tags: hreflangTags(SITE + '/blog/', SITE + '/en/blog/') },
     { file: 'en/blog/index.html', tags: hreflangTags(SITE + '/blog/', SITE + '/en/blog/') },
   ];
   indexes.forEach(({ file, tags }) => {
-    writeFile(file, ensureStartLang(upsertHeadHreflang(read(file), tags)));
+    writeFile(file, applySiteLook(ensureStartLang(upsertHeadHreflang(read(file), tags))));
   });
   BLOG_POSTS.forEach((p) => {
     const file = p.path.replace(/^\//, '') + 'index.html';
-    writeFile(file, ensureStartLang(upsertHeadHreflang(read(file), blogPostHreflangTags(p))));
+    writeFile(file, applySiteLook(ensureStartLang(upsertHeadHreflang(read(file), blogPostHreflangTags(p)))));
   });
 }
 
@@ -350,71 +356,19 @@ function tally(names) {
 }
 
 // ───────────────────────── 페이지 템플릿 ─────────────────────────
-const CSS = `
-:root{--bg:#F7F8FC;--card:#fff;--line:#E9ECF3;--text:#1A1B2E;--sub:#6C757D;--brand:#4C6EF5;--brand2:#3451D1;--shadow:0 1px 4px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.04)}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR','Inter',-apple-system,'Segoe UI',sans-serif;line-height:1.75;word-break:keep-all}
-a{color:var(--brand2)}
-.site-header{background:#fff;border-bottom:1px solid var(--line)}
-.site-header .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
-.logo{font-weight:900;font-size:20px;letter-spacing:-.5px;color:var(--brand);text-decoration:none}
-.site-header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end}.site-header nav a{margin-left:18px;font-size:14px;font-weight:600;color:var(--sub);text-decoration:none}
-.lang-switch{display:inline-block;margin-left:16px;font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-main{max-width:880px;margin:0 auto;padding:20px 20px 64px}
-.crumbs{font-size:13px;color:var(--sub);margin:4px 0 20px}.crumbs a{color:var(--sub)}
-.hero{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px 28px;text-align:center;box-shadow:var(--shadow)}
-.hero .emoji{font-size:64px;line-height:1}
-.eyebrow{margin:14px 0 4px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--brand)}
-h1{margin:0 0 10px;font-size:clamp(28px,5vw,40px);line-height:1.25;letter-spacing:-.5px}
-.lead{margin:0 auto 18px;max-width:560px;font-size:18px;color:var(--sub)}
-.alias{margin:-6px 0 16px;font-size:13px;color:var(--sub)}
-.pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
-.pill{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800}
-.pill.off{background:#F0F2F8!important;color:#A0AEC0!important}
-.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:14px 30px;border-radius:14px;box-shadow:0 6px 20px rgba(76,110,245,.3)}
-.btn:hover{background:var(--brand2)}
-section{margin-top:40px}
-h2{font-size:clamp(21px,3.4vw,26px);margin:0 0 14px;letter-spacing:-.3px;line-height:1.35}
-h3{font-size:18px;margin:0 0 4px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)}
-.muted{color:var(--sub);font-size:15px}
-.dims{display:grid;gap:10px;margin-top:14px}
-.dim{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.dim .ic{font-size:22px;line-height:1.4}
-.dim b{font-size:15px}.dim .st{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800}
-.dim p{margin:2px 0 0;font-size:14.5px;color:var(--sub)}
-.jobs{display:grid;gap:14px}
-.job .ttl{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--brand2)}
-.job p{margin:0 0 10px;font-size:15.5px}
-.job .ai{font-size:14.5px;margin:0 0 4px}
-.job .ai strong{display:inline-block;min-width:56px;color:var(--sub);font-size:12px;letter-spacing:.3px}
-.cta{margin-top:40px;background:linear-gradient(135deg,#EEF1FF,#F3F0FF);border:1px solid var(--line);border-radius:22px;padding:30px 24px;text-align:center}
-.cta p{margin:0 0 16px;color:var(--sub)}
-.cta-slot{margin-top:20px}
-.cta-top{background:linear-gradient(135deg,#EEF1FF,#F3F0FF);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.cta-top p{margin:0;font-weight:700;font-size:15.5px;line-height:1.45;color:var(--text);flex:1 1 200px}
-.cta-top .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
-.compare-entry-box{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-align:center}
-.compare-entry-box a{font-size:15px;font-weight:600;color:var(--brand2);text-decoration:underline;text-underline-offset:3px;line-height:1.55}
-.compare-entry-box a:hover{color:var(--brand)}
-.near{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.near li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.near a{font-weight:800;text-decoration:none}.near span{display:block;font-size:14px;color:var(--sub)}
-.all{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.all a,.all .cur{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;text-decoration:none;color:var(--text)}
-.all a:hover{border-color:var(--brand)}.all .cur{background:#EEF1FF;border-color:var(--brand);color:var(--brand2)}
-.updated-meta{margin:-10px auto 16px;font-size:12.5px;color:var(--sub)}
-.faq-list{display:grid;gap:12px}
-.faq-list h3{font-size:16.5px;margin:0 0 6px}
-.faq-list p{margin:0;font-size:15px;color:var(--sub)}
-.evidence-box{margin-top:16px}
-.evidence-box h3{font-size:15.5px;margin:0 0 6px}
-.evidence-box p{margin:0 0 8px;font-size:14px;color:var(--sub)}
-.evidence-box ul{margin:0;padding-left:1.25em;font-size:13.5px;color:var(--sub)}
-.evidence-box li{margin:0 0 4px}
-footer{max-width:880px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:var(--sub)}
-@media(max-width:560px){.hero{padding:28px 18px}.card{padding:18px}.site-header .in{padding:12px 16px}.site-header nav a,.site-header nav .lang-switch{margin-left:10px}.cta-top{padding:14px;text-align:center;justify-content:center}.cta-top p{flex-basis:100%}.cta-top .btn{width:100%;text-align:center;white-space:normal}}
-`;
+// 모양은 site.css에 있다. 유형 로고 도형은 index.html의 oc-m00/01/10/11과 같은 것을 쓴다.
+const SHAPE_PATHS = ['00', '01', '10', '11'].map((k) => {
+  const m = indexSrc.match(new RegExp('<path id="oc-m' + k + '" d="([^"]+)"'));
+  if (!m) throw new Error('index.html에서 로고 도형 oc-m' + k + '를 찾지 못했습니다.');
+  return `<path id="oc-m${k}" d="${m[1]}"/>`;
+}).join('');
+const SHAPE_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${SHAPE_PATHS}</defs></svg>`;
+const SHAPE_COLORS = ['#0B2A5B', '#1F4FE0', '#FF5A3A', '#5CC6E6', '#EDF6F3'];
+const TYPE_GROUNDS = [['#F6C9B8', '#0B2A5B'], ['#BFE7F0', '#0B2A5B'], ['#B9C6FA', '#0B2A5B'], ['#FFB49E', '#0B2A5B'], ['#0B2A5B', '#EDF6F3']];
+function shapeSVG(code, mono) {
+  const uses = [0, 1, 2, 3, 4].map((i) => `<use href="#oc-m${code[i]}${code[(i + 1) % 5]}" transform="rotate(${72 * i})"${mono ? (code[i] === '1' ? '' : ' opacity=".38"') : ` fill="${SHAPE_COLORS[i]}"`}/>`).join('');
+  return `<svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true">${uses}</svg>`;
+}
 
 function latinName(s) {
   const cleaned = String(s || '').replace(/[\uac00-\ud7a3]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -523,6 +477,7 @@ function pageFor(code, lang) {
   const nameEs = (ES_NAME && ES_NAME[code]) || nameEn;
   const name = isEs ? nameEs : isEn ? nameEn : nameKo;
   const emoji = EMOJI[code] || '✨';
+  const ground = TYPE_GROUNDS[parseInt(code, 2) % 5];
   const pair = AI_REC[code] || 'ChatGPT';
   const on = digitsOf(code);
   const masterEn = EN.master[code] || [nameEn, ''];
@@ -589,10 +544,10 @@ function pageFor(code, lang) {
       : `${stripEnd(m.summary)}. 무료 25문항, 약 3분이면 내 유형과 어울리는 AI를 알 수 있어요.`;
   // Facebook/Twitter preview (keep <title> SEO-oriented; og:title is written for the share card)
   const ogTitle = isEs
-    ? `${emoji} Soy «${nameEs}» | Mi resultado OCEAN AI Navigator`
+    ? `Soy «${nameEs}» | Mi resultado OCEAN AI Navigator`
     : isEn
-      ? `${emoji} I'm ${nameEn} | My OCEAN AI Navigator result`
-      : `${emoji} 나는 ‘${nameKo}’ 유형이에요 | OCEAN AI Navigator`;
+      ? `I'm ${nameEn} | My OCEAN AI Navigator result`
+      : `나는 ‘${nameKo}’ 유형이에요 | OCEAN AI Navigator`;
   const ogDesc = isEs
     ? `${stripEnd(lead)}. Haz el test gratuito (25 preguntas, unos 3 minutos) y descubre tu tipo y la IA que mejor te va.`
     : isEn
@@ -616,11 +571,11 @@ function pageFor(code, lang) {
   const loWord = isEs ? 'Baja' : isEn ? 'Low' : '낮음';
 
   const pills = dimMeta.map((d, i) =>
-    `<span class="pill${on[i] ? '' : ' off'}" style="background:${DIM_BG[d.key]};color:${DIM_COLOR[d.key]}">${d.key} ${on[i] ? hiWord : loWord}</span>`
+    `<span class="pill${on[i] ? '' : ' off'}">${esc(d.label)} ${on[i] ? hiWord : loWord}</span>`
   ).join('');
 
   const dimRows = dimMeta.map((d, i) => `
-      <div class="dim"><div class="ic">${d.icon}</div><div><b style="color:${DIM_COLOR[d.key]}">${esc(d.label)}</b><span class="st" style="background:${DIM_BG[d.key]};color:${DIM_COLOR[d.key]}">${on[i] ? hiWord : loWord}</span><p>${esc(on[i] ? d.highInsight : d.lowInsight)}</p></div></div>`
+      <div class="dim"><div><b style="color:${DIM_COLOR[d.key]}">${esc(d.label)}</b><span class="st" style="background:${DIM_BG[d.key]};color:${DIM_COLOR[d.key]}">${on[i] ? hiWord : loWord}</span><p>${esc(on[i] ? d.highInsight : d.lowInsight)}</p></div></div>`
   ).join('');
 
   const structureLine = isEs
@@ -639,7 +594,7 @@ function pageFor(code, lang) {
   const specLabel = isEs ? 'IA especializada' : isEn ? 'Specialist' : '전문 AI';
   const jobCards = jobs.map((j) => `
       <article class="card job">
-        <h3>${j.icon} ${esc(j.label)}</h3>
+        <h3>${esc(j.label)}</h3>
         ${j.title ? `<div class="ttl">“${esc(j.title)}”</div>` : ''}
         <p>${esc(j.insight)}</p>
         <p class="ai"><strong>${mainLabel}</strong> ${esc(j.main.name)}${j.main.blurb ? ` — ${esc(j.main.blurb)}` : ''}</p>
@@ -658,14 +613,14 @@ function pageFor(code, lang) {
       : isEn
         ? `${esc(dimMeta[dimIndex].label)} only ${st}`
         : `${esc(dimMeta[dimIndex].label)} 만 ${st}`;
-    return `<li><a href="${typePath(c, lang)}">${EMOJI[c] || ''} ${esc(nearName)}</a><span>${dimBit} · ${esc(nearSum)}</span></li>`;
+    return `<li><a href="${typePath(c, lang)}">${shapeSVG(c, true)}<b>${esc(nearName)}</b></a><span>${dimBit} · ${esc(nearSum)}</span></li>`;
   }).join('');
 
   const all = CODES.map((c) => {
     const label = isEs ? (ES_NAME[c] || EN_NAME[c] || c) : isEn ? (EN_NAME[c] || c) : masterByCode[c].name;
     return c === code
-      ? `<li><span class="cur" aria-current="page">${EMOJI[c] || ''} ${esc(label)}</span></li>`
-      : `<li><a href="${typePath(c, lang)}">${EMOJI[c] || ''} ${esc(label)}</a></li>`;
+      ? `<li><span class="cur" aria-current="page">${shapeSVG(c, true)}${esc(label)}</span></li>`
+      : `<li><a href="${typePath(c, lang)}">${shapeSVG(c, true)}${esc(label)}</a></li>`;
   }).join('');
 
   const crumbHome = isEs ? 'Inicio' : isEn ? 'Home' : '홈';
@@ -907,21 +862,26 @@ ${ogAlts}
 <script src="/i18n_router.js"></script>
 <script src="/cta_track.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>${faqLdTag}
-<style>${CSS}</style>
+<link rel="stylesheet" href="/site.css">
+<script src="/mark.js" defer></script>
+<script src="/shape.js" defer></script>
 </head>
-<body>
-<header class="site-header"><div class="in"><a class="logo" href="${logoHref}">OCEAN AI Navigator</a><nav><a href="${logoHref}">${navHome}</a><a href="${blogHref}">${blogLabel}</a><a href="${hrefHeader}">${navStart}</a>${langSwitch}</nav></div></header>
+<body class="p-type" style="--hg:${ground[0]};--hi:${ground[1]}">
+${SHAPE_DEFS}
+<header class="site-header"><div class="in"><a class="logo" href="${logoHref}"><img src="/logo.svg" alt="OCEAN AI Navigator" width="184" height="40"></a><nav><a href="${logoHref}">${navHome}</a><a href="${blogHref}">${blogLabel}</a><a href="${hrefHeader}">${navStart}</a>${langSwitch}</nav></div></header>
 <main>
   <nav class="crumbs" aria-label="breadcrumb"><a href="${logoHref}">${crumbHome}</a> › ${crumbTypes} › ${esc(name)}</nav>
 
   <div class="hero">
-    <div class="emoji" aria-hidden="true">${emoji}</div>
+    <div class="shape" data-shape="${code}" data-ground="${ground[0]}" aria-hidden="true">${shapeSVG(code)}</div>
+    <div class="ht">
     <p class="eyebrow">OCEAN ${code} · ${esc(isEs ? nameEn : isEn ? nameKo : nameEn)}</p>
     <h1>${esc(name)}</h1>
     <p class="lead">${esc(lead)}</p>
     <p class="updated-meta">${updatedLabel}: <time datetime="${typeUpdated}">${typeUpdated}</time></p>
     <div class="pills">${pills}</div>
     <a class="btn" href="${hrefHero}">${heroBtn}</a>
+    </div>
   </div>
 
   <div class="cta-slot">
@@ -1510,31 +1470,10 @@ ${hreflangTags(SITE + '/blog/', SITE + '/en/blog/')}
       inLanguage: 'en',
     })),
   })}</script>
-<style>
-:root{--bg:#F7F8FC;--card:#fff;--line:#E9ECF3;--text:#1A1B2E;--sub:#6C757D;--brand:#4C6EF5;--brand2:#3451D1;--shadow:0 1px 4px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.04)}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans KR',-apple-system,'Segoe UI',sans-serif;line-height:1.75}
-a{color:var(--brand2)}
-.site-header{background:#fff;border-bottom:1px solid var(--line)}
-.site-header .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
-.logo{font-weight:900;font-size:20px;letter-spacing:-.5px;color:var(--brand);text-decoration:none}
-.site-header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end}.site-header nav a{margin-left:18px;font-size:14px;font-weight:600;color:var(--sub);text-decoration:none}
-.lang-switch{display:inline-block;margin-left:16px;font-size:12px;font-weight:800;color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-main{max-width:760px;margin:0 auto;padding:20px 20px 64px}
-.crumbs{font-size:13px;color:var(--sub);margin:4px 0 20px}.crumbs a{color:var(--sub)}
-.hero{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 28px;box-shadow:var(--shadow)}
-.eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--brand)}
-h1{margin:0 0 12px;font-size:clamp(26px,5vw,36px);line-height:1.3;letter-spacing:-.5px}
-.meta{margin:0;font-size:13px;color:var(--sub)}
-.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:14px 30px;border-radius:14px;box-shadow:0 6px 20px rgba(76,110,245,.3)}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)}
-.cta{margin-top:44px;background:linear-gradient(135deg,#EEF1FF,#F3F0FF);border:1px solid var(--line);border-radius:22px;padding:30px 24px;text-align:center}
-.cta p{margin:0 0 16px;color:var(--sub)}
-footer{max-width:760px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:var(--sub)}
-</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<header class="site-header"><div class="in"><a class="logo" href="/en/">OCEAN AI Navigator</a><nav><a href="/en/blog/">Blog</a><a href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=en-blog-index&amp;utm_content=header">Start the test</a><a class="lang-switch" href="/blog/" hreflang="ko" lang="ko">KO</a></nav></div></header>
+<header class="site-header"><div class="in"><a class="logo" href="/en/"><img src="/logo.svg" alt="OCEAN AI Navigator" width="184" height="40"></a><nav><a href="/en/blog/">Blog</a><a href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=en-blog-index&amp;utm_content=header">Start the test</a><a class="lang-switch" href="/blog/" hreflang="ko" lang="ko">KO</a></nav></div></header>
 <main>
   <nav class="crumbs" aria-label="breadcrumb"><a href="/en/">Home</a> › Blog</nav>
   <header class="hero">
@@ -1596,6 +1535,8 @@ function buildPrivacy() {
       '<p><a href="' + homes[lang] + '">← thepersonalityai.com</a></p>');
     return out;
   }
+  html = applySiteLook(html);
+  if (!html.includes('class="logo"')) html = html.replace(/(<body class="[^"]*">\n)/, '$1<a class="logo" href="/"><img src="/logo.svg" alt="OCEAN AI Navigator" width="184" height="40"></a>\n');
   writeFile('privacy/index.html', variant('ko'));
   writeFile('en/privacy/index.html', variant('en'));
   writeFile('es/privacy/index.html', variant('es'));
@@ -1613,6 +1554,7 @@ buildEnHome();
 buildEsHome();
 buildEnBlogIndex();
 buildPrivacy();
+writeFile('404.html', applySiteLook(read('404.html')));
 patchBlogPages();
 buildSitemap();
 const sitemapCount = 3 + CODES.length * 3 + BLOG_URLS.length + 3;

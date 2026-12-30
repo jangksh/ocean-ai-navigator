@@ -46,6 +46,7 @@
   const flat = () => root.classList.add('oc-nogl');
   function start() {
     const cv = $('oc-sea'); let mk = null; const phone = innerWidth <= 820;
+    const net = navigator.connection; if (net && net.saveData) return flat();   // 데이터 절약 모드는 평면 로고
     try { mk = window.OceanMark && window.OceanMark.create(cv, { small: phone }); } catch (e) {}
     if (!mk) return flat();
     const S = mk.st, slots = [...land.querySelectorAll('[data-slot]')], lin = h => [1,3,5].map(i => (parseInt(h.substr(i,2),16)/255) ** 2.2);
@@ -53,7 +54,8 @@
     addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth - .5; ptr.y = e.clientY / innerHeight - .5; if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; spin.vy = dx * .009; spin.vx = dy * .006; spin.x += spin.vx; spin.y += spin.vy; drag = { x: e.clientX, y: e.clientY }; } });
     slots.forEach(s => s.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; }));
     ['pointerup','pointercancel'].forEach(n => addEventListener(n, () => drag = null));
-    const size = () => { const d = Math.min(devicePixelRatio || 1, phone ? 1.75 : 2); cv.width = innerWidth * d; cv.height = innerHeight * d; }; size(); addEventListener('resize', size);
+    let ratio = phone ? 1.75 : 2, slow = 0;   // 느린 기기에서는 해상도를 낮춘다
+    const size = () => { const d = Math.min(devicePixelRatio || 1, ratio); cv.width = innerWidth * d; cv.height = innerHeight * d; }; size(); addEventListener('resize', size);
 
     const off = [...Array(5)].map((_, i) => { const a = (90 - 72*i) * Math.PI/180; return still.matches ? [0,0,0,0] : [Math.cos(a)*3.4, Math.sin(a)*3.4, 1.5 + i*.5, -2.6]; });
     const vel = off.map(() => [0,0,0,0]), lvv = [0,0,0,0,0]; S.lv = still.matches ? [1,1,1,1,1] : [.3,.3,.3,.3,.3];
@@ -74,7 +76,8 @@
     function frame(now) {
       if (!active() || document.hidden) { live = false; return; }
       requestAnimationFrame(frame);
-      const dt = Math.min(.04, (now - last) / 1000); last = now; const T = (now - t0) / 1000, w = where(), H = innerHeight, quiet = still.matches;
+      const raw = now - last, dt = Math.min(.04, raw / 1000); if (raw > 45 && raw < 500) { if (++slow > 24 && ratio > .8) { ratio = ratio > 1 ? 1 : .75; slow = 0; size(); } } else if (slow) slow--;
+      last = now; const T = (now - t0) / 1000, w = where(), H = innerHeight, quiet = still.matches;
       if (w.cy + w.s < 0 || w.cy - w.s > H) { if (S.alpha) { S.alpha = 0; mk.draw(); } return; } S.alpha = 1;
       const at = w.p > .5 ? w.to : w.from, inT = at === 'traits', ease = 1 - Math.exp(-dt * 6);
       S.x = (w.cx - innerWidth/2) / (H/2); S.y = -(w.cy - H/2) / (H/2); S.scale = w.s / H / (inT ? 1.95 : at === 'pick' ? 2 : 1.78);
