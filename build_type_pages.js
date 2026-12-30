@@ -1228,13 +1228,14 @@ function typeLinksBlock(lang) {
   const isEn = lang === 'en';
   const isEs = lang === 'es';
   const nameOf = (c) => isEs ? (ES_NAME[c] || EN_NAME[c] || c) : isEn ? (EN_NAME[c] || c) : masterByCode[c].name;
+  const sumOf = (c) => isEs ? ES.master[c].summary : isEn ? EN.master[c][0] : masterByCode[c].summary;
   const hrefLang = lang;
   const items = CODES.map((c) =>
-    `      <li><a href="${typePath(c, hrefLang)}" data-code="${c}">${EMOJI[c] || ''} ${esc(nameOf(c))}</a></li>`).join('\n');
-  const label = isEs ? 'Los 32 tipos OCEAN' : isEn ? 'All 32 OCEAN types' : 'OCEAN 32가지 유형 전체 보기';
+    `      <li><a href="${typePath(c, hrefLang)}" data-code="${c}" data-s="${esc(sumOf(c))}"><span class="tl-name">${esc(nameOf(c))}</span></a></li>`).join('\n');
+  const label = isEs ? '32 tipos OCEAN, 32 formas' : isEn ? '32 OCEAN types, 32 shapes' : 'OCEAN 32가지 유형, 32가지 모양';
   const title = label;
   return `${NAV_START}
-    <nav class="type-links-section" aria-label="${label}" lang="${isEs ? 'es' : isEn ? 'en' : 'ko'}">
+    <nav class="type-links-section" aria-label="${label}" lang="${isEs ? 'es' : isEn ? 'en' : 'ko'}" data-g="#0B2A5B" data-i="#EDF6F3">
       <h2 class="tl-title">${title}</h2>
       <ul class="tl-grid">
 ${items}
@@ -1362,10 +1363,7 @@ ${HREFLANG_END}`;
     'onclick="toggleLangMenu(event)">KO</button>',
     'onclick="toggleLangMenu(event)">EN</button>'
   );
-  html = html.replace(
-    '<a href="/blog/" style="color:var(--text-secondary)">블로그 · Blog</a>',
-    '<a href="/en/blog/" style="color:var(--text-secondary)">Blog</a>'
-  );
+  html = html.replace(/data-oc-blog href="\/blog\/"/g, 'data-oc-blog href="/en/blog/"');
   html = html.replace(
     'href="/?start=1&amp;lang=ko&amp;src=home_compare"',
     'href="/en/?start=1&amp;lang=en&amp;src=home_compare"'
@@ -1423,10 +1421,7 @@ function buildEsHome() {
     'onclick="toggleLangMenu(event)">KO</button>',
     'onclick="toggleLangMenu(event)">ES</button>'
   );
-  html = html.replace(
-    '<a href="/blog/" style="color:var(--text-secondary)">블로그 · Blog</a>',
-    '<a href="/en/blog/" style="color:var(--text-secondary)">Blog</a>'
-  );
+  html = html.replace(/data-oc-blog href="\/blog\/"/g, 'data-oc-blog href="/en/blog/"');
   html = html.replace(
     'href="/?start=1&amp;lang=ko&amp;src=home_compare"',
     'href="/es/?start=1&amp;lang=es&amp;src=home_compare"'
