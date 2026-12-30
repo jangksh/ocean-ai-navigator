@@ -238,3 +238,8 @@ html[lang=es] .oc h1{font-size:clamp(33px,3.7vw,54px)}
 }
 @media(max-width:820px) and (max-height:740px){.oc .oc-hero [data-slot]{height:18svh}}
 @media(max-width:820px){.oc .hero-compare-link{white-space:nowrap}}
+/* 로고·메뉴·본문이 같은 왼쪽/오른쪽 줄에 맞도록 */
+:root{--gut:max(32px,50% - 688px)}
+.oc .oc-w{width:auto;margin-inline:var(--gut)}.oc .oc-top .oc-w{margin:0 var(--gut)}
+.lang-switcher{right:max(32px,50% - 688px)}
+@media(max-width:820px){.oc .oc-w,.oc .oc-top .oc-w{margin-inline:20px}.lang-switcher{right:16px}}

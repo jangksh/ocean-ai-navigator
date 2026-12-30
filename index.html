@@ -101,6 +101,7 @@
 <script src="/home.js" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   /* ── Google Fonts ── */
@@ -2497,13 +2498,16 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
      SCREEN 5: ABOUT / SCIENCE
 ══════════════════════════════════════ -->
 <div id="screen-about" class="screen">
-  <header class="ap-top"><button type="button" class="oc-logo" onclick="goHome()" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></button></header>
+  <header class="ap-top ap-menu"><button type="button" class="oc-logo" onclick="goHome()" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></button><nav class="oc-nav"><button type="button" aria-current="page" onclick="showScreen('about')" data-i18n="nav_about">OCEAN이란?</button><button type="button" onclick="showScreen('personas')" data-i18n="nav_personas">페르소나 유형</button><button type="button" onclick="showScreen('tools')" data-i18n="nav_tools">AI 도구 소개</button><a data-oc-blog href="/blog/" data-i18n="nav_blog">블로그</a></nav><button type="button" class="ap-go" data-cta-position="about_header" onclick="startQuiz()" data-i18n="oc_start">테스트 시작</button></header>
   <div class="about-hero">
-    <div class="container">
-      <button class="btn-back" onclick="showScreen('landing')" style="margin-bottom:24px;" data-i18n="about_back">&larr; 테스트로 돌아가기</button>
+    <div class="container pg-hero">
+      <div class="pg-text">
       <div class="about-hero-label" data-i18n="about_hero_label">심리학 기반 신뢰 지표</div>
       <h2 data-i18n="about_h2">Big 5 OCEAN이란<br>무엇인가?</h2>
       <p data-i18n="about_sub">수십 년간 50개국 이상에서 검증된 성격 과학. 왜 이 테스트를 신뢰할 수 있는지, 각 차원이 무엇을 의미하는지 명확하게 설명합니다.</p>
+      <button type="button" class="pg-go" data-cta-position="about_hero" onclick="startQuiz()" data-i18n="hero_cta1">무료 테스트 시작</button>
+      </div>
+      <div class="pg-shape" data-code="11111" data-ground="#BFE7F0" aria-hidden="true"></div>
 
       <div class="trust-grid">
         <div class="trust-badge">
@@ -2990,13 +2994,16 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
      SCREEN 6: PERSONAS
 ══════════════════════════════════════ -->
 <div id="screen-personas" class="screen">
-  <header class="ap-top"><button type="button" class="oc-logo" onclick="goHome()" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></button></header>
+  <header class="ap-top ap-menu"><button type="button" class="oc-logo" onclick="goHome()" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></button><nav class="oc-nav"><button type="button" onclick="showScreen('about')" data-i18n="nav_about">OCEAN이란?</button><button type="button" aria-current="page" onclick="showScreen('personas')" data-i18n="nav_personas">페르소나 유형</button><button type="button" onclick="showScreen('tools')" data-i18n="nav_tools">AI 도구 소개</button><a data-oc-blog href="/blog/" data-i18n="nav_blog">블로그</a></nav><button type="button" class="ap-go" data-cta-position="personas_header" onclick="startQuiz()" data-i18n="oc_start">테스트 시작</button></header>
   <div class="info-screen-hero" style="background:radial-gradient(ellipse at 50% 0%,rgba(11,42,91,0.07) 0%,transparent 70%)">
-    <div class="container">
-      <button class="btn-back" onclick="showScreen('landing')" style="margin-bottom:24px;" data-i18n="personas_back">&larr; 처음으로</button>
+    <div class="container pg-hero">
+      <div class="pg-text">
       <div class="about-hero-label" data-i18n="personas_label">32가지 OCEAN 유형</div>
       <h2 data-i18n="personas_h2">나는 어떤 유형일까?</h2>
       <p data-i18n="personas_sub">OCEAN 5가지 차원의 조합으로 2⁵ = 32가지 고유한 성향 유형이 탄생합니다. 나는 어떤 유형인지 지금 바로 확인해보세요.</p>
+      <button type="button" class="pg-go" data-cta-position="personas_hero" onclick="startQuiz()" data-i18n="hero_cta1">무료 테스트 시작</button>
+      </div>
+      <div class="pg-shape" data-code="11010" data-ground="#F6C9B8" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -3067,10 +3074,10 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
      SCREEN 7: AI TOOLS
 ══════════════════════════════════════ -->
 <div id="screen-tools" class="screen">
-  <header class="ap-top"><button type="button" class="oc-logo" onclick="goHome()" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></button></header>
+  <header class="ap-top ap-menu"><button type="button" class="oc-logo" onclick="goHome()" aria-label="OCEAN AI"><svg viewBox="0 0 1103 240" aria-hidden="true"><use href="#oc-lock"/></svg></button><nav class="oc-nav"><button type="button" onclick="showScreen('about')" data-i18n="nav_about">OCEAN이란?</button><button type="button" onclick="showScreen('personas')" data-i18n="nav_personas">페르소나 유형</button><button type="button" aria-current="page" onclick="showScreen('tools')" data-i18n="nav_tools">AI 도구 소개</button><a data-oc-blog href="/blog/" data-i18n="nav_blog">블로그</a></nav><button type="button" class="ap-go" data-cta-position="tools_header" onclick="startQuiz()" data-i18n="oc_start">테스트 시작</button></header>
   <div class="info-screen-hero" style="background:radial-gradient(ellipse at 50% 0%,rgba(14,115,145,0.07) 0%,transparent 70%)">
-    <div class="container">
-      <button class="btn-back" onclick="showScreen('landing')" style="margin-bottom:24px;" data-i18n="tools_back">&larr; 처음으로</button>
+    <div class="container pg-hero">
+      <div class="pg-text">
       <div class="about-hero-label" data-i18n="tools_label">AI 도구 카탈로그</div>
       <h2 data-i18n="tools_h2">당신에게 맞는 AI,<br>미리 만나보세요</h2>
       <p data-i18n="tools_sub">성향 테스트 결과에 따라 추천되는 AI 도구들을 카테고리별로 소개합니다. 테스트 후 당신에게 가장 잘 맞는 조합을 처방받으세요.</p>
@@ -3080,6 +3087,9 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         <div class="ai-db-stat">15 <span data-i18n="tools_db_cats">개 직업군</span></div>
         <div class="ai-db-stat"><span data-i18n="tools_db_each">직업군별 전문 도구 큐레이션</span></div>
       </div>
+      <button type="button" class="pg-go" data-cta-position="tools_hero" onclick="startQuiz()" data-i18n="hero_cta1">무료 테스트 시작</button>
+      </div>
+      <div class="pg-shape" data-code="10101" data-ground="#B9C6FA" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -4836,6 +4846,14 @@ function selectJob(id) {
   document.getElementById('btnStart').disabled = false;
 }
 
+// 소개·유형·도구 화면 머리의 3D 고리. 모양은 data-code(유형 코드), 배경은 data-ground
+function mountPageShape(id) {
+  const el = document.querySelector('#screen-' + id + ' .pg-shape');
+  if (!el) return;
+  if (!el.firstChild) el.innerHTML = shapeSVG(el.dataset.code);
+  if (!window.oceanShape) { if (document.readyState !== 'complete') addEventListener('load', () => { if (window.oceanShape && el.offsetWidth) mountPageShape(id); }, { once: true }); return; }
+  oceanShape(el, { lv: el.dataset.code.split('').map(Number), ground: el.dataset.ground });
+}
 function showScreen(id) {
   document.body.dataset.screen = id;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -4867,6 +4885,7 @@ function showScreen(id) {
   }
   if (id === 'jobs' || id === 'quiz' || id === 'loading' || id === 'results') prefetchResultData();
   if (id === 'results') mountResultShape();
+  mountPageShape(id);
   if (typeof updateHeroStickyCta === 'function') updateHeroStickyCta();
 }
 
@@ -7129,6 +7148,9 @@ function renderHeroSample() {
   updateFriendBanners();
   maybeShowLangHint();
   if (await restoreLangSwitchState()) { hideLangHint(); return; }
+  // 블로그·유형 페이지의 메뉴는 /?view=about | personas | tools 로 들어온다
+  const view = (location.search.match(/[?&]view=(about|personas|tools)(&|$)/) || [])[1];
+  if (view) { hideLangHint(); showScreen(view); return; }
   if (await restoreStoredResult()) { hideLangHint(); return; }
   // 유형 페이지의 '테스트 시작' 버튼이 /?start=1, /en/?start=1 또는 /es/?start=1 로 들어오면 바로 1번 문항을 연다.
   // 화면은 바로 열되, test_start는 퀴즈에서의 첫 실제 입력 때만 보낸다 (미리보기·무관심 방문 제외).
