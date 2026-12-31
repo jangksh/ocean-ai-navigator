@@ -3110,6 +3110,7 @@ function ensureResultData(jobId, lang) {
       if (lang === 'es' && fallback) jobs.push(loadScript(fallback));
     }
   }
+  jobs.push(loadScript('/job_ai.js'));
   if (!window.SUBSCRIBE_CONFIG || !window.SUBSCRIBE_CONFIG.endpoint) {
     jobs.push(loadScript('/subscribe_config.js'));
   }
@@ -5145,7 +5146,6 @@ function calculateResults() {
   });
 
   resetTopJobsView();
-  window._resultJobPickerOpen = false;
   const dataReady = ensureResultData(selectedJob, window.LANG);
   setTimeout(() => {
     const scores = computeScores();
@@ -5192,117 +5192,6 @@ function computeScores() {
 
   return scores;
 }
-
-// ═══════════════════════════════════════════════════════
-//  JOB AI TOOLS — top tools per job group (from Excel)
-// ═══════════════════════════════════════════════════════
-const JOB_AI_TOOLS = {
-  1:  [
-    { name:'NotebookLM', use:'교재·노트를 AI 팟캐스트·요약·플래시카드로 변환' },
-    { name:'ChatGPT', use:'맞춤 학습 계획 생성 및 문제 풀이 과외' },
-    { name:'Quizlet AI', use:'AI 플래시카드·테스트 자동 생성' },
-    { name:'Notion AI', use:'학습 노트 정리 + 습관 트래커 자동화' },
-    { name:'Gemini', use:'Google Docs 연동, 실시간 학습 플랜·개념 설명' },
-  ],
-  2:  [
-    { name:'Perplexity AI', use:'논문·자료 빠른 리서치 + 출처 제공' },
-    { name:'NotebookLM', use:'논문·자료를 프로젝트로 변환해 브레인스토밍' },
-    { name:'Claude', use:'긴 논문·코드 분석, 자소서·면접 질문 연습' },
-    { name:'Elicit', use:'수백만 논문 분석해 근거 찾는 AI 연구 조수' },
-    { name:'BigInterview AI', use:'AI 모의면접 + 실시간 피드백' },
-  ],
-  3:  [
-    { name:'MagicSchool.ai', use:'교사 전용 80+ AI 도구 — 수업계획·퀴즈·피드백 자동화' },
-    { name:'Gamma.app', use:'강의 자료·프레젠테이션 초고속 제작' },
-    { name:'Canva Magic Studio', use:'시각 자료·인포그래픽 대량 생산' },
-    { name:'ChatGPT', use:'수업 계획·학부모 소통문 자동 작성' },
-    { name:'Curipod', use:'프롬프트 하나로 인터랙티브 수업 슬라이드 자동 생성' },
-  ],
-  4:  [
-    { name:'Power BI', use:'월 마감·예산 대비 실적을 대시보드로 시각화' },
-    { name:'Claude Enterprise', use:'대용량 재무 문서 분석·보안 환경' },
-    { name:'MindBridge', use:'이상거래·감사 리스크 AI 자동 탐지' },
-    { name:'DataSnipper', use:'감사 증빙 자료 자동 추출·교차 검증' },
-    { name:'BlackLine', use:'재무 마감·조정 자동화 및 검증' },
-  ],
-  5:  [
-    { name:'Zapier', use:'노코드 워크플로우 자동화, 시스템 간 연동' },
-    { name:'Notion AI', use:'조직 문서·프로젝트·인사 관리 통합' },
-    { name:'Microsoft 365 Copilot', use:'Outlook·Teams·Excel 업무 자동화' },
-    { name:'Lattice', use:'성과관리·피드백 자동화 플랫폼' },
-    { name:'ClickUp AI', use:'업무 일지 작성 및 프로젝트 일정 최적화' },
-  ],
-  6:  [
-    { name:'Cursor', use:'AI 전용 코드 에디터 — 전체 구조 파악·리팩토링' },
-    { name:'GitHub Copilot', use:'실시간 코드 자동 완성 및 로직 제안' },
-    { name:'Claude Code', use:'대규모 코드베이스 분석·리팩토링' },
-    { name:'Perplexity', use:'데이터 분석·인사이트, 기술 문서 검색' },
-    { name:'Devin', use:'AI 소프트웨어 엔지니어 에이전트 — 자동 구현' },
-  ],
-  7:  [
-    { name:'Siemens Industrial Copilot', use:'제조 현장 AI 어시스턴트' },
-    { name:'Autodesk AI (Fusion 360)', use:'설계·시뮬레이션 자동화' },
-    { name:'Tulip', use:'스마트 제조 워크플로우·디지털 작업 지시서' },
-    { name:'Sight Machine', use:'생산 데이터 실시간 분석·예측 유지보수' },
-    { name:'Claude', use:'복잡한 엔지니어링 문서·스펙 분석' },
-  ],
-  8:  [
-    { name:'Blue Yonder', use:'AI 공급망·경로 최적화' },
-    { name:'Project44', use:'실시간 화물 추적·ETA 예측' },
-    { name:'Oracle SCM AI', use:'재고 예측·물류 계획 자동화' },
-    { name:'SAP IBP', use:'AI 수요 예측 및 통합 사업 계획' },
-    { name:'Claude', use:'계약·운송 서류 분석' },
-  ],
-  9:  [
-    { name:'Salesforce Einstein', use:'AI 영업 예측·리드 스코어링' },
-    { name:'Gong.io', use:'영업 통화 분석·베스트 프랙티스 도출' },
-    { name:'HubSpot AI', use:'이메일·CRM 자동화' },
-    { name:'Claude', use:'고객별 맞춤 제안서·설득 논리 생성' },
-    { name:'Otter.ai', use:'미팅 요약·액션 아이템 자동 추출' },
-  ],
-  10: [
-    { name:'Claude', use:'고품질 카피·콘텐츠 전략·브랜드 스토리' },
-    { name:'Jasper', use:'브랜드 톤앤매너 기반 마케팅 카피 대량 생산' },
-    { name:'Canva Magic Studio', use:'광고 비주얼·배너 자동 생성' },
-    { name:'Midjourney', use:'크리에이티브 이미지·광고 소재 생성' },
-    { name:'Surfer SEO', use:'AI 기반 검색 엔진 최적화 콘텐츠 기획' },
-  ],
-  11: [
-    { name:'Midjourney', use:'텍스트로 최고 수준 이미지·아트 생성' },
-    { name:'Adobe Firefly', use:'Photoshop·Illustrator 내 AI 생성·편집' },
-    { name:'Canva Magic Studio', use:'빠른 디자인·영상 편집 자동화' },
-    { name:'Figma AI', use:'UI/UX 자동 레이아웃·컴포넌트 생성' },
-    { name:'Runway ML', use:'텍스트-to-비디오 생성·영상 편집' },
-  ],
-  12: [
-    { name:'OpenEvidence', use:'의학 지식·진단 지원 AI' },
-    { name:'Claude', use:'케이스 스터디·치료 계획 검토' },
-    { name:'Sully.ai', use:'임상 문서 자동 작성' },
-    { name:'Whoop AI', use:'신체 데이터·회복·수면 분석' },
-    { name:'Perplexity', use:'최신 의학 논문·가이드라인 검색' },
-  ],
-  13: [
-    { name:'Microsoft Copilot for Government', use:'공공 문서·보고서 자동화' },
-    { name:'Claude', use:'규정·법령 분석 및 정책 검토' },
-    { name:'ChatGPT Enterprise', use:'보안 환경에서 행정 업무 지원' },
-    { name:'Notion AI', use:'공공 데이터베이스·케이스 관리' },
-    { name:'Gamma', use:'정책 브리핑·보고 자료 제작' },
-  ],
-  14: [
-    { name:'Claude', use:'전략 기획·콘텐츠·이메일 원스톱 처리' },
-    { name:'ChatGPT', use:'아이디어→콘텐츠→마케팅 자동화' },
-    { name:'Notion AI', use:'전체 비즈니스 OS — 프로젝트·재무·콘텐츠 통합' },
-    { name:'Canva Magic Studio', use:'썸네일·SNS 콘텐츠 대량 생산' },
-    { name:'Zapier', use:'자동화로 멀티태스킹 — 시간을 버세요' },
-  ],
-  15: [
-    { name:'ChatGPT', use:'가계부·예산 계획·레시피·건강 조언 상담' },
-    { name:'Notion AI', use:'가정 관리 대시보드 — 가계·일정·취미 통합' },
-    { name:'Gemini', use:'Google Calendar 연동 생활 관리 비서' },
-    { name:'Grammarly', use:'가족 소통·편지·일기 작성 교정' },
-    { name:'Canva Magic', use:'가족 사진·초대장·취미 작품 제작' },
-  ],
-};
 
 // OCEAN dimension labels and insights per dimension
 const OCEAN_DIM_META = [
@@ -5958,22 +5847,83 @@ function topJobsReason(entry) {
   const txt = picks.map(phrase).join(' + ');
   return lang === 'ko' ? '내 점수: ' + txt : lang === 'es' ? 'Tus puntajes: ' + txt : 'Your scores: ' + txt;
 }
-function topJobsHTML(scores) {
+// ── 결과: 직업 선택 → 내 직업에 맞는 AI (데이터는 job_ai.js) ──
+function jobSectionHTML(scores) {
   const ranked = rankTopJobs(scores).slice(0, 3);
   window._topJobsRanked = ranked;
-  const rows = ranked.map((r, idx) => {
-    const j = JOBS.find(x => x.id === r.id) || {};
-    return '<li class="tj-item" data-job="' + r.key + '">' +
-      '<span class="tj-rank" aria-hidden="true">' + (idx + 1) + '</span>' +
-      '<span class="tj-body"><b class="tj-name">' + jobLabel(j) + '</b><span class="tj-reason">' + topJobsReason(r) + '</span></span>' +
-      
-      '</li>';
-  }).join('');
-  return '<div class="ra-card top-jobs-section fade-up-d1" id="topJobsBlock" data-top1="' + (ranked[0] ? ranked[0].key : '') + '">' +
-    '<div class="ra-scores-head"><div class="ra-h">' + L('나와 잘 맞는 직업군 TOP 3', 'Top 3 job fields for you', 'Tus 3 áreas profesionales más afines') + '</div></div>' +
-    '<ol class="tj-list">' + rows + '</ol>' +
-    '<p class="tj-note">' + L('내 OCEAN 점수 다섯 개와 직업군별 성향 기준을 비교한 참고용 순위예요. 아래에서 직업군을 고르면 맞춤 가이드를 볼 수 있어요.', 'A guide based on how your five OCEAN scores compare with each job field. Pick a field below to see its guide.', 'Una guía según cómo se comparan tus cinco puntajes OCEAN con cada área. Elige un área abajo para ver su guía.') + '</p>' +
-    '</div>';
+  const top = ranked.map(r => r.id);
+  const btn = (j, reason) => '<button type="button" class="rj-btn' + (reason ? ' is-top' : '') + (j.id === selectedJob ? ' selected' : '') + '" data-job="' + j.id + '" aria-pressed="' + (j.id === selectedJob) + '" onclick="selectResultJob(' + j.id + ')"><b>' + jobLabel(j) + '</b>' + (reason ? '<span>' + reason + '</span>' : '') + '</button>';
+  return '<section class="rj" id="resultJobPicker"><div class="rj-in">' +
+    '<h2>' + L('어떤 일을 하세요?', 'What kind of work do you do?', '¿A qué te dedicas?') + '</h2>' +
+    '<p class="rj-sub">' + L('직업을 누르면 그 일에 맞는 AI와 쓰는 법이 바로 나옵니다.', 'Tap your field to see which AI to use for it, and how.', 'Toca tu área y verás qué IA usar y cómo.') + '</p>' +
+    '<div id="topJobsBlock" data-top1="' + (ranked[0] ? ranked[0].key : '') + '"><h3>' + L('내 점수와 가까운 분야', 'Close to your scores', 'Cercanas a tus puntajes') + '</h3>' +
+    '<div class="rj-grid is-top">' + ranked.map(r => btn(JOBS.find(j => j.id === r.id), topJobsReason(r))).join('') + '</div></div>' +
+    '<h3>' + L('다른 분야', 'All other fields', 'Las demás áreas') + '</h3>' +
+    '<div class="rj-grid">' + JOBS.filter(j => top.indexOf(j.id) < 0).map(j => btn(j)).join('') + '</div>' +
+    jobAIHTML(scores) + '</div></section>';
+}
+// 점수가 50에서 멀리 떨어진 성향부터: ['O+', 'E-', …]
+function strongTraits(scores) {
+  return ['O', 'C', 'E', 'A', 'N'].map(d => ({ d, gap: Math.abs(scores[d] - 50) })).sort((a, b) => b.gap - a.gap).map(x => x.d + (scores[x.d] >= 50 ? '+' : '-'));
+}
+// 성향 문장을 덧붙일 수 있는 대화형 도구만
+const JAI_CHAT = ['ChatGPT', 'Claude', 'Gemini', 'Gemini Notebook', 'Perplexity', 'Microsoft 365 Copilot', 'MagicSchool'];
+function jobAITasks(scores) {
+  const job = window.JOB_AI && JOB_AI.jobs[selectedJob];
+  if (!job) return [];
+  const fit = k => (scores[k[0]] - 50) * (k[1] === '+' ? 1 : -1);
+  return job.tasks.map((x, i) => ({ x, i, f: fit(x.fit) })).sort((a, b) => (b.f - a.f) || (a.i - b.i));
+}
+function jobAIHTML(scores) {
+  const data = window.JOB_AI, job = data && data.jobs[selectedJob];
+  if (!job) return '';
+  const lang = isLoc() ? window.LANG : 'ko';
+  const pack = i18nPack();
+  const dimName = d => { const i = 'OCEAN'.indexOf(d); return isLoc() && pack ? pack.dims[i].label : OCEAN_DIM_META[i].label; };
+  const tasks = jobAITasks(scores), strong = strongTraits(scores);
+  const esc = apgEsc, name = jobLabel(JOBS.find(j => j.id === selectedJob)).replace(/ \/ /g, '\u00a0/ ');
+  const ask = strong.slice(0, 2).map(k => data.style[k].ask[lang]).join(' ');
+  window._jaiPrompts = tasks.map(({ x }) => x[lang][2] + (JAI_CHAT.indexOf(x.tool) >= 0 ? '\n' + ask : ''));
+  const card = ({ x, f }, n) => {
+    const [task, how] = x[lang], d = x.fit[0], hi = x.fit[1] === '+';
+    const why = f > 0 ? L(`${dimName(d)} 점수가 ${hi ? '높은' : '낮은'} 편(${scores[d]}%)이라 ${n ? '잘 맞아요' : '먼저 권해요'}.`,
+      `${n ? 'Fits you' : 'Picked first'} because your ${dimName(d)} is on the ${hi ? 'higher' : 'lower'} side (${scores[d]}%).`,
+      `${n ? 'Va contigo' : 'Va primero'}: tu ${dimName(d)} está en el lado ${hi ? 'alto' : 'bajo'} (${scores[d]}%).`) : '';
+    return `<article class="jai-card${n ? '' : ' is-first'}">
+      <div class="jai-l"><h4>${esc(task)}</h4><a class="jai-tool" href="${data.tools[x.tool]}" target="_blank" rel="noopener noreferrer" onclick="track('ai_tool_open',{tool:'${x.tool}',placement:'job_ai'})">${x.tool} ↗</a>${why ? `<p class="jai-why">${esc(why)}</p>` : ''}</div>
+      <div class="jai-r"><p>${esc(how)}</p><div class="jai-prompt"><pre>${esc(window._jaiPrompts[n])}</pre><button type="button" onclick="jaiCopy(this,${n})">${L('문장 복사', 'Copy prompt', 'Copiar texto')}</button></div></div>
+    </article>`;
+  };
+  const a = tasks[0].x, b = tasks[1].x;
+  const plan = [
+    [L('1주차', 'Week 1', 'Semana 1'), L(`${a.tool}${/(Copilot|Elicit|Quizlet|HubSpot|Fusion|Notebook)$/.test(a.tool) ? '으로' : '로'} “${a.ko[0]}” 하나만 해 보세요. [ ] 칸을 내 일로 채워 세 번 써 봅니다.`, `Use ${a.tool} for one thing: “${a.en[0]}”. Fill in the [ ] with your own work and try it three times.`, `Usa ${a.tool} para una sola cosa: “${a.es[0]}”. Llena los [ ] con tu trabajo y pruébalo tres veces.`)],
+    [L('2주차', 'Week 2', 'Semana 2'), L('답이 마음에 들었던 문장을 메모장에 저장하세요. 답이 아쉬웠다면 예시를 하나 더 넣어 보세요.', 'Save the prompt that gave you the best answer. If answers were weak, add one more example.', 'Guarda el texto que te dio la mejor respuesta. Si fue floja, añade un ejemplo más.')],
+    [L('3주차', 'Week 3', 'Semana 3'), L(`“${b.ko[0]}”에 ${b.tool}를 더해 보세요.`.replace(/([A-Za-z0-9])를 더해/, '$1도 써'), `Add ${b.tool} for “${b.en[0]}”.`, `Suma ${b.tool} para “${b.es[0]}”.`)],
+    [L('4주차', 'Week 4', 'Semana 4'), L('줄어든 시간을 적어 보세요. 시간이 줄지 않은 도구는 그만 쓰고, 줄어든 것만 매일 쓰는 일로 남기세요.', 'Write down the time you saved. Drop what saved nothing and keep the rest as a daily habit.', 'Anota el tiempo que ahorraste. Deja lo que no ayudó y conserva el resto como hábito diario.')]
+  ];
+  return `<div class="jai" id="jobAI" tabindex="-1">
+    <h2>${L(`${esc(name)}에 맞는 AI`, `Your AI for ${esc(name)}`, `Tu IA para ${esc(name)}`)}</h2>
+    <p class="rj-sub">${L('내 성향에 맞는 순서로 정렬했어요. 문장을 복사해 붙여 넣고 [ ] 칸만 채우면 됩니다.', 'Sorted to fit your personality. Copy a prompt, paste it in, and fill in the [ ].', 'Ordenado según tu personalidad. Copia el texto, pégalo y llena los [ ].')}</p>
+    ${tasks.map(card).join('')}
+    <div class="jai-two">
+      <div class="jai-box"><h4>${L('내 성향에 맞게 쓰는 법', 'How to use AI your way', 'Cómo usar la IA a tu manera')}</h4><ul>${strong.slice(0, 3).map(k => `<li><b>${dimName(k[0])} ${scores[k[0]]}%</b>${esc(data.style[k].use[lang])}</li>`).join('')}</ul></div>
+      <div class="jai-box"><h4>${L('앞으로 4주', 'Your next 4 weeks', 'Tus próximas 4 semanas')}</h4><ol>${plan.map(x => `<li><b>${x[0]}</b>${esc(x[1])}</li>`).join('')}</ol></div>
+    </div>
+    <p class="jai-warn">${esc(job.warn[lang])}</p>
+    <p class="jai-note">${L('추천 순서는 OCEAN 점수를 바탕으로 저희가 정한 기준이며, 효과를 측정한 결과는 아닙니다. 도구의 가격과 기능은 바뀔 수 있으니 공식 사이트에서 확인하세요.', 'The order follows our own editorial rules based on your OCEAN scores, not measured results. Prices and features change, so check each official site.', 'El orden sigue nuestros criterios editoriales según tus puntajes OCEAN, no resultados medidos. Precios y funciones cambian: revisa cada sitio oficial.')}</p>
+  </div>`;
+}
+function jaiCopy(btn, n) {
+  const label = L('문장 복사', 'Copy prompt', 'Copiar texto');
+  apgCopyText(window._jaiPrompts[n]).then(() => {
+    btn.textContent = L('복사됨', 'Copied', 'Copiado');
+    clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = label; }, 2000);
+    track('ai_prompt_copy', Object.assign({ prompt_id: 'job_ai_' + n, method: 'copy' }, jobParams()));
+  }).catch(() => showShareToast(L('복사하지 못했어요. 문장을 길게 눌러 복사해 주세요.', 'Copy failed. Select the text and copy it yourself.', 'No se pudo copiar. Selecciona el texto y cópialo.')));
+}
+function scrollToJobs() {
+  const el = document.getElementById(selectedJob ? 'jobAI' : 'resultJobPicker');
+  if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 let _topJobsViewFired = false;
 let _topJobsObserver = null;
@@ -6007,34 +5957,19 @@ function observeTopJobs() {
   _topJobsObserver.observe(el);
 }
 
-// 결과 화면 안의 직업군 선택 ("다른 직업군으로 보기"). 예전 결과 전 직업군 선택 화면을 대신한다.
-function resultJobPickerHTML() {
-  const cur = JOBS.find(x => x.id === selectedJob);
-  const btns = JOBS.map(j =>
-    '<button type="button" class="job-btn-16p' + (j.id === selectedJob ? ' selected' : '') + '" data-job="' + j.id + '" aria-pressed="' + (j.id === selectedJob ? 'true' : 'false') + '" onclick="selectResultJob(' + j.id + ')">' +
-    '<span class="job-icon">' + j.icon + '</span>' + jobLabel(j) + '</button>').join('');
-  const curTxt = cur
-    ? L('지금 보는 직업군: ', 'Showing: ', 'Mostrando: ') + cur.icon + ' ' + jobLabel(cur)
-    : L('직업군을 고르면 그 분야에 맞춘 페르소나 이름, 공감 리포트, 강점과 AI 가이드로 바뀌어요.', 'Pick a field to see its persona title, insight, strengths and AI guide.', 'Elige un área para ver su título de persona, análisis, fortalezas y guía de IA.');
-  return '<details class="ra-fold ra-job-picker fade-up-d3" id="resultJobPicker"' + (window._resultJobPickerOpen ? ' open' : '') + ' ontoggle="window._resultJobPickerOpen = this.open; if(this.open)track(\'detail_open\',{section:\'job_picker\'})">' +
-    '<summary>' + L('다른 직업군으로 보기', 'See another job field', 'Ver otra área profesional') + '</summary>' +
-    '<div><p class="rjp-cur" id="resultJobCurrent">' + curTxt + '</p>' +
-    '<div class="job-grid-16p rjp-grid">' + btns + '</div></div></details>';
-}
 async function selectResultJob(id) {
   id = parseInt(id, 10);
   if (!(id >= 1 && id <= 15)) return;
   selectedJob = id;
   track('job_select', Object.assign({ placement: 'result' }, jobParams()));
-  window._resultJobPickerOpen = true;
   const scores = window._lastScores;
   if (!scores) return;
   const y = window.scrollY;
   try { await ensureResultData(selectedJob, window.LANG); } catch (e) {}
   renderResults(scores, { keepTopJobsView: true });
-  const picker = document.getElementById('resultJobPicker');
-  if (picker) picker.open = true;
   window.scrollTo(0, y);
+  scrollToJobs();
+  document.getElementById('jobAI')?.focus({ preventScroll: true });
 }
 
 function renderResults(scores, opts) {
@@ -6071,16 +6006,14 @@ function renderResults(scores, opts) {
   const v2Key = String(displayJobId).padStart(2, '0') + '_' + code;
   // 템플릿 본문의 예시 점수(%)는 사용자의 실제 점수로 바꿔서 보여준다 (fixTraitPctDeep)
   const v2 = fixTraitPctDeep(locMode ? (locJob && locJob.v2 ? locJob.v2 : null) : (OCEAN_V2_DATA[v2Key] || null), scores, code);
-  const enNoJob = locMode && !locJob;
 
   const insightText = v2
     ? v2.insight_v2
     : (jobPersona ? fixTraitPct(jobPersona.insight, scores, code) : (locMode ? (master.insight || master.summary) : `${job?.icon} ${job?.label} 분야에서 활동하시는 <strong>'${master.name}'</strong> 유형이군요! ${master.summary}`));
 
-  const personaTitle = jobPersona?.title || null;
-  const _rec = (PERSONA_AI_REC[code] || 'ChatGPT').split(' + ');
-  const mainAI = jobPersona?.mainAI || (locMode ? { name: _rec[0], reason: U.generalAI } : { name: 'ChatGPT', reason: '다양한 업무에 활용 가능한 범용 AI 파트너입니다.' });
-  const specialistAIs = jobPersona?.specialistAIs || (enNoJob && _rec[1] ? [{ name: _rec[1], reason: U.companion }] : []);
+  const personaTitle = selectedJob ? (jobPersona?.title || null) : null;
+  const pairAI = (PERSONA_AI_REC[code] || 'ChatGPT').split(' + ')[0];
+  const mainAI = { name: (jobAITasks(scores)[0] || { x: { tool: pairAI } }).x.tool };
 
   const barColors = { O: '#0B2A5B', C: '#1F4FE0', E: '#C7361A', A: '#0E7391', N: '#3F7264' };
   const dimLabels = ['개방성', '성실성', '외향성', '친화성', '정서안정성'];
@@ -6088,7 +6021,6 @@ function renderResults(scores, opts) {
 
   // Dominant dimension for banner color
   const dominantDim = dimKeys.reduce((a, b) => scores[a] >= scores[b] ? a : b);
-  const bannerColor = barColors[dominantDim];
   const heroGround = DIM_GROUND[dominantDim];
 
   const rbCodeItems = dimKeys.map((k, i) => `
@@ -6101,19 +6033,11 @@ function renderResults(scores, opts) {
   // ── 결과지 A안: 첫 화면에 5개 특성 막대(%) ──
   const dimLabel = (dim, i) => locMode ? pack.dims[i].label : dim.label;
   const barLabel = (dim, i) => locMode ? ((pack.dimShort && pack.dimShort[i]) || pack.dims[i].label) : dim.label;
+  // 점수 막대: 로고의 파도 색 + 한 줄 설명
   const traitBars = OCEAN_DIM_META.map((dim, i) => {
-    const isHigh = code[i] === '1';
-    const pct = scores[dim.key];
-    const col = barColors[dim.key];
-    const badge = locMode ? (isHigh ? U.strengthBadge : U.growBadge) : (isHigh ? '강점' : '보완');
-    return `<div class="ra-bar"><span class="ra-bar-l" style="color:${col}">${barLabel(dim, i)}</span><span class="ra-bar-t"><i class="op-dim-bar-fill" style="background:${col}" data-pct="${pct}"></i></span><span class="ra-bar-p" style="color:${col}">${pct}%</span><span class="ra-badge" style="background:${isHigh ? col + '18' : '#E3EEEA'};color:${isHigh ? col : '#888'}">${badge}</span></div>`;
-  }).join('');
-
-  // 특성별 상세 (접힘)
-  const traitDetails = OCEAN_DIM_META.map((dim, i) => {
-    const isHigh = code[i] === '1';
-    const insight = locMode ? (isHigh ? pack.dims[i].hi : pack.dims[i].lo) : (isHigh ? dim.highInsight : dim.lowInsight);
-    return `<p class="ra-trait"><b style="color:${barColors[dim.key]}">${dimLabel(dim, i)} ${scores[dim.key]}%</b>${insight}</p>`;
+    const isHigh = code[i] === '1', pct = scores[dim.key];
+    const text = locMode ? (isHigh ? pack.dims[i].hi : pack.dims[i].lo) : (isHigh ? dim.highInsight : dim.lowInsight);
+    return `<li style="--c:${['#0B2A5B', '#1F4FE0', '#FF5A3A', '#5CC6E6', '#8FB8AC'][i]}"><h3>${dimLabel(dim, i)}</h3><strong>${pct}<small>%</small></strong><span class="sc-t"><i class="op-dim-bar-fill" data-pct="${pct}"></i></span><p>${text}</p></li>`;
   }).join('');
 
   // ── 강점 | 보완 탭 (각 3개까지) ──
@@ -6143,60 +6067,16 @@ function renderResults(scores, opts) {
       <ul class="ra-list" data-n="2" style="display:none">${raGrowth}</ul>
     </div>` : '';
 
-  // ── AI 섹션: 메인 도구 1개 + 나머지는 한 줄 칩 ──
-  const aiTitle = `<div class="ra-h">${L('AI 맞춤형 생존 전략', U.aiTitle)}</div>`;
-  const otherLabel = L('함께 쓰면 좋은 AI', 'Also useful for you', 'También te sirven');
-  let prescriptionHTML;
-  if (v2 && v2.ai_tools?.length) {
-    const mainIdx = Math.max(0, v2.ai_tools.findIndex(t => t.type === '메인' || t.type === 'main'));
-    const main = v2.ai_tools[mainIdx];
-    const others = v2.ai_tools.filter((_, i) => i !== mainIdx);
-    const tips = [
-      main.morning_tip ? `<div><b>${L('아침 루틴 활용법', U.morning)}</b><br>${main.morning_tip}</div>` : '',
-      main.power_use ? `<div style="margin-top:6px"><b>${L('이 성향을 위한 파워 활용', U.power)}</b><br>${main.power_use}</div>` : '',
-      main.prompt_example ? `<div style="margin-top:6px"><b>${L('추천 프롬프트', U.prompt)}</b><div class="v2-prompt-box">${main.prompt_example}</div></div>` : ''
-    ].join('');
-    const chips = others.map(t => `
-      <details class="ra-chip" ontoggle="if(this.open)track('detail_open',{section:'ai_tool',tool_name:${JSON.stringify(String(t.name || '')).replace(/"/g, '&quot;')}})">
-        <summary>${t.name}${t.tagline ? ' · ' + t.tagline : ''}</summary>
-        <div>${makeAILink(t.name)}${t.daily_guide ? `<div style="margin-top:4px">${t.daily_guide}</div>` : ''}${t.prompt_example ? `<div class="v2-prompt-box">${t.prompt_example}</div>` : ''}</div>
-      </details>`).join('');
-    prescriptionHTML = `
-      <div class="ra-card prescription-section fade-up-d3">
-        ${aiTitle}
-        <div class="ra-ai-main">
-          <span class="ra-badge" style="background:${bannerColor};color:#fff">MAIN</span>
-          ${makeAILink(main.name)} <span class="ra-ai-tag">${main.tagline ? '— ' + main.tagline : ''}</span>
-          ${main.daily_guide ? `<div class="ra-ai-guide ra-clamp2">${main.daily_guide}</div>` : ''}
-          ${tips ? `<details class="ra-mini" ontoggle="if(this.open)track('detail_open',{section:'ai_tips'})"><summary>${L('아침 루틴 · 파워 활용 · 추천 프롬프트', 'Morning routine · Power use · Prompt', 'Rutina matutina · Uso avanzado · Prompt')}</summary><div>${tips}</div></details>` : ''}
-        </div>
-        ${chips ? `<div class="ra-chips-label">${otherLabel}</div><div class="ra-chips">${chips}</div>` : ''}
-      </div>`;
-  } else {
-    const chips = specialistAIs.map(ai => `
-      <details class="ra-chip" ontoggle="if(this.open)track('detail_open',{section:'ai_tool',tool_name:${JSON.stringify(String(ai.name || '')).replace(/"/g, '&quot;')}})">
-        <summary>${ai.name}</summary>
-        <div>${makeAILink(ai.name)}<div style="margin-top:4px">${fixTraitPct(ai.reason, scores, code)}</div></div>
-      </details>`).join('');
-    prescriptionHTML = `
-      <div class="ra-card prescription-section fade-up-d3">
-        <div class="ra-h">${L('나의 AI 처방전', U.rxTitle)}</div>
-        <div class="ra-ai-main">
-          <span class="ra-badge" style="background:${bannerColor};color:#fff">MAIN</span>
-          ${makeAILink(mainAI.name)}
-          <div class="ra-ai-guide ra-clamp2">${fixTraitPct(mainAI.reason, scores, code)}</div>
-        </div>
-        ${chips ? `<div class="ra-chips-label">${otherLabel}</div><div class="ra-chips">${chips}</div>` : ''}
-      </div>`;
-  }
+  // 직업을 고르면 유형×직업 상세 데이터의 도구도 접어서 보여 준다
+  const moreToolsHTML = v2 && v2.ai_tools?.length ? v2.ai_tools.map(t => `<div class="ra-more-tool"><b>${makeAILink(t.name, '', false)}</b>${t.tagline ? ' · ' + t.tagline : ''}${t.daily_guide ? `<p>${t.daily_guide}</p>` : ''}${t.prompt_example ? `<div class="v2-prompt-box">${t.prompt_example}</div>` : ''}</div>`).join('') : '';
 
-  // ── 하단 접기 3개: 특성별 상세 / 시너지 전략 / AI와 함께하는 하루 ──
+  // ── 직업을 고른 뒤의 상세 (접힘) ──
   const fold = (section, title, body) => body ? `
     <details class="ra-fold fade-up-d3" ontoggle="if(this.open)track('detail_open',{section:'${section}'})">
       <summary>${title}</summary><div>${body}</div>
     </details>` : '';
   const foldsHTML =
-    fold('traits', `${L('특성별 상세 (5가지)', 'Trait details (5)', 'Detalle por rasgo (5)')}`, traitDetails) +
+    fold('ai_tools', L('내 유형을 위한 도구 더 보기', 'More tools for your type', 'Más herramientas para tu tipo'), moreToolsHTML) +
     fold('synergy', `${L('AI × 성향 시너지 전략', U.synergy)}`, v2?.synergy_strategy || '') +
     fold('daily_routine', `${L('AI와 함께하는 나의 하루', U.day)}`, v2?.daily_routine || '');
 
@@ -6295,7 +6175,8 @@ function renderResults(scores, opts) {
       </div>`;
   }
 
-  const insightParts = splitLeadSentences(insightText, 1);
+  // 짧은 리포트는 접지 않는다
+  const insightParts = insightText.length < 420 ? { lead: insightText, rest: '' } : splitLeadSentences(insightText, 3);
 
   const rc = document.getElementById('resultsContent');
   rc.classList.add('ra');
@@ -6310,33 +6191,39 @@ function renderResults(scores, opts) {
           <h1 class="rb-name">${master.name}</h1>
           ${master.summary ? `<p class="rb-quote">${master.summary}</p>` : ''}
           <div class="rb-code" aria-label="${L('성향 코드', 'Personality code', 'Código de personalidad')} ${code}">${dimKeys.map((k, i) => `<span class="rb-code-d${code[i] === '1' ? ' is-hi' : ''}">${barLabel(OCEAN_DIM_META[i], i)}</span>`).join('')}</div>
-          <p class="rb-job">${L('분석 완료', U.done)} · ${jobLabel(job)}${(!selectedJob && job) ? ' · ' + L('추천 1위', 'Top match', 'Más afín') : ''}${personaTitle ? `<br>“${personaTitle}”` : ''}</p>
+          <p class="rb-job">${personaTitle ? `“${personaTitle}”<br>` : ''}${L('첫 AI로 추천해요: ', 'A good first AI for you: ', 'Una buena primera IA para ti: ')}<b>${mainAI.name}</b></p>
+          <button type="button" class="rs-go" onclick="scrollToJobs()">${L('내 직업에 맞는 AI 보기', 'See the AI for my job', 'Ver la IA para mi trabajo')} ↓</button>
         </div>
       </div>
     </div>
 
-    <!-- TOP 3 추천 직업군 -->
-    ${topJobsHTML(scores)}
+    <!-- 1. OCEAN 점수 -->
+    <section class="ra-card ra-scores chart-section fade-up-d1">
+      <div class="ra-scores-head"><h2 class="ra-h">${L('나의 OCEAN 점수', 'My OCEAN scores', 'Mis puntajes OCEAN')}</h2></div>
+      <ul class="sc">${traitBars}</ul>
+    </section>
 
-    <!-- OCEAN 점수: 레이더 + 5개 막대 -->
-    <div class="ra-card ra-scores chart-section fade-up-d1">
-      <div class="ra-scores-head"><div class="ra-h">${L('나의 OCEAN 점수', 'My OCEAN scores', 'Mis puntajes OCEAN')}</div><small>${L('50% 이상 = 강점', '50%+ = strength', '50% o más = fortaleza')}</small></div>
-      <canvas id="radarChart" width="340" height="260" aria-hidden="true"></canvas>
-      <div class="ra-bars">${traitBars}</div>
+    <!-- 2 -->
+    <!-- 성향 공감 리포트 (3줄 + 더 보기) -->
+    <div class="ra-card insight-section fade-up-d2">
+      <div class="ra-h">${L('성향 공감 리포트', U.insight)}</div>
+      <div class="insight-text" id="raInsight">${insightParts.rest ? `<span class="ra-lead">${insightParts.lead}</span> <span class="ra-rest" id="raInsightRest" hidden>${insightParts.rest}</span>` : insightText}</div>
+      ${insightParts.rest ? `<button class="ra-more" id="raInsightMore" type="button" aria-expanded="false" aria-controls="raInsightRest" onclick="raToggleInsight(this)">${L('더 보기 ▾', 'Read more ▾', 'Leer más ▾')}</button>` : ''}
     </div>
 
-    <!-- 이메일 구독 (점수 바로 아래) -->
+    <!-- 3. 이메일 구독 -->
     ${subscribeCardHTML(code, master.name)}
 
+    <!-- 4 -->
     <!-- 공유: 비교 초대 + 아이콘 한 줄 -->
     <div class="ra-card ra-share sns-share-section fade-up-d1">
       <div class="sns-section-title">${L('친구도 해보고 OCEAN 비교하기', U.shareTitle)}</div>
       <div class="sns-section-sub">${L('링크를 받은 친구가 테스트를 마치면, 두 사람의 성향을 나란히 볼 수 있어요. 무료 · 약 3분.', U.shareSub)}</div>
       <div class="fc-primary-actions">
-        <button type="button" class="fc-cta-btn fc-cta-kakao" data-share-method="kakao" onclick="shareKakao()">
+        ${locMode ? '' : `<button type="button" class="fc-cta-btn fc-cta-kakao" data-share-method="kakao" onclick="shareKakao()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.57 1.522 4.837 3.836 6.237L4.89 20.5l4.194-2.617A10.1 10.1 0 0012 18c5.523 0 10-3.477 10-7.5S17.523 3 12 3z"/></svg>
-          ${L('카카오톡으로 비교 초대', 'Share to KakaoTalk', 'Invitar por KakaoTalk')}
-        </button>
+          카카오톡으로 비교 초대
+        </button>`}
         <button type="button" class="fc-cta-btn fc-cta-copy" data-share-method="copy" onclick="copyCompareLink()">
           ${L('링크 복사', 'Copy link', 'Copiar enlace')}
         </button>
@@ -6347,32 +6234,19 @@ function renderResults(scores, opts) {
         ${shareBtn('sns-x', 'shareTwitterX', 'X (Twitter)', '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>')}
         ${shareBtn('sns-ig', 'copyInstagram', L('Instagram 복사', U.copyIG), '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>')}
         ${shareBtn('sns-tiktok', 'shareTiktok', 'TikTok', '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.21 8.21 0 0 0 4.79 1.52V6.77a4.85 4.85 0 0 1-1.02-.08z"/></svg>')}
+        ${locMode ? shareBtn('sns-kakao', 'shareKakao', 'KakaoTalk', '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.57 1.522 4.837 3.836 6.237L4.89 20.5l4.194-2.617A10.1 10.1 0 0012 18c5.523 0 10-3.477 10-7.5S17.523 3 12 3z"/></svg>') : ''}
       </div>
       <p class="result-contact"><a href="mailto:oceanainavigator@gmail.com?subject=${encodeURIComponent('Feedback (' + (window.LANG || 'ko').toUpperCase() + ', ' + code + ')')}" onclick="track('feedback_click', { persona_code: '${code}', language: window.LANG })">${L('결과가 맞나요? 한 줄 의견 보내기', U.feedbackLink)}</a></p>
     </div>
 
-    <!-- 성향 공감 리포트 (3줄 + 더 보기) -->
-    <div class="ra-card insight-section fade-up-d2">
-      <div class="ra-h">${L('성향 공감 리포트', U.insight)}</div>
-      <div class="insight-text" id="raInsight">${insightParts.rest ? `<span class="ra-lead">${insightParts.lead}</span> <span class="ra-rest" id="raInsightRest" hidden>${insightParts.rest}</span>` : insightText}</div>
-      ${insightParts.rest ? `<button class="ra-more" id="raInsightMore" type="button" aria-expanded="false" aria-controls="raInsightRest" onclick="raToggleInsight(this)">${L('더 보기 ▾', 'Read more ▾', 'Leer más ▾')}</button>` : ''}
-      ${enNoJob ? `<div style="margin-top:10px;font-size:13.5px;color:var(--text-secondary)">${U.koNote}</div>` : ''}
-    </div>
+    <!-- 5. 직업 선택 → 맞는 AI -->
+    ${jobSectionHTML(scores)}
 
-    <!-- 강점 | 보완 -->
-    ${v2StrengthsSection}
-
-    <!-- AI -->
-    ${prescriptionHTML}
+    <!-- 고른 직업에서의 강점 | 보완, 상세 -->
+    ${selectedJob ? v2StrengthsSection + foldsHTML : ''}
 
     <!-- AI한테 이렇게 물어보세요 (KO) -->
     ${aiPromptGuideHTML(scores)}
-
-    <!-- 상세 (접힘) -->
-    ${foldsHTML}
-
-    <!-- 직업군 선택 (결과 안으로 이동) -->
-    ${resultJobPickerHTML()}
 
     <!-- 마무리 -->
     <div class="ra-end retake-section" style="display:block;padding:0">
@@ -6387,13 +6261,11 @@ function renderResults(scores, opts) {
   // Animate bars after render
   window._resultShape = { lv: ['O','C','E','A','N'].map(k => Math.min(1.1, Math.max(0, scores[k] / 80))), ground: heroGround[0], ink: heroGround[1] };
   if (document.getElementById('screen-results').classList.contains('active')) mountResultShape();
-  drawRadar(scores);
   if (peerRef && peerRef.scores) drawCompareRadar(scores, peerRef.scores);
   setTimeout(() => {
     document.querySelectorAll('#resultsContent .op-dim-bar-fill').forEach(el => {
       el.style.width = el.dataset.pct + '%';
     });
-    drawRadar(scores);
   }, 100);
 
   persistResult(scores);
@@ -6411,90 +6283,13 @@ function renderResults(scores, opts) {
 }
 
 // ═══════════════════════════════════════════════════════
-//  RADAR CHART (vanilla canvas)
+//  RESULT SHAPE
 // ═══════════════════════════════════════════════════════
 function mountResultShape() {
   const el = document.getElementById('resultShape');
   const top = document.querySelector('#screen-results > .ap-top');
   if (top && window._resultShape) { const hero = document.querySelector('#resultsContent > .rs-hero:first-child'); document.body.style.setProperty('--res-g', hero ? window._resultShape.ground : '#EDF6F3'); document.body.style.setProperty('--res-i', hero ? window._resultShape.ink : '#0B2A5B'); }
   if (el && window._resultShape && window.oceanShape) oceanShape(el, window._resultShape);
-}
-
-function drawRadar(scores) {
-  const canvas = document.getElementById('radarChart');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  const cx = W / 2, cy = H / 2;
-  const R = Math.min(W, H) / 2 - (isLoc() ? 62 : 40);
-  const dims = ['O', 'C', 'E', 'A', 'N'];
-  const pack = i18nPack();
-  const labels = pack && pack.dimShort ? pack.dimShort : ['개방성', '성실성', '외향성', '친화성', '안정성'];
-  const colors = ['#0B2A5B', '#1F4FE0', '#C7361A', '#0E7391', '#3F7264'];
-  const n = dims.length;
-
-  ctx.clearRect(0, 0, W, H);
-
-  const angle = (i) => (Math.PI * 2 * i / n) - Math.PI / 2;
-
-  // Grid circles
-  for (let r = 1; r <= 5; r++) {
-    ctx.beginPath();
-    for (let i = 0; i < n; i++) {
-      const x = cx + Math.cos(angle(i)) * (R * r / 5);
-      const y = cy + Math.sin(angle(i)) * (R * r / 5);
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.strokeStyle = 'rgba(0,0,0,0.07)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  }
-
-  // Axis lines
-  for (let i = 0; i < n; i++) {
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(angle(i)) * R, cy + Math.sin(angle(i)) * R);
-    ctx.strokeStyle = 'rgba(0,0,0,0.09)';
-    ctx.stroke();
-  }
-
-  // Data polygon
-  ctx.beginPath();
-  dims.forEach((d, i) => {
-    const pct = scores[d] / 100;
-    const x = cx + Math.cos(angle(i)) * R * pct;
-    const y = cy + Math.sin(angle(i)) * R * pct;
-    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-  });
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(31,79,224,0.12)';
-  ctx.fill();
-  ctx.strokeStyle = '#1F4FE0';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Data points
-  dims.forEach((d, i) => {
-    const pct = scores[d] / 100;
-    const x = cx + Math.cos(angle(i)) * R * pct;
-    const y = cy + Math.sin(angle(i)) * R * pct;
-    ctx.beginPath();
-    ctx.arc(x, y, 5, 0, Math.PI * 2);
-    ctx.fillStyle = colors[i];
-    ctx.fill();
-  });
-
-  // Labels
-  ctx.font = '700 13px "Pretendard Variable", Pretendard, Inter, "Noto Sans KR", sans-serif';
-  ctx.textAlign = 'center';
-  dims.forEach((d, i) => {
-    const lx = cx + Math.cos(angle(i)) * (R + 24);
-    const ly = cy + Math.sin(angle(i)) * (R + 24);
-    ctx.fillStyle = colors[i];
-    ctx.fillText(labels[i] + ' ' + scores[d], lx, ly + 4);
-  });
 }
 
 // ═══════════════════════════════════════════════════════

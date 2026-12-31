@@ -18,6 +18,7 @@ Big 5(OCEAN) 심리 측정 기반의 성향 분석 웹사이트.
 ├── i18n_en.js          # 영어 문항·결과 화면 문구·32유형 영어 요약
 ├── i18n_en_job04.js    # 직군 04(금융/재무/회계) 영어 결과 본문 32개 (다른 직군은 영어 본문 없음 → 유형 요약 + 안내 문구 표시)
 ├── i18n_router.js      # / ↔ /en/ 경로·?lang= 클라이언트 리다이렉트 (UTM·start·job 유지)
+├── job_ai.js          # 결과 화면 '내 직업에 맞는 AI': 직업군 15 × 할 일 4 (ko/en/es), 도구 주소, 성향별 사용법
 ├── subscribe_config.js # 이메일 구독 endpoint (비어 있으면 결과 화면 구독 카드 숨김)
 ├── email/              # 5일 강의 + 주간 팁 원고(copy.js), 생성물 content.json, 발송기 apps_script/Code.gs, README.md(설정)
 ├── privacy/index.html  # 개인정보 안내 (한국어 URL). 영어는 en/privacy/
@@ -61,7 +62,7 @@ getPersonasByJobGroup(jobGroup) // 직업군 전체 페르소나 조회
 1. **Landing** → 직업군 15종 선택 → 시작 버튼
 2. **Quiz** → 25문항 순차 진행 (이전/다음 네비게이션)
 3. **Loading** → 4단계 애니메이션 (3.2초)
-4. **Results** → 레이더차트 + 성향 분석 + AI 처방전
+4. **Results** → 유형 → OCEAN 점수 막대 → 성향 리포트 → 이메일 → 친구 비교 → 직업 선택 → 그 직업의 AI·쓰는 법·4주 계획 (`jobSectionHTML`, `jobAIHTML`, 데이터 `job_ai.js`). 할 일 순서는 성향 점수로 정렬한다(편집 기준)
 
 ## 주요 변수/함수 (index.html)
 | 이름 | 설명 |
@@ -72,7 +73,7 @@ getPersonasByJobGroup(jobGroup) // 직업군 전체 페르소나 조회
 | `scoresToCode(scores)` | 점수→5자리 코드 변환 |
 | `lookupJobPersona(code, jobId)` | 직업군 맞춤 페르소나 조회 |
 | `renderResults(scores)` | 결과 화면 렌더링 |
-| `drawRadar(scores)` | Canvas 레이더 차트 그리기 |
+| `jobAIHTML(scores)` | 고른 직업의 AI 추천 (`job_ai.js`) |
 
 ## 로컬 실행
 ```bash
