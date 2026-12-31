@@ -27,7 +27,7 @@ const SITE = 'https://thepersonalityai.com';
 const GA_ID = 'G-180ERLEMSE';
 const TODAY = new Date().toISOString().slice(0, 10);
 const TYPE_UPDATED = { ko: '2026-12-03', en: '2026-12-03', es: '2026-12-03' };
-const HOME_UPDATED = '2026-12-03';
+const HOME_UPDATED = '2026-12-30';
 
 // 2026-12-21 Search Console click fix: per-type <title>/meta description matched to the queries
 // each page is already shown for (e.g. 'hermit test', 'cold strategist meaning', '독설가'). Keyed 'lang:code'.
@@ -56,8 +56,13 @@ const PRIVACY_UPDATED = '2026-11-19';
 // 06(IT 개발/데이터/AI)과 14(1인 창업/프리랜서)는 PR #24 한국어 문구 반영 후 다시 넣었다.
 const EXCLUDED_JOB_GROUPS = new Set();
 
+// '요약 먼저 + 접기' 구성을 적용할 유형. 'all' = 32개 전부. 일부만 하려면 new Set(['11010', …]).
+const SHORT_TYPES = 'all';
+const SHORT_UPDATED = '2026-12-30';
+
 // ───────────────────────── 데이터 로드 ─────────────────────────
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const JOB_AI = (() => { const w = {}; new Function('window', read('job_ai.js'))(w); return w.JOB_AI; })();
 const loadVars = (file, names) =>
   new Function(read(file) + `\n;return {${names.join(',')}};`)();
 
@@ -627,6 +632,7 @@ function pageFor(code, lang) {
         : lowDims.length === 5 ? '다섯 차원이 모두 50% 미만인 조합입니다.'
         : `높은 차원은 ${highDims.join('·')}, 낮은 차원은 ${lowDims.join('·')}입니다.`);
 
+  const isShort = SHORT_TYPES === 'all' || SHORT_TYPES.has(code);
   const mainLabel = isEs ? 'IA principal' : isEn ? 'Main AI' : '메인 AI';
   const specLabel = isEs ? 'IA especializada' : isEn ? 'Specialist' : '전문 AI';
   const jobCards = jobs.map((j) => `
@@ -741,7 +747,7 @@ function pageFor(code, lang) {
       { '@type': 'ListItem', position: 2, name: `${name} (${code})`, item: url },
     ],
   };
-  const typeUpdated = TYPE_SEO_UPDATED[`${lang}:${code}`] || TYPE_UPDATED[lang] || TYPE_UPDATED.ko;
+  const typeUpdated = isShort ? SHORT_UPDATED : TYPE_SEO_UPDATED[`${lang}:${code}`] || TYPE_UPDATED[lang] || TYPE_UPDATED.ko;
   const updatedLabel = isEs ? 'Última actualización' : isEn ? 'Last updated' : '최종 업데이트';
 
   const lcFirst = (t) => t.charAt(0).toLowerCase() + t.slice(1);
@@ -857,6 +863,60 @@ function pageFor(code, lang) {
 `;
   }
 
+  // 요약 먼저: 3줄 요약 → AI 3개 → 성향 → 직업(접기) → FAQ(접기)
+  const picks = JOB_AI.pick(JOB_AI.typeKeys(code));
+  const t3 = (ko, en, es) => (isEs ? es : isEn ? en : ko);
+  const list = (a) => a.length < 2 ? a.join('') : isEs ? `${a.slice(0, -1).join(', ')} y ${a[a.length - 1]}` : isEn ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a.join('·');
+  const traitLine = !lowDims.length ? t3('다섯 성향이 모두 높은 편이에요.', 'All five traits are on the higher side.', 'Los cinco rasgos están en el lado alto.')
+    : !highDims.length ? t3('다섯 성향이 모두 낮은 편이에요.', 'All five traits are on the lower side.', 'Los cinco rasgos están en el lado bajo.')
+    : t3(`${list(highDims)}은 높고, ${list(lowDims)}은 낮은 편이에요.`, `Higher in ${list(highDims)}; lower in ${list(lowDims)}.`, `Más alto en ${list(highDims)}; más bajo en ${list(lowDims)}.`);
+  const fold = (h, body) => `<details class="fold"><summary>${h}</summary><div>${body}</div></details>`;
+  const shortMain = !isShort ? '' : `
+  <section class="brief">
+    <h2>${t3('3줄 요약', 'In 3 lines', 'En 3 líneas')}</h2>
+    <dl>
+      <div><dt>${t3('성향', 'Traits', 'Rasgos')}</dt><dd>${esc(traitLine)}</dd></div>
+      <div><dt>${t3('먼저 써 볼 AI', 'AI to try first', 'IA para empezar')}</dt><dd>${picks.map(({ x }) => esc(x.tool)).join(', ')}</dd></div>
+      <div><dt>${t3('쓰는 요령', 'How to use it', 'Cómo usarla')}</dt><dd>${esc(JOB_AI.style[picks[0].k].use[lang])}</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>${t3(`${esc(nameKo)}에게 맞는 AI 3개`, `3 AI tools for ${esc(name)}`, `3 IA para ${esc(name)}`)}</h2>
+    <ol class="ai3">${picks.map(({ k, x }, n) => {
+      const prompt = x[lang][2] + (JOB_AI.chat.indexOf(x.tool) >= 0 ? `\n${JOB_AI.style[k].ask[lang]}` : '');
+      return `
+      <li><details class="fold"${n ? '' : ' open'}><summary><b>${esc(x.tool)}</b><span>${esc(x[lang][0])}</span></summary><div class="aip"><p>${esc(x[lang][1])}</p><pre>${esc(prompt)}</pre><a href="${JOB_AI.tools[x.tool]}" target="_blank" rel="noopener noreferrer" data-ai-copy="type_${n}">${t3(`복사하고 ${x.tool} 열기`, `Copy and open ${x.tool}`, `Copiar y abrir ${x.tool}`)} ↗</a><button type="button" data-ai-copy="type_${n}">${t3('문장만 복사', 'Copy only', 'Solo copiar')}</button></div></details></li>`;
+    }).join('')}
+    </ol>
+    <p class="muted">${t3('성향에 맞춰 저희가 정한 추천이며, 효과를 측정한 결과는 아닙니다.', 'These are our own editorial picks for each trait, not measured results.', 'Son recomendaciones editoriales según cada rasgo, no resultados medidos.')}</p>
+    <div class="cta-slot">
+    ${topCta}
+    </div>
+  </section>
+
+  <section>
+    <h2>${h2Structure}</h2>
+    <div class="dims is-one">${dimRows}
+    </div>
+    ${fold(t3('코드 읽는 법', 'How to read the code', 'Cómo leer el código'), `<p>${codeExplain}</p>`)}
+  </section>
+
+  <section>
+    <h2>${h2Jobs}</h2>
+    <p class="muted">${t3('내 직업을 눌러 보세요.', 'Tap your field.', 'Toca tu área.')} ${mainSentence}</p>
+    <div class="folds">${jobs.map((j) => fold(`<h3>${esc(j.label)}</h3><span>${esc(j.main.name)}</span>`, `
+        ${j.title ? `<p class="ttl">“${esc(j.title)}”</p>` : ''}
+        <p>${esc(j.insight)}</p>
+        <p class="ai"><strong>${mainLabel}</strong> ${esc(j.main.name)}${j.main.blurb ? ` — ${esc(j.main.blurb)}` : ''}</p>
+        ${j.specs.map((s) => `<p class="ai"><strong>${specLabel}</strong> ${esc(s.name)}${s.blurb ? ` — ${esc(s.blurb)}` : ''}</p>`).join('\n        ')}`)).join('\n      ')}
+    </div>
+  </section>
+${faqSectionHtml
+    .replace(/<article class="card">\s*(<h3>[\s\S]*?<\/h3>)\s*(<p>[\s\S]*?<\/p>)\s*<\/article>/g, (m, h, p) => fold(h, p))
+    .replace('class="faq-list"', 'class="folds"')
+    .replace(/<aside class="card evidence-box">\s*(<h3>[\s\S]*?<\/h3>)([\s\S]*?)<\/aside>/, (m, h, b) => `<div class="folds">${fold(h, b)}</div>`)}`;
+
   return `<!DOCTYPE html>
 <html lang="${htmlLang}">
 <head>
@@ -901,7 +961,7 @@ ${ogAlts}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>${faqLdTag}
 <link rel="stylesheet" href="/site.css">
 <script src="/mark.js" defer></script>
-<script src="/shape.js" defer></script>
+<script src="/shape.js" defer></script>${isShort ? '\n<script src="/ai_prompt.js" defer></script>' : ''}
 </head>
 <body class="p-type" style="--hg:${ground[0]};--hi:${ground[1]}">
 ${SHAPE_DEFS}
@@ -921,7 +981,7 @@ ${SHAPE_DEFS}
     </div>
   </div>
 
-  <div class="cta-slot">
+${isShort ? shortMain : `  <div class="cta-slot">
     ${topCta}
   </div>
 
@@ -945,7 +1005,7 @@ ${SHAPE_DEFS}
     <div class="jobs">${jobCards}
     </div>
   </section>
-${faqSectionHtml}
+${faqSectionHtml}`}
   <div class="cta">
     <h2 style="margin-bottom:6px">${ctaH}</h2>
     <p>${ctaP}</p>
@@ -958,8 +1018,8 @@ ${faqSectionHtml}
   </section>
 
   <section>
-    <h2>${h2All}</h2>
-    <ul class="all">${all}</ul>
+    ${isShort ? `<details class="fold is-all"><summary><h2>${h2All}</h2></summary><div><ul class="all">${all}</ul></div></details>` : `<h2>${h2All}</h2>
+    <ul class="all">${all}</ul>`}
   </section>
 ${compareEntryBox}</main>
 <footer>${footer}</footer>
@@ -991,95 +1051,95 @@ const BLOG_POSTS = [
   {
     lang: 'ko',
     path: '/blog/careernet-aptitude-test-vs-personality-test/',
-    lastmod: '2026-12-21',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-21',
   },
   {
     lang: 'ko',
     path: '/blog/personality-type-test-free/',
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-15',
   },
   {
     lang: 'ko',
     path: '/blog/mbti-test-vs-bigfive/',
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-15',
   },
   {
     lang: 'ko',
     path: '/blog/agreeableness-careers-bigfive/',
-    lastmod: '2026-12-21',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-10',
   },
   {
     lang: 'ko',
     path: '/blog/ocean-test/',
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-04',
   },
   {
     lang: 'ko',
     path: '/blog/bigfive-job-aptitude-test-3min/',
-    lastmod: '2026-12-21',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-03',
   },
   {
     lang: 'ko',
     path: '/blog/emotional-stability-careers-bigfive/',
-    lastmod: '2026-12-17',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-03',
   },
   {
     lang: 'ko',
     path: '/blog/openness-careers-bigfive/',
     pairPath: '/en/blog/openness-to-experience-careers/',
-    lastmod: '2026-12-23',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-29',
   },
   {
     lang: 'ko',
     path: '/blog/bigfive-job-seeker-resume-strengths/',
-    lastmod: '2026-12-19',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-28',
   },
   {
     lang: 'ko',
     path: '/blog/extraversion-introversion-careers-bigfive/',
     pairPath: '/en/blog/extraversion-introversion-at-work-careers/',
-    lastmod: '2026-12-21',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-28',
   },
   {
     lang: 'ko',
     path: '/blog/job-aptitude-test-vs-bigfive/',
     pairPath: '/en/blog/riasec-vs-big-five-career-test/',
-    lastmod: '2026-12-21',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-25',
   },
   {
     lang: 'ko',
     path: '/blog/sbti-vs-bigfive-ocean/',
-    lastmod: '2026-12-10',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-17',
   },
   {
     lang: 'ko',
     path: '/blog/free-personality-test-career-bigfive/',
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-16',
   },
   {
     lang: 'ko',
     path: '/blog/mbti-vs-bigfive-ocean/',
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-14',
   },
   {
     lang: 'en',
     path: '/en/blog/riasec-vs-big-five-career-test/',
     pairPath: '/blog/job-aptitude-test-vs-bigfive/',
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-11',
     dateLabel: 'December 11, 2026',
     kicker: 'Guide',
@@ -1090,7 +1150,7 @@ const BLOG_POSTS = [
     lang: 'en',
     path: '/en/blog/openness-to-experience-careers/',
     pairPath: '/blog/openness-careers-bigfive/',
-    lastmod: '2026-12-21',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-11',
     dateLabel: 'December 11, 2026',
     kicker: 'Guide',
@@ -1100,7 +1160,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/personality-ai/',
-    lastmod: '2026-12-21',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-05',
     dateLabel: 'December 5, 2026',
     kicker: 'Guide',
@@ -1111,7 +1171,7 @@ const BLOG_POSTS = [
     lang: 'en',
     path: '/en/blog/extraversion-introversion-at-work-careers/',
     pairPath: '/blog/extraversion-introversion-careers-bigfive/',
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-30',
     datePublished: '2026-12-05',
     dateLabel: 'December 5, 2026',
     kicker: 'Guide',
@@ -1121,7 +1181,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/is-a-free-big-five-test-accurate/',
-    lastmod: '2026-12-18',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-29',
     dateLabel: 'November 29, 2026',
     kicker: 'Guide',
@@ -1131,7 +1191,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/ocean-personality-types-explained/',
-    lastmod: '2026-12-21',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-28',
     dateLabel: 'November 28, 2026',
     kicker: 'Guide',
@@ -1141,7 +1201,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/conscientiousness-at-work-job-search/',
-    lastmod: '2026-12-20',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-27',
     dateLabel: 'November 27, 2026',
     kicker: 'Guide',
@@ -1151,7 +1211,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/interpret-big-five-scores/',
-    lastmod: '2026-12-21',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-18',
     dateLabel: 'November 18, 2026',
     kicker: 'Guide',
@@ -1161,7 +1221,7 @@ const BLOG_POSTS = [
   {
     lang: 'en',
     path: '/en/blog/big-five-personality-test-for-careers/',
-    lastmod: '2026-12-22',
+    lastmod: '2026-12-30',
     datePublished: '2026-11-14',
     dateLabel: 'November 14, 2026',
     kicker: 'Career guide',
@@ -1171,7 +1231,7 @@ const BLOG_POSTS = [
 ];
 
 const BLOG_URLS = [
-  { loc: SITE + '/blog/', lastmod: '2026-12-23', pair: SITE + '/en/blog/' },
+  { loc: SITE + '/blog/', lastmod: '2026-12-30', pair: SITE + '/en/blog/' },
   ...BLOG_POSTS.map((p) => {
     const u = { loc: SITE + p.path, lastmod: p.lastmod };
     if (p.pairPath) {
@@ -1180,7 +1240,7 @@ const BLOG_URLS = [
     }
     return u;
   }),
-  { loc: SITE + '/en/blog/', lastmod: '2026-12-22', pairKo: SITE + '/blog/' },
+  { loc: SITE + '/en/blog/', lastmod: '2026-12-30', pairKo: SITE + '/blog/' },
 ];
 
 function buildSitemap() {
@@ -1194,9 +1254,9 @@ function buildSitemap() {
     { loc: SITE + '/', lastmod: HOME_UPDATED, home: true },
     { loc: SITE + '/en/', lastmod: HOME_UPDATED, home: true },
     { loc: SITE + '/es/', lastmod: HOME_UPDATED, home: true },
-    ...CODES.map((code) => ({ loc: typeUrl(code, 'ko'), lastmod: TYPE_SEO_UPDATED[`ko:${code}`] || TYPE_UPDATED.ko, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
-    ...CODES.map((code) => ({ loc: typeUrl(code, 'en'), lastmod: TYPE_SEO_UPDATED[`en:${code}`] || TYPE_UPDATED.en, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
-    ...CODES.map((code) => ({ loc: typeUrl(code, 'es'), lastmod: TYPE_UPDATED.es, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
+    ...CODES.map((code) => ({ loc: typeUrl(code, 'ko'), lastmod: SHORT_UPDATED, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
+    ...CODES.map((code) => ({ loc: typeUrl(code, 'en'), lastmod: SHORT_UPDATED, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
+    ...CODES.map((code) => ({ loc: typeUrl(code, 'es'), lastmod: SHORT_UPDATED, ko: typeUrl(code, 'ko'), en: typeUrl(code, 'en'), es: typeUrl(code, 'es') })),
   ];
   const blogEntries = BLOG_URLS.map((u) => {
     if (u.pair) return { loc: u.loc, lastmod: u.lastmod, ko: u.loc, en: u.pair };

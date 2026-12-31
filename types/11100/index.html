@@ -48,6 +48,7 @@
 <link rel="stylesheet" href="/site.css">
 <script src="/mark.js" defer></script>
 <script src="/shape.js" defer></script>
+<script src="/ai_prompt.js" defer></script>
 </head>
 <body class="p-type" style="--hg:#FFB49E;--hi:#0B2A5B">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="oc-m00" d="M-56.5 -24.8C-58.5 -25.3 -58.3 -27.9 -58.3 -29.5C-58.8 -46.2 -52.3 -62.6 -41.8 -75.5C-32.7 -86.7 -20.9 -95.3 -7.7 -101.0C32.5 -118.3 79.4 -106.9 111.9 -79.1C118.7 -73.3 127.7 -66.3 129.4 -56.9C131.5 -44.7 121.7 -33.3 109.3 -33.5C107.6 -33.5 104.9 -33.6 103.4 -34.5C102.8 -34.9 94.3 -45.2 92.6 -47.0C88.6 -50.9 84.2 -54.0 79.9 -57.6C77.1 -59.9 74.5 -62.4 71.6 -64.5C58.1 -74.7 41.7 -81.2 24.8 -82.4C0.6 -84.2 -24.3 -75.1 -39.8 -56.1C-45.4 -49.4 -49.3 -41.6 -51.9 -33.3C-52.5 -31.0 -52.5 -28.0 -53.5 -26.0C-54.1 -24.9 -55.4 -24.5 -56.5 -24.8Z"/><path id="oc-m01" d="M123.7 -39.2C119.2 -44.8 114.9 -50.3 109.7 -55.4C90.3 -74.4 63.3 -86.6 35.8 -85.5C28.5 -85.2 23.7 -83.6 17.0 -82.6C14.2 -82.2 11.3 -82.4 8.6 -82.0C-3.7 -80.5 -15.4 -76.1 -25.6 -69.2C-36.9 -61.5 -46.2 -50.0 -50.6 -37.1C-51.4 -34.7 -52.8 -27.1 -53.6 -25.9C-54.4 -24.6 -56.1 -24.3 -57.3 -25.2C-57.8 -25.7 -58.1 -26.3 -58.2 -26.9C-60.4 -41.9 -52.7 -61.0 -43.8 -72.9C-35.0 -84.8 -23.0 -94.0 -9.6 -100.1C29.2 -117.8 75.1 -108.3 107.8 -82.5C114.3 -77.4 125.1 -68.6 128.2 -60.9C131.2 -53.4 129.3 -45.0 123.7 -39.2Z"/><path id="oc-m10" d="M113.6 -17.2C101.3 -41.1 82.5 -60.7 56.5 -69.3C50.9 -71.1 45.1 -71.6 39.4 -72.9C35.6 -73.8 32.0 -75.4 28.2 -76.2C11.2 -80.0 -6.9 -78.1 -22.5 -70.4C-38.0 -62.7 -50.4 -49.6 -56.7 -33.4C-57.9 -30.4 -58.4 -25.9 -62.6 -25.7C-64.7 -25.6 -66.6 -26.7 -67.5 -28.6C-69.7 -33.4 -68.1 -47.0 -67.1 -52.3C-63.1 -72.5 -51.6 -90.5 -36.0 -103.8C9.9 -143.0 77.8 -136.5 124.7 -102.8C134.5 -95.7 146.6 -86.4 152.3 -75.5C159.3 -62.2 158.0 -45.7 149.2 -33.5C141.5 -22.8 126.9 -15.1 113.6 -17.2Z"/><path id="oc-m11" d="M134.4 -21.2C115.8 -59.7 74.6 -89.9 30.3 -85.1C23.8 -84.4 17.5 -83.0 11.3 -80.8C9.0 -80.0 6.8 -78.6 4.5 -77.9C1.7 -77.0 -1.8 -77.1 -4.8 -76.5C-15.5 -74.2 -25.8 -69.6 -34.5 -62.9C-43.3 -56.1 -50.6 -47.2 -55.2 -37.1C-56.5 -34.2 -57.1 -30.6 -58.7 -28.0C-59.5 -26.7 -61.1 -25.8 -62.6 -25.7C-70.7 -25.4 -68.4 -42.4 -67.8 -47.4C-65.6 -66.5 -55.8 -84.3 -42.4 -97.9C4.5 -145.2 80.3 -137.7 129.8 -98.9C146.0 -86.3 160.5 -71.9 156.1 -49.3C153.9 -37.9 145.7 -25.4 134.4 -21.2Z"/></defs></svg>
@@ -61,194 +62,166 @@
     <p class="eyebrow">OCEAN 11100 · The Perfectionist</p>
     <h1>예민한 독설가 장인</h1>
     <p class="lead">완벽한 결과물을 내놓으며 주변을 공포에 떨게 함</p>
-    <p class="updated-meta">최종 업데이트: <time datetime="2026-12-21">2026-12-21</time></p>
+    <p class="updated-meta">최종 업데이트: <time datetime="2026-12-30">2026-12-30</time></p>
     <div class="pills"><span class="pill">개방성 높음</span><span class="pill">성실성 높음</span><span class="pill">외향성 높음</span><span class="pill off">친화성 낮음</span><span class="pill off">정서안정성 낮음</span></div>
     <a class="btn" href="/?start=1&amp;lang=ko&amp;utm_source=type&amp;utm_medium=page&amp;utm_content=hero">테스트 시작하기 →</a>
     </div>
   </div>
 
-  <div class="cta-slot">
+
+  <section class="brief">
+    <h2>3줄 요약</h2>
+    <dl>
+      <div><dt>성향</dt><dd>개방성·성실성·외향성은 높고, 친화성·정서안정성은 낮은 편이에요.</dd></div>
+      <div><dt>먼저 써 볼 AI</dt><dd>ChatGPT, Gemini Notebook, Perplexity</dd></div>
+      <div><dt>쓰는 요령</dt><dd>솔직하고 빠른 편이니 보내기 전에 “받는 사람은 어떻게 느낄까?”를 물어보세요.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>예민한 독설가 장인에게 맞는 AI 3개</h2>
+    <ol class="ai3">
+      <li><details class="fold" open><summary><b>ChatGPT</b><span>보내기 전에 말투 점검하기</span></summary><div class="aip"><p>받는 사람에게 어떻게 읽힐지 미리 물어볼 수 있어요.</p><pre>아래 메시지를 받는 사람이 어떻게 느낄지 말해 줘. 할 말은 그대로 두고 더 부드러운 문장으로 고쳐 줘.
+메시지: [붙여넣기]
+읽는 사람이 불편할 수 있는 표현도 짚어 줘.</pre><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" data-ai-copy="type_0">복사하고 ChatGPT 열기 ↗</a><button type="button" data-ai-copy="type_0">문장만 복사</button></div></details></li>
+      <li><details class="fold"><summary><b>Gemini Notebook</b><span>내 자료 안에서만 답 받기</span></summary><div class="aip"><p>답마다 원문 위치를 눌러 확인할 수 있어 마음이 놓여요.</p><pre>올린 자료에서 [질문]에 대한 답을 찾아 줘. 자료에 없는 내용은 “없음”이라고 말하고, 답의 근거가 된 부분을 보여 줘.
+문제없는 부분을 먼저 말하고, 고칠 것은 급한 순서로 알려 줘.</pre><a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer" data-ai-copy="type_1">복사하고 Gemini Notebook 열기 ↗</a><button type="button" data-ai-copy="type_1">문장만 복사</button></div></details></li>
+      <li><details class="fold"><summary><b>Perplexity</b><span>새로운 분야 알아보기</span></summary><div class="aip"><p>답에 출처 링크가 붙어서 궁금한 것을 이어서 파고들기 좋아요.</p><pre>[주제]를 처음 배우는 사람에게 설명해 줘. 꼭 알아야 할 5가지와 요즘 의견이 갈리는 점 2가지를 출처와 함께 알려 줘.
+흔한 답 말고 의외의 방법도 하나 넣어 줘.</pre><a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer" data-ai-copy="type_2">복사하고 Perplexity 열기 ↗</a><button type="button" data-ai-copy="type_2">문장만 복사</button></div></details></li>
+    </ol>
+    <p class="muted">성향에 맞춰 저희가 정한 추천이며, 효과를 측정한 결과는 아닙니다.</p>
+    <div class="cta-slot">
     <aside class="cta-top" data-cta-position="top" data-page-type="type">
     <p>나도 이 유형일까? 25문항 무료 테스트로 확인 (약&nbsp;3분)</p>
     <a class="btn" href="/?start=1&amp;lang=ko&amp;utm_source=type&amp;utm_medium=page&amp;utm_content=top">테스트 시작하기 →</a>
   </aside>
-  </div>
+    </div>
+  </section>
 
   <section>
     <h2>예민한 독설가 장인 유형의 성향 구조 (11100)</h2>
-    <p class="muted">코드는 개방성·성실성·외향성·친화성·정서안정성 순서이며, 각 점수가 50% 이상이면 1, 미만이면 0입니다. 높은 차원은 개방성·성실성·외향성, 낮은 차원은 친화성·정서안정성입니다.</p>
-    <div class="dims">
+    <div class="dims is-one">
       <div class="dim"><div><b style="color:#0B2A5B">개방성</b><span class="st" style="background:#E4EAF6;color:#0B2A5B">높음</span><p>새로운 아이디어와 창의적 접근에 강합니다. 혁신적인 AI 도구 탐색에 먼저 나서는 유형입니다.</p></div></div>
       <div class="dim"><div><b style="color:#1F4FE0">성실성</b><span class="st" style="background:#E3EAFF;color:#1F4FE0">높음</span><p>체계적인 계획과 꼼꼼한 실행이 강점. 자동화·일정 관리 AI로 시스템을 완성하세요.</p></div></div>
       <div class="dim"><div><b style="color:#C7361A">외향성</b><span class="st" style="background:#FFE6DF;color:#C7361A">높음</span><p>소통과 네트워킹에서 에너지를 얻습니다. 협업·프레젠테이션 AI로 영향력을 더 넓히세요.</p></div></div>
       <div class="dim"><div><b style="color:#0E7391">친화성</b><span class="st" style="background:#DDF3FA;color:#0E7391">낮음</span><p>독립적이고 결과 중심적입니다. 전략·분석 AI로 날카로운 판단력을 극대화하세요.</p></div></div>
       <div class="dim"><div><b style="color:#3F7264">정서안정성</b><span class="st" style="background:#DFEEE9;color:#3F7264">낮음</span><p>감수성이 풍부하고 감정에 민감합니다. 멘탈 관리·마음챙김 AI로 에너지를 지키세요.</p></div></div>
     </div>
-  </section>
-
-  <section>
-    <h2>예민한 독설가 장인에게 어울리는 AI 조합</h2>
-    <div class="card">
-      <p style="margin:0 0 8px"><strong>기본 추천 조합: Claude + GitHub Copilot</strong></p>
-      <p class="muted" style="margin:0">직업군별 상세 처방 15개에서 메인 AI는 Grok 12곳, Adobe Premiere Pro 1곳, ChatGPT 1곳 순으로 많이 추천됩니다. 보조 AI로는 Grammarly, Otter.ai, Castmagic 등이 자주 등장합니다.</p>
-    </div>
+    <details class="fold"><summary>코드 읽는 법</summary><div><p>코드는 개방성·성실성·외향성·친화성·정서안정성 순서이며, 각 점수가 50% 이상이면 1, 미만이면 0입니다. 높은 차원은 개방성·성실성·외향성, 낮은 차원은 친화성·정서안정성입니다.</p></div></details>
   </section>
 
   <section>
     <h2>직업군별 예민한 독설가 장인 가이드</h2>
-    <div class="jobs">
-      <article class="card job">
-        <h3>초/중/고등학생</h3>
-        <div class="ttl">“팩트로 선생님 패는(?) 독설 비평가 학생”</div>
+    <p class="muted">내 직업을 눌러 보세요. 직업군별 상세 처방 15개에서 메인 AI는 Grok 12곳, Adobe Premiere Pro 1곳, ChatGPT 1곳 순으로 많이 추천됩니다.</p>
+    <div class="folds"><details class="fold"><summary><h3>초/중/고등학생</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 선생님 패는(?) 독설 비평가 학생”</p>
         <p>&quot;이 문제는 논리적으로 오류가 있습니다. 재채점해 주세요.&quot; 날카로운 지성으로 권위에 도전하는 '교실의 고든 램지'군요! 똑똑하고 성실해서 실력은 완벽한데, 비논리적인 상황을 보면 선후배를 막론하고 독설을 날립니다. 예민한 성격 탓에 작은 불공정도 참지 못하지만, 당신의 날카로운 지적 덕분에 우리 반의 공정성은 업계(?) 최고 수준입니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없고 냉소적인 그록과 함께 현재 교육 시스템의 모순을 분석하며 독보적인 비판 논리를 구축하세요.</p>
         <p class="ai"><strong>전문 AI</strong> Otter.ai — 수업 내용을 실시간 기록하여 선생님의 실언이나 논리적 오류를 증거 데이터로 포착하세요.</p>
-        <p class="ai"><strong>전문 AI</strong> Beautiful.ai — 디자인 고민 없이 AI에게 맡기고 당신은 발표 자료의 '논리적 완결성'으로 청중을 압도하세요.</p>
-      </article>
-      <article class="card job">
-        <h3>대학(원)생 및 취준생</h3>
-        <div class="ttl">“팩트로 동기 패는 신입생, 리틀 소크라테스”</div>
+        <p class="ai"><strong>전문 AI</strong> Beautiful.ai — 디자인 고민 없이 AI에게 맡기고 당신은 발표 자료의 '논리적 완결성'으로 청중을 압도하세요.</p></div></details>
+      <details class="fold"><summary><h3>대학(원)생 및 취준생</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 동기 패는 신입생, 리틀 소크라테스”</p>
         <p>&quot;그건 논리적으로 맞지 않는데요?&quot; 조별 과제 시간, 해맑은 얼굴로 팀원들의 가슴에 대못을 박는 '팩트 폭격기' 신입생이군요! 똑똑하고 성실해서 결과물은 완벽한데, 비논리적인 꼴을 절대 못 보는 까칠함 때문에 주변엔 적군 반, 아군 반입니다. 예민한 성격 탓에 본인 기준에 미치지 못하면 밤을 새워서라도 수정해야 직성이 풀리는 스타일입니다. 당신의 날카로운 분석력에 '부드러운 말솜씨'만 더하면 최고의 리더가 될 수 있습니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 당신의 냉철하고 거침없는 분석력을 이해해 줄 유일한 대화 상대. 함께 세상의 무질서를 비판하며 스트레스를 푸세요.</p>
         <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 날카로운 피드백을 '정중하고 설득력 있는 문장'으로 바꿔줍니다. 팀원들과의 평화를 지키는 필수 템입니다.</p>
-        <p class="ai"><strong>전문 AI</strong> Elicit — 당신의 주장에 힘을 실어줄 강력한 논문 데이터들을 AI가 전수 조사해서 가져다줍니다.</p>
-      </article>
-      <article class="card job">
-        <h3>교육/강연/코칭</h3>
-        <div class="ttl">“팩트로 학생 패는(?) 1타 강사 지망생”</div>
+        <p class="ai"><strong>전문 AI</strong> Elicit — 당신의 주장에 힘을 실어줄 강력한 논문 데이터들을 AI가 전수 조사해서 가져다줍니다.</p></div></details>
+      <details class="fold"><summary><h3>교육/강연/코칭</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 학생 패는(?) 1타 강사 지망생”</p>
         <p>&quot;울어도 성적은 안 올라요, 이 문제를 다시 보세요.&quot; 냉철한 데이터로 학생들을 압도하는 지성파 강사군요! 똑똑하고 성실해서 수업 퀄리티는 압도적인데, 감성적인 호소보다는 논리적인 증명을 선호합니다. 예민한 성격 탓에 수업 분위기를 흐리는 꼴을 절대 못 보지만, 그 까칠함 덕분에 학생들은 단기간에 실력이 비약적으로 상승합니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없고 냉소적인 통찰력을 가진 그록과 함께 입시 트렌드와 교육 데이터를 분석해 전략을 짜보세요.</p>
         <p class="ai"><strong>전문 AI</strong> Tableau — 학생들의 성적 변화를 압도적인 그래프로 시각화해 학부모님께 제시하세요. 논리적으로 반박할 수 없는 신뢰를 얻게 됩니다.</p>
-        <p class="ai"><strong>전문 AI</strong> Castmagic — 당신의 강의 오디오를 넣으면 AI가 핵심 요약 노트와 시험 대비 블로그 포스팅을 자동으로 생성해 줍니다.</p>
-      </article>
-      <article class="card job">
-        <h3>금융/재무/회계/법률</h3>
-        <div class="ttl">“야심만만한 세무 전략가, 대표 세무사 지망생”</div>
+        <p class="ai"><strong>전문 AI</strong> Castmagic — 당신의 강의 오디오를 넣으면 AI가 핵심 요약 노트와 시험 대비 블로그 포스팅을 자동으로 생성해 줍니다.</p></div></details>
+      <details class="fold"><summary><h3>금융/재무/회계/법률</h3><span>Grok</span></summary><div>
+        <p class="ttl">“야심만만한 세무 전략가, 대표 세무사 지망생”</p>
         <p>&quot;제 자문은 절세액으로 증명합니다.&quot; 단순한 신고를 넘어 자산 포트폴리오와 증여 세액까지 완벽하게 설계하는 승부사군요. 똑똑하고 성실해서 압도적인 결과물을 자랑하지만, 감각이 뒤떨어지는 동료를 보면 날카로운 독설이 나갑니다. 예민한 성격 탓에 작은 실수도 용납 못 하지만, 그 실력 덕분에 업계에서 가장 빠르게 차세대 리더로 주목받을 타입입니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없는 분석력을 가진 그록과 함께 국세청의 최신 과세 방향과 절세 기회를 실시간으로 분석하세요.</p>
         <p class="ai"><strong>전문 AI</strong> NotebookLM — 세법 개정안과 예규를 묶어 올려 두고 질문하며 전략의 법적 근거를 빠르게 찾으세요.</p>
-        <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 날카로운 피드백을 '지적인 카리스마'로 순화해 줄 비즈니스 교정기로 품격을 높이세요.</p>
-      </article>
-      <article class="card job">
-        <h3>경영지원 / 인사 / 총무 / 기획</h3>
-        <div class="ttl">“팩트로 임원 패는(?) 기획팀의 독설가”</div>
+        <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 날카로운 피드백을 '지적인 카리스마'로 순화해 줄 비즈니스 교정기로 품격을 높이세요.</p></div></details>
+      <details class="fold"><summary><h3>경영지원 / 인사 / 총무 / 기획</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 임원 패는(?) 기획팀의 독설가”</p>
         <p>&quot;이 사업 계획은 숫자가 안 맞습니다. 전면 재검토하시죠.&quot; 임원 회의에서도 할 말은 다 하는 '기획계의 고든 램지'군요! 똑똑하고 성실해서 결과물은 완벽한데, 비논리적인 지시에는 날카로운 독설로 응수합니다. 예민한 성격 탓에 완벽한 데이터가 준비되지 않으면 보고를 미루기도 하지만, 당신의 승인을 통과한 프로젝트는 실패할 확률이 0%에 수렴합니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없고 냉소적인 통찰력을 가진 그록과 함께 시장 리스크를 비판적으로 분석하세요.</p>
         <p class="ai"><strong>전문 AI</strong> AlphaSense — 경쟁사 동향과 시장 신호를 AI로 전수 조사하여 당신의 독설에 '무적의 논리'를 더하세요.</p>
-        <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 날카로운 피드백을 '정중하지만 단호한 비즈니스 영어/문체'로 교정해 불필요한 마찰을 줄이세요.</p>
-      </article>
-      <article class="card job">
-        <h3>IT 개발 / 데이터 / AI</h3>
-        <div class="ttl">“버그 하나도 그냥 못 넘기는 예민한 코드 장인”</div>
+        <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 날카로운 피드백을 '정중하지만 단호한 비즈니스 영어/문체'로 교정해 불필요한 마찰을 줄이세요.</p></div></details>
+      <details class="fold"><summary><h3>IT 개발 / 데이터 / AI</h3><span>Claude</span></summary><div>
+        <p class="ttl">“버그 하나도 그냥 못 넘기는 예민한 코드 장인”</p>
         <p>코드 리뷰 코멘트가 길고 정확하기로 유명한 개발자군요. 새로운 기술에 대한 감각과 높은 기준을 갖췄고, 문제를 보면 바로 말합니다. 다만 결과물에 대한 기준만큼 스스로에 대한 압박도 커서, 장애나 비판 앞에서 쉽게 날이 서고 지칩니다.</p>
         <p class="ai"><strong>메인 AI</strong> Claude — 긴 코드와 설계를 함께 검토하고, 리뷰 코멘트의 말투까지 다듬을 수 있습니다.</p>
         <p class="ai"><strong>전문 AI</strong> SonarQube — 정적 분석으로 코드 냄새와 취약점을 자동으로 잡아 줍니다.</p>
-        <p class="ai"><strong>전문 AI</strong> Warp — 터미널에서 자연어로 명령어를 만들고 오류 원인을 바로 확인할 수 있습니다.</p>
-      </article>
-      <article class="card job">
-        <h3>제조 / 생산 / 엔지니어링 / 장비</h3>
-        <div class="ttl">“팩트로 설비 패는(?) 독설 엔지니어”</div>
+        <p class="ai"><strong>전문 AI</strong> Warp — 터미널에서 자연어로 명령어를 만들고 오류 원인을 바로 확인할 수 있습니다.</p></div></details>
+      <details class="fold"><summary><h3>제조 / 생산 / 엔지니어링 / 장비</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 설비 패는(?) 독설 엔지니어”</p>
         <p>&quot;이 장비 세팅은 쓰레기네요. 누가 했습니까?&quot; 해맑은 얼굴로 동료의 가슴에 대못을 박는 리틀 고든 램지군요! 똑똑하고 성실해서 결과물은 완벽한데, 비효율적인 공정을 보면 날카로운 독설로 응수합니다. 예민한 성격 탓에 완벽한 데이터가 준비되지 않으면 라인 가동을 허락하지 않지만, 당신의 검수를 통과한 장비는 절대로 고장 나지 않습니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없고 냉소적인 통찰력을 가진 그록과 함께 산업 트렌드의 거품을 비판하며 스트레스를 푸세요.</p>
         <p class="ai"><strong>전문 AI</strong> Castmagic — 당신이 현장에서 뱉은 날카로운 기술 피드백을 AI가 정중한 '개선 리포트'로 자동 변환해 줍니다.</p>
-        <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 독설을 '지적인 카리스마'로 교정해 협력사와의 파국을 막아줍니다.</p>
-      </article>
-      <article class="card job">
-        <h3>물류 / 운송 / 유통 / 무역</h3>
-        <div class="ttl">“팩트로 물류 패는(?) 배송의 독설가”</div>
+        <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 독설을 '지적인 카리스마'로 교정해 협력사와의 파국을 막아줍니다.</p></div></details>
+      <details class="fold"><summary><h3>물류 / 운송 / 유통 / 무역</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 물류 패는(?) 배송의 독설가”</p>
         <p>&quot;이 적재 방식은 공간 낭비입니다. 다시 짜세요.&quot; 창고 안의 비효율을 보면 참지 못하고 독설을 날리는 리틀 고든 램지군요! 똑똑하고 성실해서 물동량 예측은 귀신같이 맞히는데 사회성은 조금 매콤합니다. 예민한 성격 탓에 본인 기준에 안 차면 출고를 멈추기도 하지만, 당신의 검수를 거친 물류 라인은 절대로 오배송이나 파손이 발생하지 않습니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없고 냉소적인 통찰력을 가진 그록과 함께 유통 트렌드의 거품을 비판하며 스트레스를 푸세요.</p>
         <p class="ai"><strong>전문 AI</strong> Castmagic — 당신이 현장에서 뱉은 날카로운 개선 아이디어를 AI가 정중한 '물류 최적화 리포트'로 변환해 줍니다.</p>
-        <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 독설을 '지적인 카리스마'로 교정해 해외 파트너와의 파국을 막아줍니다.</p>
-      </article>
-      <article class="card job">
-        <h3>영업 / 판매 / 고객상담 / 리테일</h3>
-        <div class="ttl">“팩트로 고객 패는(?) 독설 카운슬러”</div>
+        <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 독설을 '지적인 카리스마'로 교정해 해외 파트너와의 파국을 막아줍니다.</p></div></details>
+      <details class="fold"><summary><h3>영업 / 판매 / 고객상담 / 리테일</h3><span>ChatGPT</span></summary><div>
+        <p class="ttl">“팩트로 고객 패는(?) 독설 카운슬러”</p>
         <p>&quot;이걸 안 사면 고객님이 손해입니다. 논리적으로 반박해 보시죠.&quot; 근거 없는 고민은 단칼에 자르는 '영업계의 고든 램지'군요! 똑똑하고 성실해서 상품 지식은 완벽한데, 망설이는 고객에게는 날카로운 팩트로 뼈를 때립니다. 예민한 성격 탓에 예의 없는 고객은 본인이 먼저 블랙리스트에 올리지만, 당신의 논리에 설득된 고객은 평생 단골이 됩니다.</p>
         <p class="ai"><strong>메인 AI</strong> ChatGPT — 고객 반론을 데이터로 반박하는 클로징 논리 즉시 생성</p>
         <p class="ai"><strong>전문 AI</strong> Perplexity — 고객 이의제기에 대응할 시장 데이터와 근거 즉시 검색</p>
-        <p class="ai"><strong>전문 AI</strong> Notion AI — 영업 반론 패턴과 대응 전략을 누적 관리</p>
-      </article>
-      <article class="card job">
-        <h3>마케팅 / 홍보 / 광고 / 브랜드</h3>
-        <div class="ttl">“팩트로 브랜드 패는(?) 독설 기획자”</div>
+        <p class="ai"><strong>전문 AI</strong> Notion AI — 영업 반론 패턴과 대응 전략을 누적 관리</p></div></details>
+      <details class="fold"><summary><h3>마케팅 / 홍보 / 광고 / 브랜드</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 브랜드 패는(?) 독설 기획자”</p>
         <p>&quot;이 캠페인은 예쁜 쓰레기입니다. 본질이 없잖아요.&quot; 해맑은 얼굴로 동료의 기획안에 비수를 꽂는 '마케팅계의 고든 램지'군요! 똑똑하고 성실해서 시장 분석은 완벽한데, 근거 없는 낙관주의에는 날카로운 독설로 응수합니다. 예민한 성격 탓에 작은 폰트 오차도 용납 못 하지만, 당신의 독설을 견디고 완성된 프로젝트는 반드시 대박이 납니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없고 냉소적인 통찰력을 가진 그록과 함께 현재 트렌드의 허상을 파헤치며 독보적인 캠페인 로직을 구축하세요.</p>
         <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 날카로운 제안서를 '전문적이고 신뢰감 있는 문체'로 교정해 협력사와의 파국을 막아줍니다.</p>
-        <p class="ai"><strong>전문 AI</strong> Otter.ai — 브레인스토밍 내용을 실시간 기록하여 동료들의 헛점을 찌를 명확한 근거 데이터를 놓치지 마세요.</p>
-      </article>
-      <article class="card job">
-        <h3>디자인 / 예술 / 패션 / 건축</h3>
-        <div class="ttl">“팩트로 조형미를 패는(?) 독설 비평가”</div>
+        <p class="ai"><strong>전문 AI</strong> Otter.ai — 브레인스토밍 내용을 실시간 기록하여 동료들의 헛점을 찌를 명확한 근거 데이터를 놓치지 마세요.</p></div></details>
+      <details class="fold"><summary><h3>디자인 / 예술 / 패션 / 건축</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 조형미를 패는(?) 독설 비평가”</p>
         <p>&quot;이 시안은 예쁜 쓰레기네요. 기능은 어디 갔습니까?&quot; 화려한 껍데기보다는 본질과 기능을 강조하며 동료의 시안을 난도질하는 '디자인계의 고든 램지'군요! 똑똑하고 성실해서 이론적 근거는 완벽한데 사회성은 조금 매콤합니다. 예민한 성격 탓에 작은 불균형도 참지 못하지만, 당신의 독설을 견디고 완성된 프로젝트는 반드시 국제 어워드 수준의 퀄리티를 자랑합니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없고 냉소적인 통찰력을 가진 그록과 함께 예술계의 허상을 비판하며 독보적인 비평 로직을 구축하세요.</p>
         <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 날카로운 피드백을 '지적인 카리스마'가 느껴지는 비즈니스 문체로 교정해 협력사와의 파국을 막아줍니다.</p>
-        <p class="ai"><strong>전문 AI</strong> Castmagic — 브레인스토밍 중에 뱉은 당신의 날카로운 아이디어를 AI가 정중한 '디자인 가이드라인'으로 자동 변환해 줍니다.</p>
-      </article>
-      <article class="card job">
-        <h3>의료 / 보건 / 복지 / 상담</h3>
-        <div class="ttl">“팩트로 처방하는 독설 카운슬러”</div>
+        <p class="ai"><strong>전문 AI</strong> Castmagic — 브레인스토밍 중에 뱉은 당신의 날카로운 아이디어를 AI가 정중한 '디자인 가이드라인'으로 자동 변환해 줍니다.</p></div></details>
+      <details class="fold"><summary><h3>의료 / 보건 / 복지 / 상담</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 처방하는 독설 카운슬러”</p>
         <p>&quot;울어도 병은 안 낫습니다. 처방대로 운동부터 하세요.&quot; 냉철한 논리로 환자를 압도하는 '의료계의 고든 램지'군요! 똑똑하고 성실해서 실력은 완벽한데, 감성적인 호소보다는 객관적인 수치로 환자를 설득합니다. 예민한 성격 탓에 비협조적인 환자에게는 날카로운 독설을 날리기도 하지만, 그 카리스마에 압도된 환자들은 치료 순응도가 가장 높습니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없고 냉소적인 분석력을 가진 그록과 함께 보건 정책의 허상을 파악하며 독보적인 치료 전략을 구축하세요.</p>
         <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 날카로운 소견서를 '전문적이고 신뢰감 있는 문체'로 교정해 불필요한 마찰을 줄이세요.</p>
-        <p class="ai"><strong>전문 AI</strong> Otter.ai — 진료 내용을 실시간 기록하여 환자의 사소한 거짓말이나 증상 변화를 논리적 근거로 포착하세요.</p>
-      </article>
-      <article class="card job">
-        <h3>법률 / 공공 / 경찰 / 소방 / 군인</h3>
-        <div class="ttl">“팩트로 범죄 패는(?) 독설 프로파일러”</div>
+        <p class="ai"><strong>전문 AI</strong> Otter.ai — 진료 내용을 실시간 기록하여 환자의 사소한 거짓말이나 증상 변화를 논리적 근거로 포착하세요.</p></div></details>
+      <details class="fold"><summary><h3>법률 / 공공 / 경찰 / 소방 / 군인</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 범죄 패는(?) 독설 프로파일러”</p>
         <p>&quot;범행 동기가 너무 유치하네요. 논리적으로 말이 된다고 생각합니까?&quot; 차가운 이성으로 범죄자의 심리를 해부하는 '현장판 고든 램지'군요! 똑똑하고 성실해서 프로파일링 실력은 완벽한데, 비논리적인 수사 방향에는 동료에게도 날카로운 독설을 날립니다. 예민한 성격 탓에 작은 단서 하나도 그냥 넘어가지 않으며, 그 카리스마에 압도된 범죄자들은 스스로 자백의 길을 걷습니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없고 냉소적인 분석력을 가진 그록과 함께 현재 사회 범죄 트렌드를 파헤치며 독보적인 수사 논리를 구축하세요.</p>
         <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 날카로운 수사 보고서를 '객관적이고 신뢰감 있는 문체'로 교정해 법정에서 무적의 논리를 완성하세요.</p>
-        <p class="ai"><strong>전문 AI</strong> Otter.ai — 심문 내용을 실시간 기록하여 피의자가 뱉은 사소한 모순을 논리적 근거로 포착하세요.</p>
-      </article>
-      <article class="card job">
-        <h3>1인 창업 / 프리랜서</h3>
-        <div class="ttl">“퀄리티 앞에서는 타협하지 않는 프리랜서 영상 감독”</div>
+        <p class="ai"><strong>전문 AI</strong> Otter.ai — 심문 내용을 실시간 기록하여 피의자가 뱉은 사소한 모순을 논리적 근거로 포착하세요.</p></div></details>
+      <details class="fold"><summary><h3>1인 창업 / 프리랜서</h3><span>Adobe Premiere Pro</span></summary><div>
+        <p class="ttl">“퀄리티 앞에서는 타협하지 않는 프리랜서 영상 감독”</p>
         <p>프레임 하나, 색감 하나까지 직접 확인하는 프리랜서 영상 감독이군요. 감각과 실행력이 뛰어나고 클라이언트 앞에서도 할 말은 하지만, 높은 기준만큼 스트레스도 커서 마감과 수정 요청 앞에서 쉽게 날이 섭니다.</p>
         <p class="ai"><strong>메인 AI</strong> Adobe Premiere Pro — 음성 기반 편집, 자동 자막, 음향 보정으로 반복 작업 시간을 줄여 줍니다.</p>
         <p class="ai"><strong>전문 AI</strong> Frame.io — 영상 위에 바로 피드백을 받아 수정 요청을 명확하게 관리합니다.</p>
-        <p class="ai"><strong>전문 AI</strong> ChatGPT — 견적서, 계약 조건, 클라이언트 답장 초안을 차분하게 정리해 줍니다.</p>
-      </article>
-      <article class="card job">
-        <h3>은퇴자 / 시니어 라이프</h3>
-        <div class="ttl">“팩트로 동네 패는(?) 독설 비평가”</div>
+        <p class="ai"><strong>전문 AI</strong> ChatGPT — 견적서, 계약 조건, 클라이언트 답장 초안을 차분하게 정리해 줍니다.</p></div></details>
+      <details class="fold"><summary><h3>은퇴자 / 시니어 라이프</h3><span>Grok</span></summary><div>
+        <p class="ttl">“팩트로 동네 패는(?) 독설 비평가”</p>
         <p>&quot;이 아파트 관리비 산정 방식은 논리적으로 오류가 있네요. 소장님 나오시죠.&quot; 차가운 이성으로 지역 사회의 부조리를 짚어내는 '재야의 고든 램지'군요! 똑똑하고 성실해서 관련 법규 지식은 완벽한데, 무책임한 이웃이나 행정에는 날카로운 독설을 날립니다. 예민한 성격 탓에 작은 불공정도 참지 못하지만, 당신의 독설 덕분에 우리 동네의 공공 서비스는 전국 최고 수준입니다.</p>
         <p class="ai"><strong>메인 AI</strong> Grok — 거침없고 냉소적인 그록과 함께 현재 사회 이슈를 분석하며 논리적인 민원 제기 근거를 구축하세요.</p>
         <p class="ai"><strong>전문 AI</strong> Grammarly — 당신의 날카로운 민원이나 비판 게시글을 '품격 있고 신뢰감 있는 문체'로 교정해 불필요한 감정 소모를 줄여줍니다.</p>
-        <p class="ai"><strong>전문 AI</strong> Otter.ai — 입주자 대표 회의나 공청회 내용을 실시간 기록하여 관계자의 사소한 거짓말을 논리적 증거로 포착하세요.</p>
-      </article>
+        <p class="ai"><strong>전문 AI</strong> Otter.ai — 입주자 대표 회의나 공청회 내용을 실시간 기록하여 관계자의 사소한 거짓말을 논리적 증거로 포착하세요.</p></div></details>
     </div>
   </section>
 
   <section aria-labelledby="type-faq-h">
     <h2 id="type-faq-h">예민한 독설가 장인 자주 묻는 질문</h2>
-    <div class="faq-list">
-      <article class="card">
-        <h3>예민한 독설가 장인(11100) 유형은 어떤 성향인가요?</h3>
-        <p>예민한 독설가 장인(11100)는 ‘완벽한 결과물을 내놓으며 주변을 공포에 떨게 함’ 특징을 보이는 유형으로, Big Five(OCEAN) 기준으로 높은 차원은 개방성·성실성·외향성, 낮은 차원은 친화성·정서안정성입니다. 같은 5자리 코드라도 각 차원 점수(%)의 높낮이에 따라 실제 일하는 방식은 조금씩 달라집니다.</p>
-      </article>
-      <article class="card">
-        <h3>이 검사는 어떤 근거를 바탕으로 하며 얼마나 정확한가요?</h3>
-        <p>현대 성격심리학에서 널리 검증된 Big Five(5요인) 모델을 바탕으로, 학술 연구에 쓰이는 공개 문항 저장소 IPIP(International Personality Item Pool) 프레임워크를 참조해 한국어 25문항으로 구성했습니다. 다만 본 검사는 의학적·심리적 진단이 아니라 성향 경향과 AI 도구 활용 방향을 살펴보는 참고용 검사입니다.</p>
-      </article>
-      <article class="card">
-        <h3>테스트는 무료인가요? 소요 시간은 얼마나 걸리나요?</h3>
-        <p>네, 회원가입이나 결제 없이 무료로 이용할 수 있습니다. 총 25문항으로 이루어져 있어 보통 약 3분이면 완료되며, 마지막에 직업군을 선택하면 내 OCEAN 점수와 맞춤 AI 추천을 바로 확인할 수 있습니다.</p>
-      </article>
-      <article class="card">
-        <h3>MBTI와 OCEAN(빅파이브) 유형은 무엇이 다른가요?</h3>
-        <p>MBTI가 성향을 양자택일형 16가지 유형으로 분류한다면, 빅파이브(OCEAN)는 개방성(O)·성실성(C)·외향성(E)·친화성(A)·정서안정성(N) 다섯 가지 차원을 각각 연속 점수(0~100%)로 측정합니다. 이 페이지의 11100 코드는 50% 기준을 요약한 안내표이며, 실제 검사 결과에서는 각 차원의 세부 퍼센트를 함께 확인할 수 있습니다.</p>
-      </article>
+    <div class="folds">
+      <details class="fold"><summary><h3>예민한 독설가 장인(11100) 유형은 어떤 성향인가요?</h3></summary><div><p>예민한 독설가 장인(11100)는 ‘완벽한 결과물을 내놓으며 주변을 공포에 떨게 함’ 특징을 보이는 유형으로, Big Five(OCEAN) 기준으로 높은 차원은 개방성·성실성·외향성, 낮은 차원은 친화성·정서안정성입니다. 같은 5자리 코드라도 각 차원 점수(%)의 높낮이에 따라 실제 일하는 방식은 조금씩 달라집니다.</p></div></details>
+      <details class="fold"><summary><h3>이 검사는 어떤 근거를 바탕으로 하며 얼마나 정확한가요?</h3></summary><div><p>현대 성격심리학에서 널리 검증된 Big Five(5요인) 모델을 바탕으로, 학술 연구에 쓰이는 공개 문항 저장소 IPIP(International Personality Item Pool) 프레임워크를 참조해 한국어 25문항으로 구성했습니다. 다만 본 검사는 의학적·심리적 진단이 아니라 성향 경향과 AI 도구 활용 방향을 살펴보는 참고용 검사입니다.</p></div></details>
+      <details class="fold"><summary><h3>테스트는 무료인가요? 소요 시간은 얼마나 걸리나요?</h3></summary><div><p>네, 회원가입이나 결제 없이 무료로 이용할 수 있습니다. 총 25문항으로 이루어져 있어 보통 약 3분이면 완료되며, 마지막에 직업군을 선택하면 내 OCEAN 점수와 맞춤 AI 추천을 바로 확인할 수 있습니다.</p></div></details>
+      <details class="fold"><summary><h3>MBTI와 OCEAN(빅파이브) 유형은 무엇이 다른가요?</h3></summary><div><p>MBTI가 성향을 양자택일형 16가지 유형으로 분류한다면, 빅파이브(OCEAN)는 개방성(O)·성실성(C)·외향성(E)·친화성(A)·정서안정성(N) 다섯 가지 차원을 각각 연속 점수(0~100%)로 측정합니다. 이 페이지의 11100 코드는 50% 기준을 요약한 안내표이며, 실제 검사 결과에서는 각 차원의 세부 퍼센트를 함께 확인할 수 있습니다.</p></div></details>
     </div>
-    <aside class="card evidence-box">
-      <h3>근거 및 참고 문헌</h3>
+    <div class="folds"><details class="fold"><summary><h3>근거 및 참고 문헌</h3></summary><div>
       <p>본 페이지의 성향 구조는 심리학의 5요인 모델(Big Five / OCEAN)을 참고해 설계했습니다. 의학적·임상적 진단이 아니며 자기 이해와 AI 활용 참고용입니다.</p>
       <ul>
         <li><a href="https://ipip.ori.org/" target="_blank" rel="noopener noreferrer">IPIP (International Personality Item Pool)</a> — 학술 연구용 공개 성격 측정 문항 저장소</li>
         <li><a href="https://eric.ed.gov/?id=EJ495688" target="_blank" rel="noopener noreferrer">Goldberg, L. R. (1992)</a>, “The development of markers for the Big-Five factor structure,” <em>Psychological Assessment</em>, 4(1), 26–42</li>
         <li><a href="https://doi.org/10.1016/0191-8869(92)90236-I" target="_blank" rel="noopener noreferrer">Costa, P. T. Jr., &amp; McCrae, R. R. (1992)</a>, “Four ways five factors are basic,” <em>Personality and Individual Differences</em>, 13(6), 653–665 (NEO-PI-R 및 5요인 모델)</li>
       </ul>
-    </aside>
+    </div></details></div>
   </section>
 
   <div class="cta">
@@ -263,8 +236,7 @@
   </section>
 
   <section>
-    <h2>OCEAN 32가지 유형 전체</h2>
-    <ul class="all"><li><a href="/types/11111/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m11" transform="rotate(288)"/></svg>천상계 올라운더 리더</a></li><li><a href="/types/11110/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>열정 넘치는 유리멘탈 대장</a></li><li><a href="/types/11101/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m11" transform="rotate(288)"/></svg>냉철한 야망가 CEO</a></li><li><span class="cur" aria-current="page"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>예민한 독설가 장인</span></li><li><a href="/types/11011/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m11" transform="rotate(288)"/></svg>조용히 세상을 바꾸는 천재</a></li><li><a href="/types/11010/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>섬세한 은둔형 예술가</a></li><li><a href="/types/11001/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m11" transform="rotate(288)"/></svg>차가운 두뇌의 고고한 학자</a></li><li><a href="/types/11000/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>까칠한 디테일의 악마</a></li><li><a href="/types/10111/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m11" transform="rotate(288)"/></svg>낙천적인 아이디어 뱅크</a></li><li><a href="/types/10110/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>사랑받는 허당 리더</a></li><li><a href="/types/10101/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m11" transform="rotate(288)"/></svg>실행력 갑, 필드의 승부사</a></li><li><a href="/types/10100/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>충동적인 마이웨이 리틀 잡스</a></li><li><a href="/types/10011/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m11" transform="rotate(288)"/></svg>꿈꾸는 방구석 철학자</a></li><li><a href="/types/10010/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>마음 약한 공상가</a></li><li><a href="/types/10001/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m11" transform="rotate(288)"/></svg>조용한 혁명가 (독립 연구원)</a></li><li><a href="/types/10000/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>비판적인 고독한 천재</a></li><li><a href="/types/01111/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m10" transform="rotate(288)"/></svg>따뜻한 원칙주의 리더</a></li><li><a href="/types/01110/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>걱정 많은 수호천사</a></li><li><a href="/types/01101/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m10" transform="rotate(288)"/></svg>강력한 카리스마 관리자</a></li><li><a href="/types/01100/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>깐깐한 시어머니 스타일</a></li><li><a href="/types/01011/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m10" transform="rotate(288)"/></svg>성실한 조력자 (인간 교과서)</a></li><li><a href="/types/01010/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>소심한 성실쟁이</a></li><li><a href="/types/01001/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m10" transform="rotate(288)"/></svg>냉정한 관리의 달인</a></li><li><a href="/types/01000/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>철저한 개인주의 관리자</a></li><li><a href="/types/00111/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m10" transform="rotate(288)"/></svg>긍정 파워 행동파</a></li><li><a href="/types/00110/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>사람 좋은 허허실실 리더</a></li><li><a href="/types/00101/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m10" transform="rotate(288)"/></svg>저돌적인 결과 지향가</a></li><li><a href="/types/00100/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>본능적인 승부사</a></li><li><a href="/types/00011/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m10" transform="rotate(288)"/></svg>평화로운 나무늘보</a></li><li><a href="/types/00010/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>소외된 순정파</a></li><li><a href="/types/00001/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m10" transform="rotate(288)"/></svg>냉소적인 현실주의자</a></li><li><a href="/types/00000/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>고집불통 은둔자</a></li></ul>
+    <details class="fold is-all"><summary><h2>OCEAN 32가지 유형 전체</h2></summary><div><ul class="all"><li><a href="/types/11111/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m11" transform="rotate(288)"/></svg>천상계 올라운더 리더</a></li><li><a href="/types/11110/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>열정 넘치는 유리멘탈 대장</a></li><li><a href="/types/11101/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m11" transform="rotate(288)"/></svg>냉철한 야망가 CEO</a></li><li><span class="cur" aria-current="page"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>예민한 독설가 장인</span></li><li><a href="/types/11011/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m11" transform="rotate(288)"/></svg>조용히 세상을 바꾸는 천재</a></li><li><a href="/types/11010/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>섬세한 은둔형 예술가</a></li><li><a href="/types/11001/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m11" transform="rotate(288)"/></svg>차가운 두뇌의 고고한 학자</a></li><li><a href="/types/11000/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m11" transform="rotate(0)"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>까칠한 디테일의 악마</a></li><li><a href="/types/10111/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m11" transform="rotate(288)"/></svg>낙천적인 아이디어 뱅크</a></li><li><a href="/types/10110/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>사랑받는 허당 리더</a></li><li><a href="/types/10101/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m11" transform="rotate(288)"/></svg>실행력 갑, 필드의 승부사</a></li><li><a href="/types/10100/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>충동적인 마이웨이 리틀 잡스</a></li><li><a href="/types/10011/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m11" transform="rotate(288)"/></svg>꿈꾸는 방구석 철학자</a></li><li><a href="/types/10010/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>마음 약한 공상가</a></li><li><a href="/types/10001/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m11" transform="rotate(288)"/></svg>조용한 혁명가 (독립 연구원)</a></li><li><a href="/types/10000/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m10" transform="rotate(0)"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m01" transform="rotate(288)" opacity=".38"/></svg>비판적인 고독한 천재</a></li><li><a href="/types/01111/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m10" transform="rotate(288)"/></svg>따뜻한 원칙주의 리더</a></li><li><a href="/types/01110/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>걱정 많은 수호천사</a></li><li><a href="/types/01101/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m10" transform="rotate(288)"/></svg>강력한 카리스마 관리자</a></li><li><a href="/types/01100/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m11" transform="rotate(72)"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>깐깐한 시어머니 스타일</a></li><li><a href="/types/01011/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m10" transform="rotate(288)"/></svg>성실한 조력자 (인간 교과서)</a></li><li><a href="/types/01010/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>소심한 성실쟁이</a></li><li><a href="/types/01001/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m10" transform="rotate(288)"/></svg>냉정한 관리의 달인</a></li><li><a href="/types/01000/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m01" transform="rotate(0)" opacity=".38"/><use href="#oc-m10" transform="rotate(72)"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>철저한 개인주의 관리자</a></li><li><a href="/types/00111/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m10" transform="rotate(288)"/></svg>긍정 파워 행동파</a></li><li><a href="/types/00110/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m11" transform="rotate(144)"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>사람 좋은 허허실실 리더</a></li><li><a href="/types/00101/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m10" transform="rotate(288)"/></svg>저돌적인 결과 지향가</a></li><li><a href="/types/00100/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m01" transform="rotate(72)" opacity=".38"/><use href="#oc-m10" transform="rotate(144)"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>본능적인 승부사</a></li><li><a href="/types/00011/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m11" transform="rotate(216)"/><use href="#oc-m10" transform="rotate(288)"/></svg>평화로운 나무늘보</a></li><li><a href="/types/00010/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m01" transform="rotate(144)" opacity=".38"/><use href="#oc-m10" transform="rotate(216)"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>소외된 순정파</a></li><li><a href="/types/00001/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m01" transform="rotate(216)" opacity=".38"/><use href="#oc-m10" transform="rotate(288)"/></svg>냉소적인 현실주의자</a></li><li><a href="/types/00000/"><svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true"><use href="#oc-m00" transform="rotate(0)" opacity=".38"/><use href="#oc-m00" transform="rotate(72)" opacity=".38"/><use href="#oc-m00" transform="rotate(144)" opacity=".38"/><use href="#oc-m00" transform="rotate(216)" opacity=".38"/><use href="#oc-m00" transform="rotate(288)" opacity=".38"/></svg>고집불통 은둔자</a></li></ul></div></details>
   </section>
 
   <aside class="compare-entry-box">
