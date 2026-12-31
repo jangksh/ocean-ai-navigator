@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Big Five Score Meaning: What Your 5 Scores Mean","description":"Just took a free 3-minute Big Five test? Learn what each OCEAN percentage means, how to read scores near 50%, and how to use your type code without a label.","inLanguage":"en","datePublished":"2026-11-18","dateModified":"2026-12-21","image":"https://thepersonalityai.com/og-image.png","author":{"@type":"Organization","name":"OCEAN AI Navigator","url":"https://thepersonalityai.com/"},"publisher":{"@type":"Organization","name":"OCEAN AI Navigator","url":"https://thepersonalityai.com/","logo":{"@type":"ImageObject","url":"https://thepersonalityai.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://thepersonalityai.com/en/blog/interpret-big-five-scores/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Big Five Score Meaning: What Your 5 Scores Mean","description":"Just took a free 3-minute Big Five test? Learn what each OCEAN percentage means, how to read scores near 50%, and how to use your type code without a label.","inLanguage":"en","datePublished":"2026-11-18","dateModified":"2026-12-30","image":"https://thepersonalityai.com/og-image.png","author":{"@type":"Organization","name":"OCEAN AI Navigator","url":"https://thepersonalityai.com/"},"publisher":{"@type":"Organization","name":"OCEAN AI Navigator","url":"https://thepersonalityai.com/","logo":{"@type":"ImageObject","url":"https://thepersonalityai.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://thepersonalityai.com/en/blog/interpret-big-five-scores/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a high score on a Big Five trait good and a low score bad?","acceptedAnswer":{"@type":"Answer","text":"No. Each end of a scale has strengths and costs that depend on the situation. For example, a high Conscientiousness score can help with reliability and can also make flexibility harder; a lower one can fit improvisation and can make routine upkeep harder."}},{"@type":"Question","name":"What does a score near 50% mean?","acceptedAnswer":{"@type":"Answer","text":"It means you sit near the middle of the scale for that trait, so you may recognize yourself in both directions. On OCEAN AI Navigator the type code uses a 50% cutoff, so a score just above or below 50% can flip a digit even though your actual pattern barely changed."}},{"@type":"Question","name":"Why does OCEAN AI Navigator also give me a five-digit type code?","acceptedAnswer":{"@type":"Answer","text":"The 32 codes are a shorthand: each of the five dimensions is marked 1 at or above 50% and 0 below. Read the percentages first and treat the type page as a commentary, especially when a score is close to the cutoff."}},{"@type":"Question","name":"Can my Big Five scores change?","acceptedAnswer":{"@type":"Answer","text":"Possibly. Answers can shift with mood, sleep, and what you had in mind when you answered, and a short questionnaire is a snapshot. Retaking it later and comparing the pattern is more informative than treating one result as fixed."}},{"@type":"Question","name":"How accurate is a 25-item test?","acceptedAnswer":{"@type":"Answer","text":"A 25-item IPIP-style form is a brief snapshot designed to take about three minutes. Longer inventories generally give more detailed results, so treat a short test as a starting point for reflection rather than a precise measurement."}},{"@type":"Question","name":"Which score should I look at first?","acceptedAnswer":{"@type":"Answer","text":"Start with the score that surprised you most, then check it against a concrete example from your own life. A score you cannot connect to any real situation is worth holding loosely or retaking later."}},{"@type":"Question","name":"Is this a psychological diagnosis?","acceptedAnswer":{"@type":"Answer","text":"No. OCEAN AI Navigator is a reference tool for self-understanding, not a medical, clinical, or employment-selection instrument."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OCEAN AI Navigator","item":"https://thepersonalityai.com/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://thepersonalityai.com/en/blog/"},{"@type":"ListItem","position":3,"name":"Interpret your Big Five scores","item":"https://thepersonalityai.com/en/blog/interpret-big-five-scores/"}]}</script>
 <style>
@@ -77,6 +77,7 @@ footer{max-width:880px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:va
 @media(max-width:560px){.hero{padding:28px 18px}.card{padding:18px}.site-header .in{padding:12px 16px}.site-header nav a,.site-header nav .lang-switch{margin-left:10px}.cta-top{padding:14px;text-align:center;justify-content:center}.cta-top p{flex-basis:100%}.cta-top .btn{width:100%;text-align:center;white-space:normal}}
 </style>
 <link rel="stylesheet" href="/site.css">
+<script src="/ai_prompt.js" defer></script>
 </head>
 <body>
 <header class="site-header"><div class="in"><a class="logo" href="/en/"><img src="/logo.svg" alt="OCEAN AI Navigator" width="184" height="40"></a><nav><a class="mn" href="/en/?view=about">About OCEAN</a><a class="mn" href="/en/?view=personas">Persona Types</a><a class="mn" href="/en/?view=tools">AI Tools</a><a href="/en/blog/">Blog</a><a class="go" href="/en/?start=1&amp;lang=en">Start the test</a><a class="lang-switch" href="/blog/" hreflang="ko" lang="ko">KO</a></nav></div></header>
@@ -87,31 +88,82 @@ footer{max-width:880px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:va
     <p class="eyebrow">Guide · Big Five / OCEAN</p>
     <h1>How to Interpret Your Big Five Scores (Without Turning Them Into a Label)</h1>
     <p class="lead">Your result is five percentages. Here is how to read them as a pattern, not a verdict.</p>
-    <p class="meta" style="margin-bottom:4px">Published November 18, 2026 · About a 6-minute read</p>
-    <p class="meta">Last updated: <time datetime="2026-12-21">2026-12-21</time></p>
+    <p class="meta" style="margin-bottom:4px">Published November 18, 2026 · 1-minute summary · 6-minute full read</p>
+    <p class="meta">Last updated: <time datetime="2026-12-30">2026-12-30</time></p>
     <a class="btn" href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=interpret-big-five&amp;utm_content=hero">Take the free 25-item test →</a>
   </div>
 
-  <section>
-    <p>You finish a Big Five test and get five numbers, and maybe a code or a name. The natural next step is to compress them into one sentence: “I’m an introvert,” “I’m low on agreeableness.” This guide is about resisting that step. The numbers describe tendencies across situations; they do not describe who you are.</p>
-    <p>If you have not taken the test yet, the <a href="/en/">OCEAN AI Navigator Big Five test</a> is free, has 25 items, and is designed to take about three minutes. If you want to apply a result to work, the companion piece is <a href="/en/blog/big-five-personality-test-for-careers/">Big Five Personality Test for Careers</a>.</p>
+  <section class="brief">
+    <h2>In 3 lines</h2>
+    <dl>
+      <div><dt>Read the pattern</dt><dd>Look at all five scores together, not one at a time.</dd></div>
+      <div><dt>High is not “good”</dt><dd>Each end of a scale has a benefit and a cost.</dd></div>
+      <div><dt>Near 50%</dt><dd>You are in the middle. That is a real result, not a blurry one.</dd></div>
+    </dl>
   </section>
 
+  <section>
+    <h2>What higher and lower can mean</h2>
+    <table class="env">
+      <thead><tr><th>Trait</th><th>Higher</th><th>Lower</th></tr></thead>
+      <tbody>
+        <tr><th>Openness</th><td>Curious; may lose interest in routine</td><td>Steady; slower to adopt new ways</td></tr>
+        <tr><th>Conscientiousness</th><td>Reliable; dislikes last-minute change</td><td>Flexible; needs outside structure</td></tr>
+        <tr><th>Extraversion</th><td>Energy from people</td><td>Energy from quiet focus</td></tr>
+        <tr><th>Agreeableness</th><td>Cooperative; may give in too often</td><td>Direct; may cause friction</td></tr>
+        <tr><th>Emotional Stability</th><td>Stress passes quickly</td><td>Notices risks and feelings more strongly</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Check your result in 4 steps</h2>
+    <ol>
+      <li>Pick the score that surprised you most.</li>
+      <li>Think of one real situation that fits it.</li>
+      <li>Ask someone who knows you if it sounds right.</li>
+      <li>Retake the test another day and compare the pattern, not the exact numbers.</li>
+    </ol>
+  </section>
+
+  <section>
   <div class="cta-slot">
     <aside class="cta-top" data-cta-position="top" data-page-type="blog">
       <p>Take the free Big Five test · 25 questions · ~3&nbsp;min</p>
       <a class="btn" href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=interpret-big-five&amp;utm_content=top">Start the test →</a>
     </aside>
   </div>
-
-  <section>
-    <h2>1. Read the five scores as a pattern, not five verdicts</h2>
-    <p>Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism are five separate dimensions. OCEAN AI Navigator presents the last one in the direction of emotional stability, so check which direction a label on your result page uses before you compare it with other tests, where a high score on that scale can mean the opposite.</p>
-    <p>Start by looking at the whole profile. Which scores stand out as clearly high or low, and which sit in the middle? Two people with the same Extraversion score can behave very differently if their Conscientiousness or emotional-stability scores differ. The interesting information is usually in the combination.</p>
   </section>
 
   <section>
-    <h2>2. High and low are descriptions, not grades</h2>
+    <h2>AI tools to try first, by trait</h2>
+    <ol class="ai3">
+      <li><details class="fold" open><summary><b>Notion AI</b><span>Higher Conscientiousness · Organize tasks and notes</span></summary><div class="aip"><p>Keep notes and plans in one place, then search or summarize them.</p><pre>Turn these notes into a table of tasks, owners and due dates. Write “to confirm” where something is missing.
+Notes: [paste]</pre><a href="https://www.notion.com/product/ai" target="_blank" rel="noopener noreferrer" data-ai-copy="interpret-big-five-scores_0">Copy and open Notion AI ↗</a><button type="button" data-ai-copy="interpret-big-five-scores_0">Copy only</button></div></details></li>
+      <li><details class="fold"><summary><b>Perplexity</b><span>Higher Openness · Explore a new subject</span></summary><div class="aip"><p>Answers come with source links, so you can keep following your curiosity.</p><pre>Explain [topic] to a beginner. Give me the 5 things to know and 2 points people disagree on, with sources.
+Include one unexpected option too.</pre><a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer" data-ai-copy="interpret-big-five-scores_1">Copy and open Perplexity ↗</a><button type="button" data-ai-copy="interpret-big-five-scores_1">Copy only</button></div></details></li>
+      <li><details class="fold"><summary><b>Claude</b><span>Lower Extraversion · Work through long writing</span></summary><div class="aip"><p>Upload a document and improve the draft in writing, at your own pace.</p><pre>Point out 3 unclear sentences in this draft and fix them in my own voice. Add one line on why you changed each.
+Draft: [paste]
+Lay it out so I can handle it in writing, without a meeting.</pre><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" data-ai-copy="interpret-big-five-scores_2">Copy and open Claude ↗</a><button type="button" data-ai-copy="interpret-big-five-scores_2">Copy only</button></div></details></li>
+    </ol>
+    <p class="muted">These are our own editorial picks, not measured results. Add all five scores and your job to get a closer match.</p>
+    <p><a class="btn" href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=interpret-big-five&amp;utm_content=ai">Find the AI for my scores · 3 min →</a></p>
+  </section>
+
+  <section>
+    <h2>More detail</h2>
+    <div class="folds">
+    <details class="fold"><summary><h2>Introduction</h2></summary><div>
+    <p>You finish a Big Five test and get five numbers, and maybe a code or a name. The natural next step is to compress them into one sentence: “I’m an introvert,” “I’m low on agreeableness.” This guide is about resisting that step. The numbers describe tendencies across situations; they do not describe who you are.</p>
+    <p>If you have not taken the test yet, the <a href="/en/">OCEAN AI Navigator Big Five test</a> is free, has 25 items, and is designed to take about three minutes. If you want to apply a result to work, the companion piece is <a href="/en/blog/big-five-personality-test-for-careers/">Big Five Personality Test for Careers</a>.</p>
+    </div></details>
+    <details class="fold"><summary><h2>1. Read the five scores as a pattern, not five verdicts</h2></summary><div>
+    
+    <p>Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism are five separate dimensions. OCEAN AI Navigator presents the last one in the direction of emotional stability, so check which direction a label on your result page uses before you compare it with other tests, where a high score on that scale can mean the opposite.</p>
+    <p>Start by looking at the whole profile. Which scores stand out as clearly high or low, and which sit in the middle? Two people with the same Extraversion score can behave very differently if their Conscientiousness or emotional-stability scores differ. The interesting information is usually in the combination.</p>
+    </div></details>
+    <details class="fold"><summary><h2>2. High and low are descriptions, not grades</h2></summary><div>
+    
     <p>Every point on a scale has a typical benefit and a typical cost. A few examples, offered as prompts and not as rules:</p>
     <ul>
       <li><strong>Openness.</strong> Higher can mean curiosity and comfort with ambiguity, and can also mean losing interest once a task becomes routine. Lower can mean steadiness with proven methods, and can mean slower adoption of unfamiliar ones.</li>
@@ -120,28 +172,24 @@ footer{max-width:880px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:va
       <li><strong>Agreeableness.</strong> Higher can mean cooperation and trust, and can also mean over-accommodating. Lower can mean directness, and can also mean friction you did not intend.</li>
       <li><strong>Emotional stability.</strong> Higher often means stress passes quickly; lower often means you notice risks and feelings more strongly, which can be useful in some jobs and tiring in others.</li>
     </ul>
-  </section>
-
-  <section>
-    <h2>3. Treat the middle of a scale as real information</h2>
+    </div></details>
+    <details class="fold"><summary><h2>3. Treat the middle of a scale as real information</h2></summary><div>
+    
     <p>A score near 50% is not a failed or blurry result. It usually means you can act in either direction depending on context. Many people feel they are “both” on a trait, and a middle score is consistent with that feeling.</p>
     <p>It also matters for type codes. OCEAN AI Navigator uses a 50% cutoff: at or above 50% a dimension is marked <code>1</code>, below is <code>0</code>. That produces 32 codes, but a person at 49% and a person at 51% on one trait are almost identical, even though their digits differ. If any of your scores is close to 50%, look at the neighboring type pages as well.</p>
-  </section>
-
-  <section>
-    <h2>4. Use the type code as commentary, not as a label</h2>
+    </div></details>
+    <details class="fold"><summary><h2>4. Use the type code as commentary, not as a label</h2></summary><div>
+    
     <p>The five-digit code is shorthand for which side of the cutoff each dimension fell on, in the order O, C, E, A, emotional stability. It is convenient for reading a descriptive page about a pattern, such as <a href="/en/types/11111/">11111, The Harmonist</a>, <a href="/en/types/01010/">01010, The Turtle</a>, <a href="/en/types/11011/">11011, The Silent Genius</a>, or <a href="/en/types/00000/">00000, The Hermit</a>. Use the page to get vocabulary and ideas, then check each sentence against your own experience. Keep what fits and drop what does not. For a full list of the 32 codes and how they relate to each other, see <a href="/en/blog/ocean-personality-types-explained/">The 32 OCEAN Types, Explained</a>.</p>
     <p>Avoid saying “I am a 10101.” Saying “my profile landed on the 10101 side of the cutoffs this time” is more accurate, and it leaves room for the result to move. If you want to see how a pattern might translate to work, <a href="/en/types/10101/">The Executor (10101)</a> and <a href="/en/types/01101/">The Anchor (01101)</a> are examples of pages written for that.</p>
-  </section>
-
-  <section>
-    <h2>5. Remember what a short test can and cannot show</h2>
+    </div></details>
+    <details class="fold"><summary><h2>5. Remember what a short test can and cannot show</h2></summary><div>
+    
     <p>The OCEAN AI Navigator test is a 25-item, IPIP-style form that takes about three minutes. That is a quick snapshot. Longer inventories generally allow finer detail, so use a short result as a starting point and not as a precise measurement.</p>
     <p>Your answers can also shift with your mood, your sleep, or the context you had in mind, such as work or home. Researchers generally find that broad personality traits are fairly stable in adulthood, but a single sitting is still only one sample. If a result surprises you, retake it another day and compare the pattern, not the exact numbers. For what research says about how steady short tests are, see <a href="/en/blog/is-a-free-big-five-test-accurate/">Is a Free Big Five Test Accurate?</a></p>
-  </section>
-
-  <section>
-    <h2>6. A simple way to check your result</h2>
+    </div></details>
+    <details class="fold"><summary><h2>6. A simple way to check your result</h2></summary><div>
+    
     <ol>
       <li><strong>Write down your reading first.</strong> Before looking at the page, note two or three ways you expected to come out.</li>
       <li><strong>Find the surprises.</strong> A surprise is either a blind spot, an answer that depended on context, or noise from a short test.</li>
@@ -149,10 +197,9 @@ footer{max-width:880px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:va
       <li><strong>Pick one behavior to try.</strong> If you scored lower on Conscientiousness, try one external structure for a month. If lower on Extraversion, schedule recovery time after meetings. Treat it as an experiment.</li>
     </ol>
     <p>If you came from MBTI and want to see how its letters compare with Big Five scores, our longer Korean-language comparison is <a href="/blog/mbti-vs-bigfive-ocean/">MBTI vs the Big Five (OCEAN)</a>, and a Korean guide to choosing a free test is <a href="/blog/free-personality-test-career-bigfive/">which free personality test to choose</a>.</p>
-  </section>
-
-  <section>
-    <h2>7. What to do next with your scores</h2>
+    </div></details>
+    <details class="fold"><summary><h2>7. What to do next with your scores</h2></summary><div>
+    
     <p>Once you have read your result as a pattern, turn it into a few small decisions instead of a conclusion about yourself.</p>
     <ol>
       <li><strong>Pick the one or two scores that surprised you.</strong> Surprise is the most useful signal. Ask whether the surprise comes from how you answered, or from a side of yourself you had not named before.</li>
@@ -161,55 +208,42 @@ footer{max-width:880px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:va
       <li><strong>Test it against your work.</strong> Pick one trait and compare it with how you like to work. For Conscientiousness, see <a href="/en/blog/conscientiousness-at-work-job-search/">what a high or low score should change about your job search</a>; for all five traits at work, see <a href="/en/blog/big-five-personality-test-for-careers/">Big Five Personality Test for Careers</a>.</li>
       <li><strong>Retake it later.</strong> Wait a few days or weeks and compare the overall pattern, not single numbers.</li>
     </ol>
-  </section>
-
-  <section>
-    <h2>Common misreadings to avoid</h2>
+    </div></details>
+    <details class="fold"><summary><h2>Common misreadings to avoid</h2></summary><div>
+    
     <ul>
       <li><strong>“Low Agreeableness means I am unkind.”</strong> It describes how much you put your own position ahead of keeping the peace, which can be a strength in negotiation or review work.</li>
       <li><strong>“High Neuroticism means I am weak.”</strong> It describes how strongly stress registers. OCEAN AI Navigator displays the reverse direction, emotional stability, so check which direction a label uses before comparing results across sites.</li>
       <li><strong>“My type code is my identity.”</strong> A code is a 50% cutoff applied to five continuous scores. It is a shorthand and not a category you belong to.</li>
       <li><strong>“Every score must be extreme to be meaningful.”</strong> Many people sit near the middle on several traits, and that is a real result.</li>
     </ul>
-  </section>
-
-  <section>
+    </div></details>
+    <details class="fold"><summary><h2>Related guides</h2></summary><div>
     <p><strong>Related:</strong> To go deeper on one trait, see <a href="/en/blog/extraversion-introversion-at-work-careers/">Introvert or Extravert at Work?</a> for Extraversion, or <a href="/en/blog/conscientiousness-at-work-job-search/">Conscientiousness at Work</a>. For what a personality AI tool actually does with those scores, see <a href="/en/blog/personality-ai/">What Is Personality AI?</a> For Openness, see <a href="/en/blog/openness-to-experience-careers/">Openness to Experience and Careers</a>. To see how interest types like RIASEC fit with your scores, read <a href="/en/blog/riasec-vs-big-five-career-test/">RIASEC vs Big Five: Which Career Test to Use?</a></p>
+    </div></details>
+    </div>
   </section>
 
-  <section>
+  <section class="faq">
     <h2>Frequently asked questions</h2>
-    <div class="faq-list">
-    <div class="card faq-item">
-      <h3>Is a high score on a Big Five trait good and a low score bad?</h3>
-      <p>No. Each end of a scale has strengths and costs that depend on the situation. For example, a high Conscientiousness score can help with reliability and can also make flexibility harder; a lower one can fit improvisation and can make routine upkeep harder.</p>
-    </div>
-    <div class="card faq-item">
-      <h3>What does a score near 50% mean?</h3>
-      <p>It means you sit near the middle of the scale for that trait, so you may recognize yourself in both directions. On OCEAN AI Navigator the type code uses a 50% cutoff, so a score just above or below 50% can flip a digit even though your actual pattern barely changed.</p>
-    </div>
-    <div class="card faq-item">
-      <h3>Why does OCEAN AI Navigator also give me a five-digit type code?</h3>
-      <p>The 32 codes are a shorthand: each of the five dimensions is marked 1 at or above 50% and 0 below. Read the percentages first and treat the type page as a commentary, especially when a score is close to the cutoff.</p>
-    </div>
-    <div class="card faq-item">
-      <h3>Can my Big Five scores change?</h3>
-      <p>Possibly. Answers can shift with mood, sleep, and what you had in mind when you answered, and a short questionnaire is a snapshot. Retaking it later and comparing the pattern is more informative than treating one result as fixed.</p>
-    </div>
-    <div class="card faq-item">
-      <h3>How accurate is a 25-item test?</h3>
-      <p>A 25-item IPIP-style form is a brief snapshot designed to take about three minutes. Longer inventories generally give more detailed results, so treat a short test as a starting point for reflection rather than a precise measurement.</p>
-    </div>
-    <div class="card faq-item">
-      <h3>Which score should I look at first?</h3>
-      <p>Start with the score that surprised you most, then check it against a concrete example from your own life. A score you cannot connect to any real situation is worth holding loosely or retaking later.</p>
-    </div>
-    <div class="card faq-item">
-      <h3>Is this a psychological diagnosis?</h3>
-      <p>No. OCEAN AI Navigator is a reference tool for self-understanding, not a medical, clinical, or employment-selection instrument.</p>
-    </div>
+    <div class="folds">
+      <details class="fold"><summary><h3>Is a high score on a Big Five trait good and a low score bad?</h3></summary><div><p>No. Each end of a scale has strengths and costs that depend on the situation. For example, a high Conscientiousness score can help with reliability and can also make flexibility harder; a lower one can fit improvisation and can make routine upkeep harder.</p>
+    </div></details>
+      <details class="fold"><summary><h3>What does a score near 50% mean?</h3></summary><div><p>It means you sit near the middle of the scale for that trait, so you may recognize yourself in both directions. On OCEAN AI Navigator the type code uses a 50% cutoff, so a score just above or below 50% can flip a digit even though your actual pattern barely changed.</p>
+    </div></details>
+      <details class="fold"><summary><h3>Why does OCEAN AI Navigator also give me a five-digit type code?</h3></summary><div><p>The 32 codes are a shorthand: each of the five dimensions is marked 1 at or above 50% and 0 below. Read the percentages first and treat the type page as a commentary, especially when a score is close to the cutoff.</p>
+    </div></details>
+      <details class="fold"><summary><h3>Can my Big Five scores change?</h3></summary><div><p>Possibly. Answers can shift with mood, sleep, and what you had in mind when you answered, and a short questionnaire is a snapshot. Retaking it later and comparing the pattern is more informative than treating one result as fixed.</p>
+    </div></details>
+      <details class="fold"><summary><h3>How accurate is a 25-item test?</h3></summary><div><p>A 25-item IPIP-style form is a brief snapshot designed to take about three minutes. Longer inventories generally give more detailed results, so treat a short test as a starting point for reflection rather than a precise measurement.</p>
+    </div></details>
+      <details class="fold"><summary><h3>Which score should I look at first?</h3></summary><div><p>Start with the score that surprised you most, then check it against a concrete example from your own life. A score you cannot connect to any real situation is worth holding loosely or retaking later.</p>
+    </div></details>
+      <details class="fold"><summary><h3>Is this a psychological diagnosis?</h3></summary><div><p>No. OCEAN AI Navigator is a reference tool for self-understanding, not a medical, clinical, or employment-selection instrument.</p>
+    </div></details>
     </div>
   </section>
+
 
   <div class="cta">
     <p>Get your five scores, then use this guide to read them.</p>

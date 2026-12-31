@@ -129,3 +129,11 @@ article .fold>div>p:last-child,.mid-cta{margin-top:18px}
 @media(max-width:820px){.env{font-size:16px;border-radius:22px}.env th,.env td{padding:12px 12px}.env th:first-child{padding-left:16px}}
 .hero-start .btn{display:inline-flex!important}
 @media(max-width:820px){.hero-start .btn{display:flex!important}}
+.p-list article.card p:not(.meta):not(.eyebrow),.p-list .card>p:not(.meta){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}.tbl table{min-width:560px}
+@media(max-width:820px){.env{table-layout:fixed;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}.env th:first-child{width:31%}html[lang=en] .env{font-size:15px}html[lang=en] .env th,html[lang=en] .env td{padding:11px 9px}html[lang=en] .env th:first-child{padding-left:14px;width:34%}}
+@media(max-width:820px){
+  html[lang=en] .env,html[lang=en] .env :is(thead,tbody){display:block}html[lang=en] .env tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[lang=en] .env{hyphens:manual;-webkit-hyphens:manual}html[lang=en] .env tbody th:first-child{grid-column:1/-1;width:auto;padding:13px 16px 0}html[lang=en] .env thead th:first-child{display:none}
+  html[lang=en] .env :is(td,thead th){padding:8px 16px 13px;border:0!important}html[lang=en] .env thead th{padding-top:12px}html[lang=en] .env tbody tr+tr{border-top:1px solid #D3E0DC}
+}

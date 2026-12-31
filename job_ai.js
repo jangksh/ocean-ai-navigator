@@ -320,7 +320,13 @@
     keys.forEach(function (k) { var x = GENERAL[k]; if (x && out.length < 3 && !seen[x.tool]) { seen[x.tool] = 1; out.push({ k: k, x: x }); } });
     return out;
   }
-  window.JOB_AI = { tools: TOOLS, jobs: J, style: STYLE, general: GENERAL, pick: pick,
+  // 유형 코드('11010')용 순서: 다섯 성향 중 수가 적은 쪽(남다른 쪽)부터, 그다음 O C E A N 순서
+  function typeKeys(code) {
+    var ks = code.split('').map(function (d, i) { return 'OCEAN'[i] + (d === '1' ? '+' : '-'); });
+    var hi = ks.filter(function (k) { return k[1] === '+'; }), lo = ks.filter(function (k) { return k[1] === '-'; });
+    return hi.length < lo.length ? hi.concat(lo) : lo.concat(hi);
+  }
+  window.JOB_AI = { typeKeys: typeKeys, tools: TOOLS, jobs: J, style: STYLE, general: GENERAL, pick: pick,
     // 성향 문장을 덧붙일 수 있는 대화형 도구
     chat: ['ChatGPT', 'Claude', 'Gemini', 'Gemini Notebook', 'Perplexity', 'Microsoft 365 Copilot', 'MagicSchool'] };
 })();

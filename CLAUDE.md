@@ -66,7 +66,9 @@ getPersonasByJobGroup(jobGroup) // 직업군 전체 페르소나 조회
 4. **Results** → 유형 → OCEAN 점수 막대 → 성향 리포트 → 이메일 → 친구 비교 → 직업 선택 → 그 직업의 AI·쓰는 법·4주 계획 (`jobSectionHTML`, `jobAIHTML`, 데이터 `job_ai.js`). 할 일 순서는 성향 점수로 정렬한다(편집 기준)
 
 - 결과 첫 화면에 AI 3개(`heroAIHTML`)를 먼저 보여 준다. 직업이 없으면 `JOB_AI.pick()`(성향별 1개), 있으면 그 직업의 할 일 상위 3개. 직업 카드는 첫 장만 펼치고 나머지는 접는다.
-- 유형 페이지의 '3줄 요약 + AI 3개 + 접기' 구성은 `build_type_pages.js`의 `SHORT_TYPES`에 든 유형에만 적용된다(현재 11010 시안). 블로그는 `.brief`, `details.fold`, `.env` 표를 쓴다(시안: openness-careers-bigfive).
+- 유형 페이지·블로그 글은 모두 '3줄 요약 → 핵심 → AI 문장 → 접기' 구성이다. 유형 페이지는 `build_type_pages.js`의 `SHORT_TYPES`(현재 'all')로 켠다. 유형별 AI 3개는 `JOB_AI.typeKeys(code)`(남다른 성향부터) → `JOB_AI.pick()`으로 고른다.
+- 새 블로그 글도 같은 뼈대로 쓴다: `.brief`(3줄) → 핵심 표(`table.env`)나 목록 → `.cta-slot` → `ol.ai3`(`data-ai-copy` 버튼, `/ai_prompt.js`) → '더 자세히' `.folds > details.fold` → FAQ `.folds`. 참고: blog/openness-careers-bigfive/.
+- 소개·유형·도구 화면은 `.pg-brief`, `details.pg-fold`로 접는다. 도구 화면의 성향별 문장 10개는 `renderTraitAI()`(데이터 `job_ai.js`).
 
 ## 주요 변수/함수 (index.html)
 | 이름 | 설명 |
