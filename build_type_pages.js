@@ -399,7 +399,15 @@ function shapeSVG(code, mono) {
   return `<svg class="ty" viewBox="-185 -185 370 370" fill="currentColor" aria-hidden="true">${uses}</svg>`;
 }
 
+// 국내 서비스는 영어·스페인어 페이지에서 로마자 상표명으로 보여 준다.
+const KR_TOOL_LATIN = {
+  '캐시노트': 'Cashnote', '네이버 예약': 'Naver Booking', '네이버 스마트플레이스': 'Naver Smart Place',
+  '아이템스카우트': 'Itemscout', '클래스카드': 'Classcard', '스마트스토어 판매자센터': 'Naver Smart Store Seller Center',
+  '배민셀프서비스': 'Baemin Self-Service', '삼쩜삼': '3o3', '아이디어스': 'idus', '스티비': 'Stibee',
+};
+
 function latinName(s) {
+  if (KR_TOOL_LATIN[s]) return KR_TOOL_LATIN[s];
   const cleaned = String(s || '').replace(/[\uac00-\ud7a3]+/g, ' ').replace(/\s+/g, ' ').trim();
   return cleaned || s;
 }
@@ -904,7 +912,7 @@ ${SHAPE_DEFS}
   <div class="hero">
     <div class="shape" data-shape="${code}" data-ground="${ground[0]}" aria-hidden="true">${shapeSVG(code)}</div>
     <div class="ht">
-    <p class="eyebrow">OCEAN ${code} · ${esc(isEs ? nameEn : isEn ? nameKo : nameEn)}</p>
+    <p class="eyebrow">OCEAN ${code}${isEn ? '' : ` · ${esc(nameEn)}`}</p>
     <h1>${esc(name)}</h1>
     <p class="lead">${esc(lead)}</p>
     <p class="updated-meta">${updatedLabel}: <time datetime="${typeUpdated}">${typeUpdated}</time></p>
@@ -1312,6 +1320,16 @@ function homeFaqLdFromStrings(map) {
   return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity };
 }
 
+// 첫 화면 '모양 고르기' 결과 칸의 기본값도 그 언어로 둔다 (스크립트 실행 전·검색엔진이 읽는 글자).
+function localizePickResult(html, lang) {
+  const name = lang === 'es' ? (ES_NAME['10110'] || EN_NAME['10110']) : EN_NAME['10110'];
+  const out = html
+    .replace(/(<h3 id="oc-rn">)[^<]*(<\/h3>)/, (m, x, y) => x + esc(name) + y)
+    .replace('id="oc-ra" href="/types/10110/"', `id="oc-ra" href="/${lang}/types/10110/"`);
+  if (out === html) throw new Error('oc-rn 기본값을 찾지 못했습니다.');
+  return out;
+}
+
 function buildEnHome() {
   let html = read('index.html');
   const strings = extractStrings(html);
@@ -1373,7 +1391,7 @@ ${HREFLANG_END}`;
     if (!html.includes(a)) throw new Error('English home quiz chrome 원문을 찾지 못했습니다: ' + a);
     html = html.replace(a, b);
   });
-  writeFile('en/index.html', html);
+  writeFile('en/index.html', localizePickResult(html, 'en'));
 }
 
 function buildEsHome() {
@@ -1431,7 +1449,7 @@ function buildEsHome() {
     if (!html.includes(a)) throw new Error('Spanish home quiz chrome 원문을 찾지 못했습니다: ' + a);
     html = html.replace(a, b);
   });
-  writeFile('es/index.html', html);
+  writeFile('es/index.html', localizePickResult(html, 'es'));
 }
 
 function buildEnBlogIndex() {
@@ -1562,6 +1580,8 @@ function buildPrivacy() {
     out = out.replace(/<body class="[^"]*">/, '<body class="' + lang + '">');
     out = out.replace(/<p><a href="[^"]*">← thepersonalityai.com<\/a><\/p>/,
       '<p><a href="' + homes[lang] + '">← thepersonalityai.com</a></p>');
+    // 영어·스페인어 페이지에는 자기 언어 블록만 남긴다 (한국어 원본 파일은 세 언어를 모두 가진다).
+    if (lang !== 'ko') out = out.replace(/\n?<div data-l="(en|ko|es)">[\s\S]*?\n<\/div>/g, (m, l) => (l === lang ? m : ''));
     return out;
   }
   html = applySiteLook(html);

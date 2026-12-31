@@ -2391,7 +2391,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
         <button type="button" data-k="3" aria-pressed="true" style="--c:#5CC6E6"><span data-i18n="oc_d3">Amabilidad</span><i class="oc-y" data-i18n="oc_on">Alta</i><i class="oc-n" data-i18n="oc_off">Baja</i><u></u></button>
         <button type="button" data-k="4" aria-pressed="false" style="--c:#7FA79B"><span data-i18n="oc_d4">Estabilidad emocional</span><i class="oc-y" data-i18n="oc_on">Alta</i><i class="oc-n" data-i18n="oc_off">Baja</i><u></u></button>
       </div>
-      <div class="oc-res" aria-live="polite"><h3 id="oc-rn">사랑받는 허당 리더</h3><p id="oc-rs"></p><a id="oc-ra" href="/types/10110/" data-i18n="oc_more">Ver este tipo en detalle</a><button type="button" id="oc-mix" data-i18n="oc_mix">Mezclar</button></div>
+      <div class="oc-res" aria-live="polite"><h3 id="oc-rn">El comodín encantador</h3><p id="oc-rs"></p><a id="oc-ra" href="/es/types/10110/" data-i18n="oc_more">Ver este tipo en detalle</a><button type="button" id="oc-mix" data-i18n="oc_mix">Mezclar</button></div>
     </div>
   </div></section>
 
@@ -3898,7 +3898,7 @@ function toggleLangMenu(ev) {
   if (!menu || !btn) return;
   if (!menu.hidden) { closeLangMenu(); return; }
   menu.innerHTML = SITE_LANGS.map(l =>
-    `<button type="button" role="menuitem" class="lang-menu-item${l.id === window.LANG ? ' is-active' : ''}" data-lang="${l.id}" lang="${l.id}">${l.label}</button>`
+    `<button type="button" role="menuitem" class="lang-menu-item${l.id === window.LANG ? ' is-active' : ''}" data-lang="${l.id}" lang="${l[window.LANG] ? window.LANG : l.id}">${l[window.LANG] || l.label}</button>`
   ).join('');
   menu.hidden = false;
   btn.setAttribute('aria-expanded', 'true');
@@ -4073,7 +4073,7 @@ function shareResultUrl(source, content) {
 
 const SITE_LANGS = [
   { id: 'en', label: 'English', short: 'EN' },
-  { id: 'ko', label: '한국어', short: 'KO' },
+  { id: 'ko', label: '한국어', en: 'Korean', es: 'Coreano', short: 'KO' },
   { id: 'es', label: 'Español', short: 'ES' }
 ];
 
@@ -4106,9 +4106,10 @@ function markHintDismissed(pathLang) {
 function langHintCopy(pathLang, offerLang) {
   const pageName = { ko: 'Korean', en: 'English', es: 'Spanish' };
   const pageNameEs = { ko: 'coreano', en: 'inglés', es: 'español' };
+  // 영어·스페인어 화면에는 한글을 넣지 않는다. 안내 문구는 그 화면의 언어로 쓴다.
   if (offerLang === 'ko') {
-    const where = pathLang === 'en' ? '영어' : pathLang === 'es' ? '스페인어' : '한국어';
-    return { text: '이 페이지는 ' + where + '로 되어 있어요. 한국어로 볼까요?', btn: '한국어로 보기' };
+    if (pathLang === 'es') return { text: 'Esta página también está en coreano.', btn: 'Ver en coreano' };
+    return { text: 'This page is also available in Korean.', btn: 'View in Korean' };
   }
   if (offerLang === 'es') {
     return { text: 'Esta página está en ' + (pageNameEs[pathLang] || pathLang) + '. ¿La ves en español?', btn: 'Seguir en español' };
