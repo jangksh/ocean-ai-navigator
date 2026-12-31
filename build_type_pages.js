@@ -1397,7 +1397,7 @@ function buildEnHome() {
   html = replaceFaqLd(html, homeFaqLdFromStrings(strings.en));
   html = html.replace('<html lang="ko">', '<html lang="en">');
   html = html.replace(/<title>[^<]*<\/title>/, '<title>Free Personality Test (Big Five, 3 Min) | OCEAN AI Navigator</title>');
-  const enDesc = 'A free Big Five (OCEAN) personality test: 20 questions, about 3 minutes. See career directions that fit how you work, plus AI tool ideas for your type.';
+  const enDesc = 'Free 3-minute Big Five (OCEAN) test. Find your personality type, the AI that fits you, and career directions that match how you work.';
   html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(enDesc)}">`);
   html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}/en/">`);
   const hl = `${HREFLANG_START}
