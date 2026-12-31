@@ -99,7 +99,10 @@
 .oc .oc-sam dl div{display:flex;flex-direction:column-reverse;gap:6px}
 .oc .oc-card{background:var(--oc-foam);color:var(--oc-deep);border-radius:36px;padding:clamp(26px,3.6vw,48px)}
 .oc .oc-card header{display:flex;align-items:center;gap:22px;margin-bottom:28px}
-.oc .oc-card header svg{width:104px;height:104px;flex:none}
+.oc .oc-card .oc-mini{position:relative;width:140px;height:140px;flex:none;margin:-18px -12px}
+.oc .oc-card .oc-mini svg{width:104px;height:104px;position:absolute;inset:18px}
+.oc .oc-card .oc-mini.is-3d svg{visibility:hidden}
+@media(max-width:480px){.oc .oc-card .oc-mini{width:112px;height:112px;margin:-10px -8px}.oc .oc-card .oc-mini svg{width:92px;height:92px;inset:10px}}
 .oc .oc-card h3{font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.04em;line-height:1.15}
 .oc .oc-card header p{font-size:15px;font-weight:600}
 .oc .oc-bar{display:grid;grid-template-columns:6.2em 1fr 3em;gap:14px;align-items:center;height:46px;font-weight:700}

@@ -15,7 +15,7 @@
     size(); S.scale = Math.min(1, host.offsetWidth / host.offsetHeight) / 1.9; S.x = 0; S.y = .03;
     if (!drag) { spin.x += spin.vx; spin.y += spin.vy; spin.vx *= .94; spin.vy *= .94; spin.x *= 1 - dt * 1.5; spin.y *= 1 - dt * 1.5; }
     S.rx = -.28 + spin.x + (quiet ? 0 : Math.sin(T * .7) * .07); S.ry = .34 + spin.y + (quiet ? 0 : Math.cos(T * .55) * .13);
-    S.rz = opt.load && !quiet ? -T * 1.1 : quiet ? 0 : -2.2 * Math.exp(-T * 1.7);
+    S.rz = opt.load && !quiet ? -T * 1.1 : quiet ? 0 : -2.2 * Math.exp(-T * 1.7) - (opt.turn || 0) * T;
     for (let i = 0; i < 5; i++) {
       const ready = T > (opt.load ? .1 + i * .5 : .1 + i * .1);
       for (let j = 0; j < 4; j++) { if (quiet) off[i][j] = 0; else if (ready) { vel[i][j] += (-off[i][j] * 46 - vel[i][j] * 9.5) * dt; off[i][j] += vel[i][j] * dt; } }
