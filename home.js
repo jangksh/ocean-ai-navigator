@@ -28,6 +28,11 @@
   const card = $('heroSample');
   if (!still.matches && 'IntersectionObserver' in window) { card.classList.add('oc-wait'); const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { card.classList.remove('oc-wait'); seen.disconnect(); } }), { threshold: .35 }); seen.observe(card); }
 
+  // 결과 예시 카드의 3D 고리 (shape.js). 카드가 보일 때 시작하고, 첫 화면으로 돌아오면 다시 붙인다
+  const mini = $('oc-mini'); let miniSeen = false;
+  const mini3d = () => { if (miniSeen && active() && window.oceanShape && !root.classList.contains('oc-nogl') && !(navigator.connection && navigator.connection.saveData) && !mini.querySelector('canvas')) window.oceanShape(mini, { lv: [1,0,1,1,0], ground: '#EDF6F3', turn: .18 }); };
+  if ('IntersectionObserver' in window) { const near = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) { miniSeen = true; mini3d(); near.disconnect(); } }, { threshold: .6 }); near.observe(mini); }
+
   // 스크롤 위치에 따른 배경색과 성향 단계
   const secs = [...land.querySelectorAll('[data-g]')], traits = $('oc-traits'), steps = [...land.querySelectorAll('.oc-step')]; let step = -1, sec = null;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), set = (k, v) => root.style.setProperty(k, v);
@@ -40,7 +45,7 @@
   }
   addEventListener('scroll', scan, { passive: true }); addEventListener('resize', scan); scan();
   let wake = () => {};
-  new MutationObserver(() => { scan(); if (active()) wake(); }).observe(land, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => { scan(); if (active()) { wake(); mini3d(); } }).observe(land, { attributes: true, attributeFilter: ['class'] });
 
   // 3D 고리: 글이 먼저 보인 뒤에 준비한다. WebGL이 없으면 평면 로고가 대신 보인다
   const flat = () => root.classList.add('oc-nogl');
