@@ -5866,8 +5866,6 @@ function jobSectionHTML(scores) {
 function strongTraits(scores) {
   return ['O', 'C', 'E', 'A', 'N'].map(d => ({ d, gap: Math.abs(scores[d] - 50) })).sort((a, b) => b.gap - a.gap).map(x => x.d + (scores[x.d] >= 50 ? '+' : '-'));
 }
-// 성향 문장을 덧붙일 수 있는 대화형 도구만
-const JAI_CHAT = ['ChatGPT', 'Claude', 'Gemini', 'Gemini Notebook', 'Perplexity', 'Microsoft 365 Copilot', 'MagicSchool'];
 function jobAITasks(scores) {
   const job = window.JOB_AI && JOB_AI.jobs[selectedJob];
   if (!job) return [];
@@ -5883,7 +5881,7 @@ function jobAIHTML(scores) {
   const tasks = jobAITasks(scores), strong = strongTraits(scores);
   const esc = apgEsc, name = jobLabel(JOBS.find(j => j.id === selectedJob)).replace(/ \/ /g, '\u00a0/ ');
   const ask = strong.slice(0, 2).map(k => data.style[k].ask[lang]).join(' ');
-  window._jaiPrompts = tasks.map(({ x }) => x[lang][2] + (JAI_CHAT.indexOf(x.tool) >= 0 ? '\n' + ask : ''));
+  window._jaiPrompts = tasks.map(({ x }) => x[lang][2] + (JOB_AI.chat.indexOf(x.tool) >= 0 ? '\n' + ask : ''));
   const card = ({ x, f }, n) => {
     const [task, how] = x[lang], d = x.fit[0], hi = x.fit[1] === '+';
     const why = f > 0 ? L(`${dimName(d)} 점수가 ${hi ? '높은' : '낮은'} 편(${scores[d]}%)이라 ${n ? '잘 맞아요' : '먼저 권해요'}.`,
@@ -5916,20 +5914,27 @@ function jobAIHTML(scores) {
 // 결과 첫 화면: 나에게 맞는 AI 3개. 직업을 고르면 그 직업의 할 일 3개로 바뀐다.
 function heroAIHTML(scores) {
   if (!window.JOB_AI || !JOB_AI.pick) return '';
-  const lang = isLoc() ? window.LANG : 'ko', esc = apgEsc, arr = '<i aria-hidden="true">';
-  const row = (tool, task, why, attrs, tag, mark) => `<li><${tag} ${attrs}><b>${esc(tool)}</b><span>${esc(task)}</span>${why ? `<small>${esc(why)}</small>` : ''}${arr}${mark}</i></${tag}></li>`;
+  const lang = isLoc() ? window.LANG : 'ko', esc = apgEsc;
   const job = selectedJob && JOB_AI.jobs[selectedJob];
-  const rows = job
-    ? jobAITasks(scores).slice(0, 3).map(({ x }, n) => row(x.tool, x[lang][0], '', `type="button" onclick="openJaiCard(${n})"`, 'button', '↓'))
-    : JOB_AI.pick(strongTraits(scores)).map(({ x }) => row(x.tool, x[lang][0], x[lang][1], `href="${JOB_AI.tools[x.tool]}" target="_blank" rel="noopener noreferrer" onclick="track('ai_tool_open',{tool:'${x.tool}',placement:'hero'})"`, 'a', '↗'));
+  const ask = strongTraits(scores).slice(0, 2).map(k => JOB_AI.style[k].ask[lang]).join(' ');
+  const items = (job ? jobAITasks(scores).slice(0, 3) : JOB_AI.pick(strongTraits(scores))).map(({ x }) => ({ tool: x.tool, task: x[lang][0], why: x[lang][1], prompt: x[lang][2] + (JOB_AI.chat.indexOf(x.tool) >= 0 ? '\n' + ask : '') }));
+  window._heroPrompts = items.map(i => i.prompt);
+  const rows = items.map((i, n) => `<li><details${n ? '' : ' open'}><summary><b>${esc(i.tool)}</b><span>${esc(i.task)}</span></summary>
+    <div class="aip"><p>${esc(i.why)}</p><pre>${esc(i.prompt)}</pre>
+    <a href="${JOB_AI.tools[i.tool]}" target="_blank" rel="noopener noreferrer" onclick="heroPromptCopy(${n},'copy_open')">${L(`복사하고 ${esc(i.tool)} 열기`, `Copy and open ${esc(i.tool)}`, `Copiar y abrir ${esc(i.tool)}`)} ↗</a>
+    <button type="button" onclick="heroPromptCopy(${n},'copy',this)">${L('문장만 복사', 'Copy only', 'Solo copiar')}</button></div></details></li>`);
   const name = job ? esc(jobLabel(JOBS.find(j => j.id === selectedJob))) : '';
   return `<div class="rs-ai"><h2>${job ? L(`${name}에 맞는 AI 3개`, `3 AI tools for ${name}`, `3 IA para ${name}`) : L('나에게 맞는 AI 3개', '3 AI tools that fit you', '3 IA que van contigo')}</h2><ol>${rows.join('')}</ol><p>${L('점수에 맞춰 저희가 고른 추천이에요. 효과를 측정한 순위는 아닙니다.', 'Our own picks based on your scores, not a measured ranking.', 'Selección nuestra según tus puntajes, no un ranking medido.')}</p></div>`;
 }
-function openJaiCard(n) {
-  const el = document.querySelectorAll('#jobAI .jai-card')[n];
-  if (!el) return scrollToJobs();
-  el.open = true;
-  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+// 문장을 복사한다. copy_open 은 링크가 새 탭을 여는 것과 함께 실행된다.
+function heroPromptCopy(n, method, btn) {
+  track('ai_prompt_copy', Object.assign({ prompt_id: 'hero_ai_' + n, method: method }, jobParams()));
+  const label = L('문장만 복사', 'Copy only', 'Solo copiar');
+  apgCopyText(window._heroPrompts[n]).then(() => {
+    if (!btn) return showShareToast(L('복사했어요. AI 창에 붙여 넣고 [ ] 칸을 채우세요.', 'Copied. Paste it into the AI and fill in the [ ].', 'Copiado. Pégalo en la IA y llena los [ ].'));
+    btn.textContent = L('복사됨', 'Copied', 'Copiado');
+    clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = label; }, 2000);
+  }).catch(() => showShareToast(L('복사하지 못했어요. 문장을 길게 눌러 복사해 주세요.', 'Copy failed. Select the text and copy it yourself.', 'No se pudo copiar. Selecciona el texto y cópialo.')));
 }
 function jaiCopy(btn, n) {
   const label = L('문장 복사', 'Copy prompt', 'Copiar texto');

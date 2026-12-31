@@ -19,6 +19,7 @@ Big 5(OCEAN) 심리 측정 기반의 성향 분석 웹사이트.
 ├── i18n_en_job04.js    # 직군 04(금융/재무/회계) 영어 결과 본문 32개 (다른 직군은 영어 본문 없음 → 유형 요약 + 안내 문구 표시)
 ├── i18n_router.js      # / ↔ /en/ 경로·?lang= 클라이언트 리다이렉트 (UTM·start·job 유지)
 ├── job_ai.js          # 결과 화면 '내 직업에 맞는 AI': 직업군 15 × 할 일 4 (ko/en/es), 도구 주소, 성향별 사용법
+├── ai_prompt.js        # 유형 페이지·블로그 AI 카드의 '복사하고 열기' 버튼 ([data-ai-copy])
 ├── subscribe_config.js # 이메일 구독 endpoint (비어 있으면 결과 화면 구독 카드 숨김)
 ├── email/              # 5일 강의 + 주간 팁 원고(copy.js), 생성물 content.json, 발송기 apps_script/Code.gs, README.md(설정)
 ├── privacy/index.html  # 개인정보 안내 (한국어 URL). 영어는 en/privacy/

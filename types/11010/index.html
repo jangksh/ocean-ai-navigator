@@ -48,6 +48,7 @@
 <link rel="stylesheet" href="/site.css">
 <script src="/mark.js" defer></script>
 <script src="/shape.js" defer></script>
+<script src="/ai_prompt.js" defer></script>
 </head>
 <body class="p-type" style="--hg:#BFE7F0;--hi:#0B2A5B">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="oc-m00" d="M-56.5 -24.8C-58.5 -25.3 -58.3 -27.9 -58.3 -29.5C-58.8 -46.2 -52.3 -62.6 -41.8 -75.5C-32.7 -86.7 -20.9 -95.3 -7.7 -101.0C32.5 -118.3 79.4 -106.9 111.9 -79.1C118.7 -73.3 127.7 -66.3 129.4 -56.9C131.5 -44.7 121.7 -33.3 109.3 -33.5C107.6 -33.5 104.9 -33.6 103.4 -34.5C102.8 -34.9 94.3 -45.2 92.6 -47.0C88.6 -50.9 84.2 -54.0 79.9 -57.6C77.1 -59.9 74.5 -62.4 71.6 -64.5C58.1 -74.7 41.7 -81.2 24.8 -82.4C0.6 -84.2 -24.3 -75.1 -39.8 -56.1C-45.4 -49.4 -49.3 -41.6 -51.9 -33.3C-52.5 -31.0 -52.5 -28.0 -53.5 -26.0C-54.1 -24.9 -55.4 -24.5 -56.5 -24.8Z"/><path id="oc-m01" d="M123.7 -39.2C119.2 -44.8 114.9 -50.3 109.7 -55.4C90.3 -74.4 63.3 -86.6 35.8 -85.5C28.5 -85.2 23.7 -83.6 17.0 -82.6C14.2 -82.2 11.3 -82.4 8.6 -82.0C-3.7 -80.5 -15.4 -76.1 -25.6 -69.2C-36.9 -61.5 -46.2 -50.0 -50.6 -37.1C-51.4 -34.7 -52.8 -27.1 -53.6 -25.9C-54.4 -24.6 -56.1 -24.3 -57.3 -25.2C-57.8 -25.7 -58.1 -26.3 -58.2 -26.9C-60.4 -41.9 -52.7 -61.0 -43.8 -72.9C-35.0 -84.8 -23.0 -94.0 -9.6 -100.1C29.2 -117.8 75.1 -108.3 107.8 -82.5C114.3 -77.4 125.1 -68.6 128.2 -60.9C131.2 -53.4 129.3 -45.0 123.7 -39.2Z"/><path id="oc-m10" d="M113.6 -17.2C101.3 -41.1 82.5 -60.7 56.5 -69.3C50.9 -71.1 45.1 -71.6 39.4 -72.9C35.6 -73.8 32.0 -75.4 28.2 -76.2C11.2 -80.0 -6.9 -78.1 -22.5 -70.4C-38.0 -62.7 -50.4 -49.6 -56.7 -33.4C-57.9 -30.4 -58.4 -25.9 -62.6 -25.7C-64.7 -25.6 -66.6 -26.7 -67.5 -28.6C-69.7 -33.4 -68.1 -47.0 -67.1 -52.3C-63.1 -72.5 -51.6 -90.5 -36.0 -103.8C9.9 -143.0 77.8 -136.5 124.7 -102.8C134.5 -95.7 146.6 -86.4 152.3 -75.5C159.3 -62.2 158.0 -45.7 149.2 -33.5C141.5 -22.8 126.9 -15.1 113.6 -17.2Z"/><path id="oc-m11" d="M134.4 -21.2C115.8 -59.7 74.6 -89.9 30.3 -85.1C23.8 -84.4 17.5 -83.0 11.3 -80.8C9.0 -80.0 6.8 -78.6 4.5 -77.9C1.7 -77.0 -1.8 -77.1 -4.8 -76.5C-15.5 -74.2 -25.8 -69.6 -34.5 -62.9C-43.3 -56.1 -50.6 -47.2 -55.2 -37.1C-56.5 -34.2 -57.1 -30.6 -58.7 -28.0C-59.5 -26.7 -61.1 -25.8 -62.6 -25.7C-70.7 -25.4 -68.4 -42.4 -67.8 -47.4C-65.6 -66.5 -55.8 -84.3 -42.4 -97.9C4.5 -145.2 80.3 -137.7 129.8 -98.9C146.0 -86.3 160.5 -71.9 156.1 -49.3C153.9 -37.9 145.7 -25.4 134.4 -21.2Z"/></defs></svg>
@@ -80,9 +81,13 @@
   <section>
     <h2>섬세한 은둔형 예술가에게 맞는 AI 3개</h2>
     <ol class="ai3">
-      <li><a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer"><b>Perplexity</b><span>새로운 분야 알아보기</span></a><p>답에 출처 링크가 붙어서 궁금한 것을 이어서 파고들기 좋아요.</p></li>
-      <li><a href="https://www.notion.com/product/ai" target="_blank" rel="noopener noreferrer"><b>Notion AI</b><span>할 일과 기록 정리하기</span></a><p>메모와 일정을 한곳에 모아 두고 찾거나 요약할 수 있어요.</p></li>
-      <li><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><b>Claude</b><span>긴 글을 차분히 다듬기</span></a><p>문서를 올리고 글로 주고받으며 혼자서도 초안을 고칠 수 있어요.</p></li>
+      <li><details class="fold" open><summary><b>Perplexity</b><span>새로운 분야 알아보기</span></summary><div class="aip"><p>답에 출처 링크가 붙어서 궁금한 것을 이어서 파고들기 좋아요.</p><pre>[주제]를 처음 배우는 사람에게 설명해 줘. 꼭 알아야 할 5가지와 요즘 의견이 갈리는 점 2가지를 출처와 함께 알려 줘.
+흔한 답 말고 의외의 방법도 하나 넣어 줘.</pre><a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer" data-ai-copy="type_0">복사하고 Perplexity 열기 ↗</a><button type="button" data-ai-copy="type_0">문장만 복사</button></div></details></li>
+      <li><details class="fold"><summary><b>Notion AI</b><span>할 일과 기록 정리하기</span></summary><div class="aip"><p>메모와 일정을 한곳에 모아 두고 찾거나 요약할 수 있어요.</p><pre>아래 메모를 할 일, 담당자, 마감일 표로 정리해 줘. 빠진 정보는 “확인 필요”라고 써 줘.
+메모: [붙여넣기]</pre><a href="https://www.notion.com/product/ai" target="_blank" rel="noopener noreferrer" data-ai-copy="type_1">복사하고 Notion AI 열기 ↗</a><button type="button" data-ai-copy="type_1">문장만 복사</button></div></details></li>
+      <li><details class="fold"><summary><b>Claude</b><span>긴 글을 차분히 다듬기</span></summary><div class="aip"><p>문서를 올리고 글로 주고받으며 혼자서도 초안을 고칠 수 있어요.</p><pre>아래 글에서 뜻이 흐린 문장 3개를 짚고, 내 말투를 살려 고쳐 줘. 왜 고쳤는지도 한 줄씩 알려 줘.
+글: [붙여넣기]
+회의 없이 글로 처리할 수 있게 정리해 줘.</pre><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" data-ai-copy="type_2">복사하고 Claude 열기 ↗</a><button type="button" data-ai-copy="type_2">문장만 복사</button></div></details></li>
     </ol>
     <p class="muted">성향에 맞춰 저희가 정한 추천이며, 효과를 측정한 결과는 아닙니다.</p>
     <div class="cta-slot">

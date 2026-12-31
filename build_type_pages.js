@@ -884,8 +884,11 @@ function pageFor(code, lang) {
 
   <section>
     <h2>${t3(`${esc(nameKo)}에게 맞는 AI 3개`, `3 AI tools for ${esc(name)}`, `3 IA para ${esc(name)}`)}</h2>
-    <ol class="ai3">${picks.map(({ k, x }) => `
-      <li><a href="${JOB_AI.tools[x.tool]}" target="_blank" rel="noopener noreferrer"><b>${esc(x.tool)}</b><span>${esc(x[lang][0])}</span></a><p>${esc(x[lang][1])}</p></li>`).join('')}
+    <ol class="ai3">${picks.map(({ k, x }, n) => {
+      const prompt = x[lang][2] + (JOB_AI.chat.indexOf(x.tool) >= 0 ? `\n${JOB_AI.style[k].ask[lang]}` : '');
+      return `
+      <li><details class="fold"${n ? '' : ' open'}><summary><b>${esc(x.tool)}</b><span>${esc(x[lang][0])}</span></summary><div class="aip"><p>${esc(x[lang][1])}</p><pre>${esc(prompt)}</pre><a href="${JOB_AI.tools[x.tool]}" target="_blank" rel="noopener noreferrer" data-ai-copy="type_${n}">${t3(`복사하고 ${x.tool} 열기`, `Copy and open ${x.tool}`, `Copiar y abrir ${x.tool}`)} ↗</a><button type="button" data-ai-copy="type_${n}">${t3('문장만 복사', 'Copy only', 'Solo copiar')}</button></div></details></li>`;
+    }).join('')}
     </ol>
     <p class="muted">${t3('성향에 맞춰 저희가 정한 추천이며, 효과를 측정한 결과는 아닙니다.', 'These are our own editorial picks for each trait, not measured results.', 'Son recomendaciones editoriales según cada rasgo, no resultados medidos.')}</p>
     <div class="cta-slot">
@@ -959,7 +962,7 @@ ${ogAlts}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>${faqLdTag}
 <link rel="stylesheet" href="/site.css">
 <script src="/mark.js" defer></script>
-<script src="/shape.js" defer></script>
+<script src="/shape.js" defer></script>${isShort ? '\n<script src="/ai_prompt.js" defer></script>' : ''}
 </head>
 <body class="p-type" style="--hg:${ground[0]};--hi:${ground[1]}">
 ${SHAPE_DEFS}
