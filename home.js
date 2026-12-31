@@ -64,9 +64,9 @@
 
     const where = () => { // 슬롯 사이를 스크롤에 따라 이어 준다
       const H = innerHeight, y = scrollY, hold = slots.map(s => { const r = s.getBoundingClientRect(), b = { cx: r.left + r.width/2, cy: r.top + r.height/2, s: Math.min(r.width, r.height), n: s.dataset.slot };
-        if (b.n === 'traits') { const q = traits.getBoundingClientRect(); b.a = q.top + y; b.b = q.bottom + y - H; } else { b.a = b.b = Math.max(0, r.top + y + r.height/2 - H*.5); } return b; });
+        if (b.n === 'traits') { const q = traits.getBoundingClientRect(); b.a = q.top + y; b.b = q.bottom + y - H; } else if (b.n === 'how') { const q = s.closest('section').getBoundingClientRect(); b.a = q.top + y; b.b = Math.max(b.a, q.bottom + y - H); } else { b.a = b.b = Math.max(0, r.top + y + r.height/2 - H*.5); } return b; });
       if (hold[0].a > 0) hold[0].a = hold[0].b = 0;
-      let i = 0; while (i < 3 && y > hold[i].b) { if (y >= hold[i+1].a) i++; else break; }
+      let i = 0; while (i < hold.length - 1 && y > hold[i].b) { if (y >= hold[i+1].a) i++; else break; }
       const A = hold[i], B = hold[i+1];
       if (!B || y <= A.b) return { ...A, p: 0, from: A.n, to: A.n };
       const gap = B.a - A.b, u = (y - A.b) / gap;
@@ -85,16 +85,17 @@
       if (inT) { let target = Math.PI/2 + step * TAU5; if (innerWidth <= 820) target -= Math.PI/2; const d = ((target - rz + Math.PI) % 6.28318 + 6.28318) % 6.28318 - Math.PI; rz += d * (1 - Math.exp(-dt * 4)); }
       else if (at === 'pick') { const d = ((0 - rz + Math.PI) % 6.28318 + 6.28318) % 6.28318 - Math.PI; rz += d * (1 - Math.exp(-dt * 3.4)); }
       else if (!quiet) rz -= dt * (.22 + 5 * Math.exp(-T * 1.6));
-      const base = { hero: [-.42, .46], traits: [-.18, -.42], pick: [-.12, .16], end: [-.72, .12] }[at];
+      const base = { hero: [-.42, .46], how: [-.34, -.40], traits: [-.18, -.42], pick: [-.12, .16], end: [-.72, .12] }[at];
       if (!drag) { spin.x += spin.vx; spin.y += spin.vy; spin.vx *= .94; spin.vy *= .94; spin.x *= 1 - dt*1.6; spin.y *= 1 - dt*1.6; }
       kick *= Math.exp(-dt * 3); const sway = quiet ? 0 : 1;
       cur.rx += (base[0] + ptr.y*.5*sway + Math.sin(T*.7)*.05*sway - cur.rx) * ease; cur.ry += (base[1] + ptr.x*.7*sway + Math.cos(T*.5)*.07*sway - cur.ry) * ease;
       S.rx = cur.rx + spin.x; S.ry = cur.ry + spin.y + (quiet ? 0 : Math.sin(kick * 2.1) * .9); S.rz = rz;
-      const want = lin(inT ? GROUND[step][0] : '#F6C9B8'); cur.g = cur.g.map((v, i) => v + (want[i] - v) * ease); S.ground = cur.g;
+      const want = lin(inT ? GROUND[step][0] : at === 'how' ? '#B9C6FA' : '#F6C9B8'); cur.g = cur.g.map((v, i) => v + (want[i] - v) * ease); S.ground = cur.g;
       // 조각: 용수철
       for (let i = 0; i < 5; i++) {
         const a = (90 - 72*i) * Math.PI/180, act = inT && step === i, k = act ? .34 : inT ? .05 : 0, breathe = at === 'end' && !quiet ? .10 + .10*Math.sin(T*1.1) : 0;
-        const goal = [Math.cos(a)*(k + breathe), Math.sin(a)*(k + breathe), act ? .45 : 0, 0], ready = T > .15 + i*.11;
+        const beat = at === 'how' && !quiet ? .24 * Math.pow(Math.max(0, Math.cos((T*.55 - i) * TAU5)), 6) : 0;   // 다섯 성향이 차례로 나온다
+        const goal = [Math.cos(a)*(k + breathe + beat), Math.sin(a)*(k + breathe + beat), act ? .45 : beat * 1.2, 0], ready = T > .15 + i*.11;
         if (ready) for (let j = 0; j < 4; j++) { if (quiet) off[i][j] = goal[j]; else { vel[i][j] += ((goal[j] - off[i][j]) * 46 - vel[i][j] * 9.5) * dt; off[i][j] += vel[i][j] * dt; } }
         const L = at === 'pick' ? code[i] : act ? demo[i] : 1;
         if (ready) { if (quiet) S.lv[i] = L; else { lvv[i] += ((L - S.lv[i]) * 120 - lvv[i] * 11) * dt; S.lv[i] += lvv[i] * dt; } }
