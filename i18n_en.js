@@ -1,35 +1,33 @@
 // English content for the quiz and result screens (default language).
 // Korean text stays in index.html / ocean-personas.js / v2_data.js.
 window.EN = {
-  // Same order as QUESTIONS in index.html
-  questions: [
-    'I enjoy exploring new ideas and concepts.',
-    'I am deeply moved by art, music, and literature.',
-    'I have a rich imagination and tend to be creative.',
-    'I prefer familiar, proven methods over new ones.',
-    'I enjoy philosophical discussions and abstract thinking.',
-    'I always make a plan and follow it.',
-    'I pay close attention to detail and work hard to avoid mistakes.',
-    'I always meet my deadlines.',
-    'I tend to act on impulse and make plans later.',
-    'I get satisfaction from writing to-do lists and finishing them.',
-    'I gain energy from parties and social gatherings.',
-    'I enjoy speaking in front of a lot of people.',
-    'I like meeting new people.',
-    'I feel more comfortable alone than with other people.',
-    'I am usually the one who starts a conversation.',
-    'I am sensitive to other people’s feelings and needs.',
-    'I tend to act as a mediator when there is conflict.',
-    'I find it very rewarding to help others.',
-    'I tend to push my point hard in an argument.',
-    'Competition motivates me more than cooperation.',
-    'I stay calm even in stressful situations.',
-    'I worry a lot and get anxious over small things.',
-    'My moods are steady and I am emotionally stable.',
-    'When I am criticized, I dwell on it for a long time.',
-    'I can make cool-headed decisions under pressure.'
+  // Mini-IPIP (Donnellan, Oswald, Baird & Lucas, 2006), public domain. Source and keying: https://ipip.ori.org/MiniIPIPKey.htm
+  // Keep the wording, order and keying as published. Only "I" is added at the start. N = neuroticism (shown reversed as emotional stability).
+  questionSet: 'mini_ipip_20',
+  questionItems: [
+    { dim: 'E', reverse: false, text: 'I am the life of the party.' },
+    { dim: 'A', reverse: false, text: 'I sympathize with others’ feelings.' },
+    { dim: 'C', reverse: false, text: 'I get chores done right away.' },
+    { dim: 'N', reverse: false, text: 'I have frequent mood swings.' },
+    { dim: 'O', reverse: false, text: 'I have a vivid imagination.' },
+    { dim: 'E', reverse: true, text: 'I don’t talk a lot.' },
+    { dim: 'A', reverse: true, text: 'I am not interested in other people’s problems.' },
+    { dim: 'C', reverse: true, text: 'I often forget to put things back in their proper place.' },
+    { dim: 'N', reverse: true, text: 'I am relaxed most of the time.' },
+    { dim: 'O', reverse: true, text: 'I am not interested in abstract ideas.' },
+    { dim: 'E', reverse: false, text: 'I talk to a lot of different people at parties.' },
+    { dim: 'A', reverse: false, text: 'I feel others’ emotions.' },
+    { dim: 'C', reverse: false, text: 'I like order.' },
+    { dim: 'N', reverse: false, text: 'I get upset easily.' },
+    { dim: 'O', reverse: true, text: 'I have difficulty understanding abstract ideas.' },
+    { dim: 'E', reverse: true, text: 'I keep in the background.' },
+    { dim: 'A', reverse: true, text: 'I am not really interested in others.' },
+    { dim: 'C', reverse: true, text: 'I make a mess of things.' },
+    { dim: 'N', reverse: true, text: 'I seldom feel blue.' },
+    { dim: 'O', reverse: true, text: 'I do not have a good imagination.' }
   ],
-  likert: ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'],
+  // IPIP response scale: https://ipip.ori.org/newScoringInstructions.htm
+  likert: ['Very inaccurate', 'Moderately inaccurate', 'Neither inaccurate nor accurate', 'Moderately accurate', 'Very accurate'],
 
   // Master (32-type) copy
   master: {

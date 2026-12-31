@@ -34,7 +34,7 @@ const HOME_UPDATED = '2026-12-30';
 const TYPE_SEO = {
   'en:00000': {
     title: 'Hermit Test: The Hermit Personality Type (Big Five 00000)',
-    desc: 'What is the Hermit personality type? In the Big Five, the Hermit (OCEAN 00000) scores below 50% on all five traits. See what that looks like and take the free test: 25 questions, 3 min.',
+    desc: 'What is the Hermit personality type? In the Big Five, the Hermit (OCEAN 00000) scores below 50% on all five traits. See what that looks like and take the free test: 20 questions, 3 min.',
   },
   'en:11101': {
     title: 'The Cold Strategist Meaning: Big Five Type 11101',
@@ -161,10 +161,10 @@ function startCtaBox(lang, pageType, href) {
     ? (lang === 'es'
       ? '¿También eres este tipo? Compruébalo con el test gratuito de 25 preguntas (unos&nbsp;3&nbsp;min)'
       : lang === 'en'
-        ? 'Is this your type? Find out with the free 25-question test (~3&nbsp;min)'
+        ? 'Is this your type? Find out with the free 20-question test (~3&nbsp;min)'
         : '나도 이 유형일까? 25문항 무료 테스트로 확인 (약&nbsp;3분)')
     : (lang === 'en'
-      ? 'Take the free Big Five test · 25 questions · ~3&nbsp;min'
+      ? 'Take the free Big Five test · 20 questions · ~3&nbsp;min'
       : '내 빅파이브 성향 바로 확인하기 · 25문항 · 약&nbsp;3분 · 무료');
   const btn = lang === 'es' ? 'Empezar el test →' : lang === 'en' ? 'Start the test →' : '테스트 시작하기 →';
   return `<aside class="cta-top" data-cta-position="top" data-page-type="${pageType}">
@@ -571,18 +571,18 @@ function pageFor(code, lang) {
         ? `직업군별 상세 처방 ${jobs.length}개의 메인 AI는 모두 ${esc(mainTally[0][0])}입니다.`
         : `직업군별 상세 처방 ${jobs.length}개에서 메인 AI는 ${mainSummary} 순으로 많이 추천됩니다.`);
 
-  // SERP snippet: type hook + free 25-question / ~3 min test (CTR fix).
+  // SERP snippet: type hook + free 20-question / ~3 min test (CTR fix).
   // Title ~60 chars; KO meta ~80; EN/ES meta ~155. og:title stays a share card.
   const seoOverride = TYPE_SEO[`${lang}:${code}`] || {};
   const title = seoOverride.title ? seoOverride.title : isEs
     ? `${nameEs} | Test gratuito de 25 preguntas`
     : isEn
-      ? `${nameEn}: free Big Five test, 25 questions`
+      ? `${nameEn}: free Big Five test, 20 questions`
       : `${nameKo} 유형 | 무료 25문항 3분 테스트 | OCEAN AI Navigator`;
   const desc = seoOverride.desc ? seoOverride.desc : isEs
     ? `${stripEnd(lead)}. Haz el test gratuito de 25 preguntas (unos 3 minutos).`
     : isEn
-      ? `${stripEnd(lead)}. Free, 25 questions, about 3 minutes, no sign-up.`
+      ? `${stripEnd(lead)}. Free, 20 questions, about 3 minutes, no sign-up.`
       : `${stripEnd(m.summary)}. 무료 25문항, 약 3분이면 내 유형과 어울리는 AI를 알 수 있어요.`;
   // Facebook/Twitter preview (keep <title> SEO-oriented; og:title is written for the share card)
   const ogTitle = isEs
@@ -593,7 +593,7 @@ function pageFor(code, lang) {
   const ogDesc = isEs
     ? `${stripEnd(lead)}. Haz el test gratuito (25 preguntas, unos 3 minutos) y descubre tu tipo y la IA que mejor te va.`
     : isEn
-      ? `${stripEnd(lead)}. Free, 25 questions, about 3 minutes, no sign-up.`
+      ? `${stripEnd(lead)}. Free, 20 questions, about 3 minutes, no sign-up.`
       : `${stripEnd(m.summary)}. 무료 25문항, 약 3분이면 내 유형과 어울리는 AI를 알 수 있어요.`;
   const ogImage = isEs
     ? `${SITE}/og/types/${code}.es.png`
@@ -724,7 +724,7 @@ function pageFor(code, lang) {
   const ctaP = isEs
     ? 'Son 25 preguntas, unos 3 minutos y es gratis. Recibe un plan de IA para tu área profesional.'
     : isEn
-      ? 'Answer 25 questions (about 3 minutes, free) and get an AI plan for your job group.'
+      ? 'Answer 20 questions (about 3 minutes, free) and get an AI plan for your job group.'
       : '25문항 · 약&nbsp;3분 · 무료. 내 직업군에 맞춘 AI 처방전을 받을 수 있습니다.';
   const ctaBtn = isEs ? 'Empezar el test →' : isEn ? 'Start the test →' : '테스트 시작하기 →';
   // START-RATE: the hero button used to say 'AI DNA analysis', which did not say it starts the personality test.
@@ -758,11 +758,11 @@ function pageFor(code, lang) {
     },
     {
       q: 'What is this test based on, and how accurate is it?',
-      a: 'It is built on the Big Five (OCEAN) five-factor model, which is widely used in personality psychology. The 25 questions draw on the IPIP (International Personality Item Pool), a public item bank used in academic research. It is a short screener for self-reflection and AI guidance, not a medical or psychological diagnosis.',
+      a: 'It is built on the Big Five (OCEAN) five-factor model, which is widely used in personality psychology. The 20 questions are the Mini-IPIP (Donnellan et al., 2006), a short public-domain questionnaire that its authors tested across five studies. It is a short screener for self-reflection and AI guidance, not a medical or psychological diagnosis.',
     },
     {
       q: 'Is the test free, and how long does it take?',
-      a: 'Yes. It is free, with no sign-up or payment. There are 25 questions and it usually takes about 3 minutes. At the end you choose your job group and see your OCEAN scores and tailored AI recommendations right away.',
+      a: 'Yes. It is free, with no sign-up or payment. There are 20 questions and it usually takes about 3 minutes. At the end you choose your job group and see your OCEAN scores and tailored AI recommendations right away.',
     },
     {
       q: 'How is the Big Five (OCEAN) different from MBTI?',
@@ -1397,7 +1397,7 @@ function buildEnHome() {
   html = replaceFaqLd(html, homeFaqLdFromStrings(strings.en));
   html = html.replace('<html lang="ko">', '<html lang="en">');
   html = html.replace(/<title>[^<]*<\/title>/, '<title>Free Personality Test (Big Five, 3 Min) | OCEAN AI Navigator</title>');
-  const enDesc = 'A free Big Five (OCEAN) personality test: 25 questions, about 3 minutes. See career directions that fit how you work, plus AI tool ideas for your type.';
+  const enDesc = 'Free 3-minute Big Five (OCEAN) test. Find your personality type, the AI that fits you, and career directions that match how you work.';
   html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(enDesc)}">`);
   html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}/en/">`);
   const hl = `${HREFLANG_START}
@@ -1436,8 +1436,8 @@ ${HREFLANG_END}`;
     'href="/en/?start=1&amp;lang=en&amp;src=home_compare"'
   );
   const quizEn = [
-    ['id="progressText">질문 1–5 / 25<', 'id="progressText">Questions 1–5 / 25<'],
-    ['id="progressPage">1 / 5 페이지<', 'id="progressPage">Page 1 / 5<'],
+    ['id="progressText">질문 1–5 / 25<', 'id="progressText">Questions 1–5 / 20<'],
+    ['id="progressPage">1 / 5 페이지<', 'id="progressPage">Page 1 / 4<'],
     ['id="btnPrev" onclick="prevQuestion()">← 이전<', 'id="btnPrev" onclick="prevQuestion()">← Back<'],
     ['id="btnNext" onclick="nextQuestion()">다음 →<', 'id="btnNext" onclick="nextQuestion()">Next →<'],
     ['id="loadTitle">항로 분석 중...<', 'id="loadTitle">Charting your course…<'],
@@ -1593,7 +1593,7 @@ ${cards}
   </section>
   <div class="cta">
     <h2 style="margin-bottom:6px">Curious about your OCEAN type?</h2>
-    <p>Answer 25 questions and get an AI plan for your job group.</p>
+    <p>Answer 20 questions and get an AI plan for your job group.</p>
     <a class="btn" href="/en/?start=1&amp;lang=en&amp;utm_source=blog&amp;utm_medium=article&amp;utm_campaign=en-blog-index&amp;utm_content=blog_index">Start the test →</a>
   </div>
 </main>

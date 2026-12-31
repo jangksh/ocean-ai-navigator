@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "og" / "types"
 COPY = {"ko": ("나의 성격 유형", "무료 · 25문항 · 약 3분", ["개방성", "성실성", "외향성", "친화성", "정서안정성"]),
-        "en": ("My personality type", "Free · 25 questions · about 3 min", ["Openness", "Conscientiousness", "Extraversion", "Agreeableness", "Stability"]),
+        "en": ("My personality type", "Free · 20 questions · about 3 min", ["Openness", "Conscientiousness", "Extraversion", "Agreeableness", "Stability"]),
         "es": ("Mi tipo de personalidad", "Gratis · 25 preguntas · unos 3 min", ["Apertura", "Responsabilidad", "Extraversión", "Amabilidad", "Estabilidad"])}
 GROUNDS = [("#F6C9B8", "#0B2A5B"), ("#BFE7F0", "#0B2A5B"), ("#B9C6FA", "#0B2A5B"), ("#FFB49E", "#0B2A5B"), ("#0B2A5B", "#EDF6F3")]
 PAGE = """<!doctype html><meta charset=utf-8><style>

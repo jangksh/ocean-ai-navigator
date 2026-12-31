@@ -2333,6 +2333,17 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     <div data-slot="hero" aria-hidden="true"></div>
   </div></section>
 
+  <section class="oc-how" id="oc-how" data-g="#B9C6FA" data-i="#0B2A5B" aria-labelledby="ocHowTitle"><div class="oc-w">
+    <div><h2 id="ocHowTitle" data-i18n="oc_how_t">¿Cómo funciona?</h2>
+      <ol>
+      <li><b data-i18n="oc_how_1h">Valora 25 frases cortas</b><span data-i18n="oc_how_1p">No hay respuestas correctas. Solo di cuánto te describe cada una.</span></li>
+      <li><b data-i18n="oc_how_2h">Recibe cinco puntuaciones</b><span data-i18n="oc_how_2p">Cada una sale de cinco preguntas.</span></li>
+      <li><b data-i18n="oc_how_3h">Mira tu tipo y cómo usar la IA a tu manera</b><span data-i18n="oc_how_3p">También recibes textos listos para copiar.</span></li>
+      </ol>
+      <p class="oc-src" data-i18n="oc_how_src">Preguntas propias, basadas en el modelo Big Five (OCEAN) y en el banco público IPIP. Los 32 tipos y los consejos de IA también son nuestros. No es un diagnóstico.</p></div>
+    <div data-slot="how" aria-hidden="true"></div>
+  </div></section>
+
   <section class="oc-traits" id="oc-traits" data-g="var(--oc-tg,#BFE7F0)" data-i="var(--oc-ti,#0B2A5B)"><div class="oc-stick"><div class="oc-w">
     <div class="oc-tl"><div id="oc-steps">
       <div class="oc-step oc-on">
@@ -2398,7 +2409,7 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
   <section class="oc-sam" data-g="#1F4FE0" data-i="#FFFFFF"><div class="oc-w">
     <div><h2 data-i18n="oc_sam_t">Esto es lo que ves al terminar</h2>
       <p data-i18n="oc_sam_p">Tus cinco rasgos en puntuaciones y, después, herramientas de IA para tu área de trabajo.</p>
-      <dl><div><dt data-i18n="stat_questions">Preguntas</dt><dd>25</dd></div><div><dt data-i18n="stat_jobs">Áreas profesionales</dt><dd>15</dd></div><div><dt data-i18n="stat_types">Tipos de personalidad</dt><dd>32</dd></div><div><dt data-i18n="stat_tools">Herramientas de IA</dt><dd>200+</dd></div></dl></div>
+      <dl><div><dt data-i18n="stat_questions">Preguntas</dt><dd data-i18n="q_total_n">25</dd></div><div><dt data-i18n="stat_jobs">Áreas profesionales</dt><dd>15</dd></div><div><dt data-i18n="stat_types">Tipos de personalidad</dt><dd>32</dd></div><div><dt data-i18n="stat_tools">Herramientas de IA</dt><dd>200+</dd></div></dl></div>
     <!-- START-RATE: sample result card (illustrative example, labelled as such). -->
     <figure class="oc-card" id="heroSample" aria-labelledby="heroSampleTag"><header><svg viewBox="-185 -185 370 370" id="oc-sm" aria-hidden="true"></svg><div><p id="heroSampleTag"></p><h3 id="heroSampleName"></h3></div></header><div id="heroSampleBars"></div></figure>
   </div></section>
@@ -2800,8 +2811,8 @@ body.lang-hint-open #screen-landing { padding-top: var(--lang-hint-h, 40px); }
     </summary><div>
 
       <div class="ipip-structure">
-        <div class="ipip-stat"><div class="ipip-stat-num">25</div><div class="ipip-stat-unit" data-i18n="ipip_total">Preguntas en total</div></div>
-        <div class="ipip-stat"><div class="ipip-stat-num">5</div><div class="ipip-stat-unit" data-i18n="ipip_perdim">Por dimensión</div></div>
+        <div class="ipip-stat"><div class="ipip-stat-num" data-i18n="q_total_n">25</div><div class="ipip-stat-unit" data-i18n="ipip_total">Preguntas en total</div></div>
+        <div class="ipip-stat"><div class="ipip-stat-num" data-i18n="q_dim_n">5</div><div class="ipip-stat-unit" data-i18n="ipip_perdim">Por dimensión</div></div>
         <div class="ipip-stat"><div class="ipip-stat-num" data-i18n="ipip_pts">5 pts</div><div class="ipip-stat-unit" data-i18n="ipip_likert">Escala Likert</div></div>
         <div class="ipip-stat"><div class="ipip-stat-num">%</div><div class="ipip-stat-unit" data-i18n="ipip_pct">Resultados en porcentaje</div></div>
       </div>
@@ -3198,6 +3209,24 @@ const QUESTIONS = [
 ];
 
 QUESTIONS.forEach((q, i) => { q.i = i; });
+// 언어별 문항 세트. 영어는 Mini-IPIP 20문항(i18n_en.js questionItems, 발표된 순서 그대로), 한국어·스페인어는 QUESTIONS 25문항.
+function quizSetId() {
+  return window.LANG === 'en' && window.EN && EN.questionItems ? EN.questionSet : 'ocean_25';
+}
+function quizItems() {
+  if (quizSetId() === 'ocean_25') return QUESTIONS;
+  return EN.questionItems.map((q, i) => ({ dim: q.dim, reverse: q.reverse, text: q.text, i: i, set: EN.questionSet }));
+}
+function newQuizOrder() {
+  const items = quizItems();
+  return quizSetId() === 'ocean_25' ? [...items].sort(() => Math.random() - 0.5) : items;
+}
+function quizOrderMatchesLang() {
+  return shuffledQuestions.length > 0 && (shuffledQuestions[0].set || 'ocean_25') === quizSetId();
+}
+function quizItemText(q) {
+  return q.set ? q.text : L(q.text, q.text, window.ES && ES.questions[q.i]);
+}
 const LIKERT = [
   { label: '전혀 그렇지 않다', value: 1 },
   { label: '그렇지 않다', value: 2 },
@@ -3445,6 +3474,7 @@ function typePagePath(code) {
 
 const STRINGS = {
   ko: {
+    oc_how_t: '어떻게 알아보나요?', oc_how_1h: '짧은 문장 25개에 답합니다', oc_how_1p: '정답은 없습니다. 나와 얼마나 가까운지만 고르세요.', oc_how_2h: '다섯 가지 점수가 나옵니다', oc_how_2p: '성향마다 5문항으로 계산합니다.', oc_how_3h: '내 유형과 AI 사용법을 봅니다', oc_how_3p: '복사해서 바로 쓰는 문장도 함께 드립니다.', oc_how_src: '빅파이브(OCEAN) 모델과 공개 문항 모음 IPIP를 참고해 직접 만든 문항입니다. 32유형과 AI 추천도 자체 기준이며, 의학적 진단이 아닙니다.',
     oc_start: '테스트 시작', oc_hi: '높으면', oc_lo: '낮으면', oc_on: '높음', oc_off: '낮음', oc_d0: '개방성', oc_q0: '새로운 것을 얼마나 반기나요', oc_h0: '새로운 아이디어에 먼저 손이 갑니다', oc_l0: '검증된 방법이 편합니다', oc_d1: '성실성', oc_q1: '계획을 얼마나 지키나요', oc_h1: '계획을 세우고 꼼꼼하게 끝냅니다', oc_l1: '그때그때 유연하게 움직입니다', oc_d2: '외향성', oc_q2: '어디서 힘을 얻나요', oc_h2: '사람을 만나면 힘이 납니다', oc_l2: '혼자 깊이 파고들 때 힘이 납니다', oc_d3: '친화성', oc_q3: '사람과 어떻게 맞춰 가나요', oc_h3: '공감하고 맞춰 가는 편입니다', oc_l3: '관계보다 결과를 먼저 봅니다', oc_d4: '정서안정성', oc_q4: '압박을 어떻게 견디나요', oc_h4: '압박 속에서도 침착합니다', oc_l4: '감정의 변화를 섬세하게 느낍니다', oc_pick_sub: '다섯 성향을 하나씩 바꿔 보세요. 조합마다 모양도 이름도 달라집니다.', oc_more: '이 유형 자세히 보기', oc_mix: '아무거나 섞기', oc_sam_t: '끝나면 이런 결과를 바로 봅니다', oc_sam_p: '다섯 성향을 점수로 보여 주고, 내 직업군에 맞는 AI 도구까지 이어서 추천합니다.', oc_end_t: '내 모양은 어떻게 생겼을까요?', oc_all_t: 'OCEAN 32가지 유형, 32가지 모양',
     nav_about: 'OCEAN이란?', nav_personas: '페르소나 유형', nav_tools: 'AI 도구 소개', nav_blog: '블로그',
     hero_badge: 'OCEAN AI Navigator · 무료 빅파이브 성격·커리어 테스트',
@@ -3513,6 +3543,7 @@ const STRINGS = {
     dim_N_hi: '높음 = 안정 (70%+)', dim_N_hi_traits: '스트레스 침착 대처<br>사소한 걱정 없음<br>감정 기복 적음<br>위기에 냉정<br>회복 탄력성 강함',
     dim_N_lo: '낮음 = 예민 (30%-)', dim_N_lo_traits: '감정 기복 있음<br>걱정&middot;불안 많음<br>비판에 민감<br>단, 섬세하고<br>공감 능력이 높음',
     dim_N_analogy: '<strong>한국인 공감 표현:</strong> 발표 전날 바로 잠드는 사람 vs. 1000가지 시나리오를 머릿속으로 돌리며 새벽 4시까지 못 자는 사람',
+    q_total_n: '25', q_dim_n: '5',
     ipip_h: 'IPIP 테스트 구조 (25문항)', ipip_total: '총 문항 수', ipip_perdim: '차원별 문항 수', ipip_likert: '리커트 척도', ipip_pct: '퍼센트 결과 표시',
     step1_h: '응답', step1_p: '각 문항에 1점(매우 그렇지 않다) ~ 5점(매우 그렇다)으로 응답합니다.',
     step2_h: '역채점 (R 문항)', step2_p: '일부 문항은 역방향으로 채점합니다. 예: "나는 말수가 적다 (R)" &rarr; 5점 응답 시 실제 계산은 1점. 의도적 응답 조작을 방지합니다.',
@@ -3563,11 +3594,12 @@ const STRINGS = {
     faq_a4: '본 검사는 의학적·임상적 진단이 아니라 자기 이해와 AI 활용 방향을 살펴보기 위한 참고용 검사입니다. 문항 응답과 점수 계산은 브라우저 안에서 처리되며, 원할 때만 이메일 입력으로 결과를 받아볼 수 있습니다.',
   },
   en: {
+    oc_how_t: 'How does it work?', oc_how_1h: 'Rate 20 short statements', oc_how_1p: 'No right or wrong answers. Just say how well each one describes you.', oc_how_2h: 'Get five trait scores', oc_how_2p: 'Each score comes from four questions.', oc_how_3h: 'See your type and how to use AI your way', oc_how_3p: 'You also get prompts you can copy.', oc_how_src: 'This test uses the <a href="https://ipip.ori.org/MiniIPIPKey.htm" target="_blank" rel="noopener">Mini-IPIP</a>, a published Big Five questionnaire tested across five studies (Donnellan et al., 2006). The 32 types and AI tips are our own. This is not a diagnosis.',
     oc_start: 'Start test', oc_hi: 'If high', oc_lo: 'If low', oc_on: 'High', oc_off: 'Low', oc_d0: 'Openness', oc_q0: 'How much do you enjoy new things?', oc_h0: 'You reach for new ideas first', oc_l0: 'You prefer what already works', oc_d1: 'Conscientiousness', oc_q1: 'How closely do you stick to a plan?', oc_h1: 'You plan ahead and finish with care', oc_l1: 'You adapt as you go', oc_d2: 'Extraversion', oc_q2: 'Where do you get your energy?', oc_h2: 'Being around people recharges you', oc_l2: 'Focusing on your own recharges you', oc_d3: 'Agreeableness', oc_q3: 'How do you get along with people?', oc_h3: 'You tend to empathize and cooperate', oc_l3: 'You look at results before harmony', oc_d4: 'Emotional stability', oc_q4: 'How do you handle pressure?', oc_h4: 'You stay calm under pressure', oc_l4: 'You notice every shift in emotion', oc_pick_sub: 'Switch one trait at a time. Every combination has its own shape and its own name.', oc_more: 'Read about this type', oc_mix: 'Shuffle', oc_sam_t: 'What you see when you finish', oc_sam_p: 'Your five traits as scores, followed by AI tools that suit your line of work.', oc_end_t: 'What does your shape look like?', oc_all_t: '32 OCEAN types, 32 shapes',
     nav_about: 'About OCEAN', nav_personas: 'Persona Types', nav_tools: 'AI Tools', nav_blog: 'Blog',
     hero_badge: 'OCEAN AI Navigator · Free Big Five personality & career test',
-    hero_title: 'Find your personality type<br><span class="hl">and careers that fit you</span>',
-    hero_sub: 'The free Big Five (OCEAN) test: 25 questions, about 3 minutes. You’ll get your personality type, five trait scores, and career directions that fit.',
+    hero_title: 'Find your personality type<br><span class="hl">and the AI that fits you</span>',
+    hero_sub: 'Take the free 3-minute Big Five (OCEAN) test. You’ll get your type, five trait scores, and AI tips with prompts you can copy.',
     hero_cta1: 'Start free test', hero_trust: 'Free · about 3 min · no sign-up', hero_about_btn: 'About OCEAN', hero_compare_link: 'Compare OCEAN with a friend →',
     stat_questions: 'Questions', stat_jobs: 'Job Groups', stat_types: 'Personality Types', stat_tools: 'AI Tools',
     ts_label: '32 OCEAN Types', ts_title: 'Which type am I?',
@@ -3617,17 +3649,18 @@ const STRINGS = {
     dim_N_hi: 'High = Stable (70%+)', dim_N_hi_traits: 'Calm under stress<br>Little minor worry<br>Few mood swings<br>Cool-headed in crisis<br>High resilience',
     dim_N_lo: 'Low = Sensitive (30%-)', dim_N_lo_traits: 'Mood swings<br>Prone to worry &amp; anxiety<br>Sensitive to criticism<br>But thoughtful &amp;<br>highly empathetic',
     dim_N_analogy: '<strong>Analogy:</strong> Someone who falls asleep immediately the night before a presentation vs. someone who runs 1,000 scenarios in their head until 4 AM',
-    ipip_h: 'IPIP Test Structure (25 Questions)', ipip_total: 'Total Questions', ipip_perdim: 'Per Dimension', ipip_likert: 'Likert Scale', ipip_pct: 'Percentage Results',
-    step1_h: 'Response', step1_p: 'Answer each question from 1 (Strongly disagree) to 5 (Strongly agree).',
-    step2_h: 'Reverse Scoring (R items)', step2_p: 'Some questions are scored in reverse. e.g. "I tend to be quiet (R)" — a score of 5 is calculated as 1. This prevents deliberate response manipulation.',
-    step3_h: 'Summing &amp; Converting', step3_p: 'Sum the 5 questions per dimension (5–25 points) then convert to percentage.<br>Formula: <strong>(sum − 5) ÷ 20 × 100 = %</strong><br>e.g. Conscientiousness sum 20 → 75%',
+    q_total_n: '20', q_dim_n: '4',
+    ipip_h: 'Test structure: the Mini-IPIP (20 questions)', ipip_total: 'Total Questions', ipip_perdim: 'Per Dimension', ipip_likert: 'Likert Scale', ipip_pct: 'Percentage Results',
+    step1_h: 'Response', step1_p: 'Rate how well each statement describes you, from 1 (Very inaccurate) to 5 (Very accurate).',
+    step2_h: 'Reverse Scoring (R items)', step2_p: 'Some questions are scored in reverse. For “I don’t talk a lot (R)”, an answer of 5 counts as 1. This offsets the habit of agreeing with everything.',
+    step3_h: 'Summing &amp; Converting', step3_p: 'Sum the 4 questions per dimension (4–20 points), then convert to a percentage.<br>Formula: <strong>(sum − 4) ÷ 16 × 100 = %</strong><br>e.g. Conscientiousness sum 16 → 75%<br>The percentage shows where you fall on the scale. It is not a ranking against other people.',
     step4_h: 'Persona Matching', step4_p: 'Based on the % scores of 5 dimensions, the most similar persona type is found and AI tools are recommended.',
     sample_q_label: 'Sample Questions',
-    sample_O_label: 'Openness (O)', sample_O_q1: 'I enjoy coming up with new ideas.', sample_O_q2: 'I prefer familiar ways over trying new ones. <span class="sq-r-badge">Reversed</span>',
-    sample_C_label: 'Conscientiousness (C)', sample_C_q1: 'I am always well-prepared.', sample_C_q2: 'I often put off things I need to do. <span class="sq-r-badge">Reversed</span>',
-    sample_E_label: 'Extraversion (E)', sample_E_q1: 'I lead the atmosphere at parties or gatherings.', sample_E_q2: 'I feel more comfortable alone than with many people. <span class="sq-r-badge">Reversed</span>',
-    sample_A_label: 'Agreeableness (A)', sample_A_q1: 'I genuinely empathize with others\' feelings.', sample_A_q2: 'I don\'t hesitate to say things that may upset others. <span class="sq-r-badge">Reversed</span>',
-    sample_N_label: 'Emotional Stability (N)', sample_N_q1: 'I maintain my composure well even under stress.', sample_N_q2: 'I sometimes feel anxious or nervous for no reason. <span class="sq-r-badge">Reversed</span>',
+    sample_O_label: 'Openness (O)', sample_O_q1: 'I have a vivid imagination.', sample_O_q2: 'I am not interested in abstract ideas. <span class="sq-r-badge">Reversed</span>',
+    sample_C_label: 'Conscientiousness (C)', sample_C_q1: 'I like order.', sample_C_q2: 'I make a mess of things. <span class="sq-r-badge">Reversed</span>',
+    sample_E_label: 'Extraversion (E)', sample_E_q1: 'I am the life of the party.', sample_E_q2: 'I keep in the background. <span class="sq-r-badge">Reversed</span>',
+    sample_A_label: 'Agreeableness (A)', sample_A_q1: 'I sympathize with others’ feelings.', sample_A_q2: 'I am not really interested in others. <span class="sq-r-badge">Reversed</span>',
+    sample_N_label: 'Emotional Stability (N)', sample_N_q1: 'I am relaxed most of the time.', sample_N_q2: 'I get upset easily. <span class="sq-r-badge">Reversed</span>',
     r_badge: 'Reversed',
     history_h: 'History of Big5 OCEAN', history_intro: 'Big5 is not the theory of a single researcher, but the result of decades of scientific convergence.',
     htl1_body: '<strong>Lexical Hypothesis</strong> — Psychologists Allport &amp; Odbert analyzed 18,000 English words and proposed that personality-describing words converge.',
@@ -3642,7 +3675,7 @@ const STRINGS = {
     air_E: '<strong>High Extraversion people</strong> amplify their strengths with communication &amp; presentation AI (Gamma, Otter.ai). Introverts shine with deep analysis &amp; writing AI (Claude, Perplexity).',
     air_A: '<strong>High Agreeableness people</strong> pair well with collaborative &amp; empathetic AI. Low-agreeableness strategists excel with data-driven analysis AI.',
     air_N: '<strong>Emotional Stability</strong> also affects AI usage style. Stable types benefit from complex multi-tool setups, while sensitive types do better with simple, immediate-feedback AI.',
-    about_cta_h: 'Discover Your OCEAN Profile Now', about_cta_p: 'In 25 questions, about 3 minutes, get your personalized AI tool prescription.', about_cta_btn: 'Start Test',
+    about_cta_h: 'Discover Your OCEAN Profile Now', about_cta_p: 'In 20 questions, about 3 minutes, get your personalized AI tool prescription.', about_cta_btn: 'Start Test',
     ipip_pts: '5-pt', personas_back: '← Home', personas_label: '32 OCEAN Types', personas_h2: 'Which type am I?',
     personas_sub: '2⁵ = 32 unique personality types from OCEAN\'s 5 dimensions. Find out which one you are.',
     personas_featured_h: 'All 32 OCEAN Types',
@@ -3650,7 +3683,7 @@ const STRINGS = {
     code_guide_p: 'The 5-digit code shown on the results screen (e.g. <strong style="color:var(--wave-1)">11010</strong>) shows <strong>1</strong> if each dimension is 50% or above, and <strong>0</strong> if below.',
     code_O_hi: 'Openness<br>High', code_C_hi: 'Conscientiousness<br>High', code_E_lo: 'Extraversion<br>Low', code_A_hi: 'Agreeableness<br>High', code_N_lo: 'Stability<br>Low',
     code_summary: 'Code <strong style="color:var(--wave-1)">11010</strong> = Open · Conscientious · Introverted · High Agreeableness · Emotionally variable<br><span style="color:var(--purple);margin-top:6px;display:block;font-weight:600">"The Quiet Perfectionist Artist"</span>',
-    personas_cta_h: 'Want to find your exact type?', personas_cta_p: 'In 25 questions, about 3 minutes, find your type among 32 and the AI tools that fit you.', personas_cta_btn: 'Start Test',
+    personas_cta_h: 'Want to find your exact type?', personas_cta_p: 'In 20 questions, about 3 minutes, find your type among 32 and the AI tools that fit you.', personas_cta_btn: 'Start Test',
     tools_back: '← Home', tools_label: 'AI Tools Catalog', tools_h2: 'Find Your Perfect AI,<br>Before You Take the Test',
     tools_sub: 'See which AI suits each trait and what to use it for. Copy a prompt and try it now.',
     tools_db_total: 'AI Tools in DB', tools_db_cats: 'Job Groups', tools_db_each: '4 Tasks per Job',
@@ -3658,15 +3691,16 @@ const STRINGS = {
     tools_cta_h: 'Find the AI that fits you', tools_cta_p: 'After the test you get AI tools for your scores and job, with prompts ready to use.', tools_cta_btn: 'Start Test',
     faq_title: 'Frequently asked questions',
     faq_q1: 'Is the test free, and how long does it take?',
-    faq_a1: 'Yes, it is free with no sign-up or payment required. It has 25 questions and typically takes about 3 minutes; your results appear as soon as you finish the questions.',
+    faq_a1: 'Yes, it is free with no sign-up or payment required. It has 20 questions and typically takes about 3 minutes; your results appear as soon as you finish the questions.',
     faq_q2: 'What research and framework is this test based on?',
-    faq_a2: 'It is based on the Big Five (OCEAN) five-factor model widely used in personality psychology. The 25-item screener references the public-domain IPIP (International Personality Item Pool) framework and foundational Big Five research (Goldberg, 1992; Costa & McCrae, NEO-PI-R).',
+    faq_a2: 'It is based on the Big Five (OCEAN) five-factor model widely used in personality psychology. The 20 questions are the Mini-IPIP (Donnellan, Oswald, Baird & Lucas, 2006), a short public-domain questionnaire that its authors developed and tested across five studies. The 32 type names and the AI suggestions are our own and were not part of that research.',
     faq_q3: 'How is the Big Five (OCEAN) different from MBTI?',
     faq_a3: 'Instead of sorting people into 16 binary types, the Big Five measures Openness, Conscientiousness, Extraversion, Agreeableness, and Emotional Stability on continuous scales (0–100%). OCEAN AI Navigator pairs those five percentages with a 32-type summary code and job-group AI tool suggestions.',
     faq_q4: 'Is this a medical diagnosis, and are my answers stored?',
     faq_a4: 'No. This test is for self-reflection and AI workflow guidance, not a medical or psychological diagnosis. Quiz responses are scored in your browser, and email delivery is strictly optional.',
   },
   es: {
+    oc_how_t: '¿Cómo funciona?', oc_how_1h: 'Valora 25 frases cortas', oc_how_1p: 'No hay respuestas correctas. Solo di cuánto te describe cada una.', oc_how_2h: 'Recibe cinco puntuaciones', oc_how_2p: 'Cada una sale de cinco preguntas.', oc_how_3h: 'Mira tu tipo y cómo usar la IA a tu manera', oc_how_3p: 'También recibes textos listos para copiar.', oc_how_src: 'Preguntas propias, basadas en el modelo Big Five (OCEAN) y en el banco público IPIP. Los 32 tipos y los consejos de IA también son nuestros. No es un diagnóstico.',
     oc_start: 'Empezar test', oc_hi: 'Si es alta', oc_lo: 'Si es baja', oc_on: 'Alta', oc_off: 'Baja', oc_d0: 'Apertura', oc_q0: '¿Cuánto te atrae lo nuevo?', oc_h0: 'Te lanzas primero a las ideas nuevas', oc_l0: 'Prefieres lo que ya funciona', oc_d1: 'Responsabilidad', oc_q1: '¿Qué tanto sigues un plan?', oc_h1: 'Planificas y terminas con cuidado', oc_l1: 'Te adaptas sobre la marcha', oc_d2: 'Extraversión', oc_q2: '¿De dónde sacas tu energía?', oc_h2: 'Estar con gente te recarga', oc_l2: 'Concentrarte a solas te recarga', oc_d3: 'Amabilidad', oc_q3: '¿Cómo te llevas con la gente?', oc_h3: 'Sueles empatizar y cooperar', oc_l3: 'Miras primero los resultados', oc_d4: 'Estabilidad emocional', oc_q4: '¿Cómo manejas la presión?', oc_h4: 'Mantienes la calma bajo presión', oc_l4: 'Notas cada cambio de ánimo', oc_pick_sub: 'Cambia un rasgo a la vez. Cada combinación tiene su propia forma y su propio nombre.', oc_more: 'Ver este tipo en detalle', oc_mix: 'Mezclar', oc_sam_t: 'Esto es lo que ves al terminar', oc_sam_p: 'Tus cinco rasgos en puntuaciones y, después, herramientas de IA para tu área de trabajo.', oc_end_t: '¿Qué forma tiene tu personalidad?', oc_all_t: '32 tipos OCEAN, 32 formas',
     nav_about: '¿Qué es OCEAN?', nav_personas: 'Tipos de persona', nav_tools: 'Herramientas de IA', nav_blog: 'Blog',
     hero_badge: 'OCEAN AI Navigator · Test gratis de personalidad y carrera Big Five',
@@ -3721,6 +3755,7 @@ const STRINGS = {
     dim_N_hi: 'Alta = estable (70%+)', dim_N_hi_traits: 'Calma bajo estrés<br>Poca preocupación por lo menor<br>Pocos cambios de humor<br>Cabeza fría en una crisis<br>Alta resiliencia',
     dim_N_lo: 'Baja = sensible (30%-)', dim_N_lo_traits: 'Cambios de humor<br>Propenso a la preocupación y la ansiedad<br>Sensible a la crítica<br>Pero reflexivo y<br>muy empático',
     dim_N_analogy: '<strong>Analogía:</strong> Alguien que se duerme enseguida la noche antes de una presentación vs. alguien que ensaya 1.000 escenarios en la cabeza hasta las 4 a. m.',
+    q_total_n: '25', q_dim_n: '5',
     ipip_h: 'Estructura del test IPIP (25 preguntas)', ipip_total: 'Preguntas en total', ipip_perdim: 'Por dimensión', ipip_likert: 'Escala Likert', ipip_pct: 'Resultados en porcentaje',
     step1_h: 'Respuesta', step1_p: 'Responde cada pregunta del 1 (Totalmente en desacuerdo) al 5 (Totalmente de acuerdo).',
     step2_h: 'Puntaje inverso (ítems R)', step2_p: 'Algunas preguntas se puntúan al revés. Por ejemplo: "Tiendo a ser una persona callada (R)" — un 5 se calcula como 1. Así se evita manipular las respuestas a propósito.',
@@ -3873,6 +3908,12 @@ async function restoreLangSwitchState() {
     if (Array.isArray(s.answers)) answers = s.answers;
     if (typeof s.currentQ === 'number') currentQ = s.currentQ;
     if (Array.isArray(s.shuffledQuestions)) shuffledQuestions = s.shuffledQuestions;
+    // 문항 세트가 다른 언어로 바꾸면 답을 옮길 수 없으므로 새 세트로 처음부터 시작한다.
+    if (s.screen === 'quiz' && !quizOrderMatchesLang()) {
+      shuffledQuestions = newQuizOrder();
+      answers = new Array(shuffledQuestions.length).fill(null);
+      currentQ = 0;
+    }
     if (s.scores) window._lastScores = s.scores;
     if (s.friendRef) {
       if (s.screen === 'results') window._lastFriendRef = s.friendRef;
@@ -4862,7 +4903,7 @@ function quizIsComplete() {
 }
 
 function backFromJobs() {
-  if (quizIsComplete()) {
+  if (quizIsComplete() && quizOrderMatchesLang()) {
     showScreen('quiz');
     if (typeof renderQuestion === 'function') renderQuestion();
     return;
@@ -4963,7 +5004,7 @@ function startQuiz(opts) {
   if (typeof updateFriendBanners === 'function') updateFriendBanners();
   clearResultHash();
   currentQ = 0;
-  shuffledQuestions = [...QUESTIONS].sort(() => Math.random() - 0.5);
+  shuffledQuestions = newQuizOrder();
   answers = new Array(shuffledQuestions.length).fill(null);
   showScreen('quiz');
   renderQuestion();
@@ -5038,7 +5079,7 @@ function renderQuestion() {
     }).join('');
     html += `
     <div class="qp-q" id="qp-q-${qi}" data-q="${qi}">
-      <div class="qp-text" id="qp-text-${qi}">${L(q.text, window.EN && EN.questions[q.i], window.ES && ES.questions[q.i])}</div>
+      <div class="qp-text" id="qp-text-${qi}">${quizItemText(q)}</div>
       <div class="qp-scale" role="radiogroup" aria-labelledby="qp-text-${qi}">${circles}</div>
       <div class="qp-ends" aria-hidden="true"><span class="qp-end-neg">${endLeft}</span><span class="qp-end-pos">${endRight}</span></div>
     </div>`;
@@ -6662,7 +6703,7 @@ function ensureKakaoSdk() {
 function _compareInviteBody() {
   return L(
     '나랑 OCEAN 성향 비교해볼래?\n무료 · 약 3분, 25문항이면 두 사람 결과가 나란히 나와.',
-    'Want to compare OCEAN types with me?\nFree · about 3 min. 25 questions, then a side-by-side look at both profiles.',
+    'Want to compare OCEAN types with me?\nFree · about 3 min. 20 questions, then a side-by-side look at both profiles.',
     '¿Comparamos nuestros tipos OCEAN?\nGratis · unos 3 min. 25 preguntas y verás ambos perfiles lado a lado.'
   );
 }
@@ -6796,7 +6837,7 @@ function buildKakaoFeedPayload(code, feedUrl) {
       title: L('나랑 OCEAN 성향 비교해볼래?', 'Want to compare OCEAN types with me?', '¿Comparamos nuestros tipos OCEAN?'),
       description: L(
         '무료 · 약 3분. 25문항이 끝나면 두 사람 결과를 나란히 볼 수 있어요.',
-        'Free · about 3 min. 25 questions, then a side-by-side look at both profiles.',
+        'Free · about 3 min. 20 questions, then a side-by-side look at both profiles.',
         'Gratis · unos 3 min. 25 preguntas y verás ambos perfiles lado a lado.'
       ),
       imageUrl: imageUrl,
@@ -6850,7 +6891,7 @@ function shareTiktok() {
 // ═══════════════════════════════════════════════════════
 //  START-RATE: landing inline first question + sample result card
 // ═══════════════════════════════════════════════════════
-// Inline first question: shows QUESTIONS[0] on the landing hero. Tapping an
+// Inline first question: shows quizItems()[0] on the landing hero. Tapping an
 // answer calls startQuiz() (test_start fires once, entry as usual: direct /
 // referral_compare), moves that question to the top of page 1 and records the
 // answer, so the visitor lands on page 1 with question 1 already answered.
@@ -6858,12 +6899,13 @@ const HERO_INLINE_Q = 0;
 function renderHeroInlineQuestion() {
   const root = document.getElementById('heroInlineQ');
   if (!root) return;
-  const q = QUESTIONS[HERO_INLINE_Q];
+  const items = quizItems();
+  const q = items[HERO_INLINE_Q];
   if (!q) { root.hidden = true; return; }
   const likertLabel = (opt, i) => L(opt.label, window.EN && EN.likert && EN.likert[i], window.ES && ES.likert && ES.likert[i]);
   const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-  set('heroInlineKicker', L('바로 시작해 보세요 · 질문 1 / 25', 'Jump right in · Question 1 of 25', 'Empieza ya · Pregunta 1 de 25'));
-  set('heroInlineText', L(q.text, window.EN && EN.questions && EN.questions[HERO_INLINE_Q], window.ES && ES.questions && ES.questions[HERO_INLINE_Q]));
+  set('heroInlineKicker', L('바로 시작해 보세요 · 질문 1 / ' + items.length, 'Jump right in · Question 1 of ' + items.length, 'Empieza ya · Pregunta 1 de ' + items.length));
+  set('heroInlineText', quizItemText(q));
   set('heroInlineEndL', likertLabel(LIKERT[0], 0));
   set('heroInlineEndR', likertLabel(LIKERT[LIKERT.length - 1], LIKERT.length - 1));
   const mid = (LIKERT.length - 1) / 2;
