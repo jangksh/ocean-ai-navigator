@@ -5927,8 +5927,8 @@ function jobSectionHTML(scores) {
     '<p class="rj-sub">' + L('직업을 누르면 그 일에 맞는 AI와 쓰는 법이 바로 나옵니다.', 'Tap your field to see which AI to use for it, and how.', 'Toca tu área y verás qué IA usar y cómo.') + '</p>' +
     '<div id="topJobsBlock" data-top1="' + (ranked[0] ? ranked[0].key : '') + '"><h3>' + L('내 점수와 가까운 분야', 'Close to your scores', 'Cercanas a tus puntajes') + '</h3>' +
     '<div class="rj-grid is-top">' + ranked.map(r => btn(JOBS.find(j => j.id === r.id), topJobsReason(r))).join('') + '</div></div>' +
-    '<h3>' + L('다른 분야', 'All other fields', 'Las demás áreas') + '</h3>' +
-    '<div class="rj-grid">' + JOBS.filter(j => top.indexOf(j.id) < 0).map(j => btn(j)).join('') + '</div>' +
+    '<details class="rj-more"' + (selectedJob ? '' : ' open') + '><summary>' + L('다른 분야', 'All other fields', 'Las demás áreas') + (selectedJob && top.indexOf(selectedJob) < 0 ? ' · ' + jobLabel(JOBS.find(j => j.id === selectedJob)) : '') + '</summary>' +
+    '<div class="rj-grid">' + JOBS.filter(j => top.indexOf(j.id) < 0).map(j => btn(j)).join('') + '</div></details>' +
     jobAIHTML(scores) + '</div></section>';
 }
 // 점수가 50에서 멀리 떨어진 성향부터: ['O+', 'E-', …]
@@ -5958,10 +5958,10 @@ function jobAIHTML(scores) {
     const why = f > 0 ? L(`${dimName(d)} 점수가 ${hi ? '높은' : '낮은'} 편(${scores[d]}%)이라 ${n ? '잘 맞아요' : '먼저 권해요'}.`,
       `${n ? 'Fits you' : 'Picked first'} because your ${dimName(d)} is on the ${hi ? 'higher' : 'lower'} side (${scores[d]}%).`,
       `${n ? 'Va contigo' : 'Va primero'}: tu ${dimName(d)} está en el lado ${hi ? 'alto' : 'bajo'} (${scores[d]}%).`) : '';
-    return `<article class="jai-card${n ? '' : ' is-first'}">
-      <div class="jai-l"><h4>${esc(task)}</h4><a class="jai-tool" href="${data.tools[x.tool]}" target="_blank" rel="noopener noreferrer" onclick="track('ai_tool_open',{tool:'${x.tool}',placement:'job_ai'})">${x.tool} ↗</a>${why ? `<p class="jai-why">${esc(why)}</p>` : ''}</div>
+    return `<details class="jai-card${n ? '' : ' is-first'}"${n ? '' : ' open'}><summary><h4>${esc(task)}</h4><span>${esc(x.tool)}</span></summary><div class="jai-in">
+      <div class="jai-l"><a class="jai-tool" href="${data.tools[x.tool]}" target="_blank" rel="noopener noreferrer" onclick="track('ai_tool_open',{tool:'${x.tool}',placement:'job_ai'})">${L(`${x.tool} 열기`, `Open ${x.tool}`, `Abrir ${x.tool}`)} ↗</a>${why ? `<p class="jai-why">${esc(why)}</p>` : ''}</div>
       <div class="jai-r"><p>${esc(how)}</p><div class="jai-prompt"><pre>${esc(window._jaiPrompts[n])}</pre><button type="button" onclick="jaiCopy(this,${n})">${L('문장 복사', 'Copy prompt', 'Copiar texto')}</button></div></div>
-    </article>`;
+    </div></details>`;
   };
   const a = tasks[0].x, b = tasks[1].x;
   const plan = [
@@ -5972,7 +5972,7 @@ function jobAIHTML(scores) {
   ];
   return `<div class="jai" id="jobAI" tabindex="-1">
     <h2>${L(`${esc(name)}에 맞는 AI`, `Your AI for ${esc(name)}`, `Tu IA para ${esc(name)}`)}</h2>
-    <p class="rj-sub">${L('내 성향에 맞는 순서로 정렬했어요. 문장을 복사해 붙여 넣고 [ ] 칸만 채우면 됩니다.', 'Sorted to fit your personality. Copy a prompt, paste it in, and fill in the [ ].', 'Ordenado según tu personalidad. Copia el texto, pégalo y llena los [ ].')}</p>
+    <p class="rj-sub">${L('내 성향에 맞는 순서예요. 할 일을 눌러 문장을 복사하고 [ ] 칸만 채우세요.', 'Sorted to fit your personality. Tap a task, copy the prompt, and fill in the [ ].', 'Ordenado según tu personalidad. Toca una tarea, copia el texto y llena los [ ].')}</p>
     ${tasks.map(card).join('')}
     <div class="jai-two">
       <div class="jai-box"><h4>${L('내 성향에 맞게 쓰는 법', 'How to use AI your way', 'Cómo usar la IA a tu manera')}</h4><ul>${strong.slice(0, 3).map(k => `<li><b>${dimName(k[0])} ${scores[k[0]]}%</b>${esc(data.style[k].use[lang])}</li>`).join('')}</ul></div>
@@ -5981,6 +5981,24 @@ function jobAIHTML(scores) {
     <p class="jai-warn">${esc(job.warn[lang])}</p>
     <p class="jai-note">${L('추천 순서는 OCEAN 점수를 바탕으로 저희가 정한 기준이며, 효과를 측정한 결과는 아닙니다. 도구의 가격과 기능은 바뀔 수 있으니 공식 사이트에서 확인하세요.', 'The order follows our own editorial rules based on your OCEAN scores, not measured results. Prices and features change, so check each official site.', 'El orden sigue nuestros criterios editoriales según tus puntajes OCEAN, no resultados medidos. Precios y funciones cambian: revisa cada sitio oficial.')}</p>
   </div>`;
+}
+// 결과 첫 화면: 나에게 맞는 AI 3개. 직업을 고르면 그 직업의 할 일 3개로 바뀐다.
+function heroAIHTML(scores) {
+  if (!window.JOB_AI || !JOB_AI.pick) return '';
+  const lang = isLoc() ? window.LANG : 'ko', esc = apgEsc, arr = '<i aria-hidden="true">';
+  const row = (tool, task, why, attrs, tag, mark) => `<li><${tag} ${attrs}><b>${esc(tool)}</b><span>${esc(task)}</span>${why ? `<small>${esc(why)}</small>` : ''}${arr}${mark}</i></${tag}></li>`;
+  const job = selectedJob && JOB_AI.jobs[selectedJob];
+  const rows = job
+    ? jobAITasks(scores).slice(0, 3).map(({ x }, n) => row(x.tool, x[lang][0], '', `type="button" onclick="openJaiCard(${n})"`, 'button', '↓'))
+    : JOB_AI.pick(strongTraits(scores)).map(({ x }) => row(x.tool, x[lang][0], x[lang][1], `href="${JOB_AI.tools[x.tool]}" target="_blank" rel="noopener noreferrer" onclick="track('ai_tool_open',{tool:'${x.tool}',placement:'hero'})"`, 'a', '↗'));
+  const name = job ? esc(jobLabel(JOBS.find(j => j.id === selectedJob))) : '';
+  return `<div class="rs-ai"><h2>${job ? L(`${name}에 맞는 AI 3개`, `3 AI tools for ${name}`, `3 IA para ${name}`) : L('나에게 맞는 AI 3개', '3 AI tools that fit you', '3 IA que van contigo')}</h2><ol>${rows.join('')}</ol><p>${L('점수에 맞춰 저희가 고른 추천이에요. 효과를 측정한 순위는 아닙니다.', 'Our own picks based on your scores, not a measured ranking.', 'Selección nuestra según tus puntajes, no un ranking medido.')}</p></div>`;
+}
+function openJaiCard(n) {
+  const el = document.querySelectorAll('#jobAI .jai-card')[n];
+  if (!el) return scrollToJobs();
+  el.open = true;
+  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 function jaiCopy(btn, n) {
   const label = L('문장 복사', 'Copy prompt', 'Copiar texto');
@@ -6245,7 +6263,7 @@ function renderResults(scores, opts) {
   }
 
   // 짧은 리포트는 접지 않는다
-  const insightParts = insightText.length < 420 ? { lead: insightText, rest: '' } : splitLeadSentences(insightText, 3);
+  const insightParts = insightText.length < 260 ? { lead: insightText, rest: '' } : splitLeadSentences(insightText, 3);
 
   const rc = document.getElementById('resultsContent');
   rc.classList.add('ra');
@@ -6259,9 +6277,9 @@ function renderResults(scores, opts) {
           <div class="rb-kicker">${L('당신의 성격 유형은', 'Your personality type is', 'Tu tipo de personalidad es')}</div>
           <h1 class="rb-name">${master.name}</h1>
           ${master.summary ? `<p class="rb-quote">${master.summary}</p>` : ''}
-          <div class="rb-code" aria-label="${L('성향 코드', 'Personality code', 'Código de personalidad')} ${code}">${dimKeys.map((k, i) => `<span class="rb-code-d${code[i] === '1' ? ' is-hi' : ''}">${barLabel(OCEAN_DIM_META[i], i)}</span>`).join('')}</div>
-          <p class="rb-job">${personaTitle ? `“${personaTitle}”<br>` : ''}${L('첫 AI로 추천해요: ', 'A good first AI for you: ', 'Una buena primera IA para ti: ')}<b>${mainAI.name}</b></p>
-          <button type="button" class="rs-go" onclick="scrollToJobs()">${L('내 직업에 맞는 AI 보기', 'See the AI for my job', 'Ver la IA para mi trabajo')} ↓</button>
+          ${personaTitle ? `<p class="rb-job">“${personaTitle}”</p>` : ''}
+          ${heroAIHTML(scores)}
+          <button type="button" class="rs-go" onclick="scrollToJobs()">${selectedJob ? L('쓰는 법과 4주 계획 보기', 'See how to use them', 'Ver cómo usarlas') : L('내 직업을 골라 더 정확하게 보기', 'Pick my job for a closer match', 'Elegir mi trabajo y afinar')} ↓</button>
         </div>
       </div>
     </div>
@@ -6315,7 +6333,7 @@ function renderResults(scores, opts) {
     ${selectedJob ? v2StrengthsSection + foldsHTML : ''}
 
     <!-- AI한테 이렇게 물어보세요 (KO) -->
-    ${aiPromptGuideHTML(scores)}
+    ${selectedJob && aiPromptGuideHTML(scores) ? `<details class="ra-fold"><summary>성향 점수로 고민 상담하는 질문</summary><div>${aiPromptGuideHTML(scores)}</div></details>` : aiPromptGuideHTML(scores)}
 
     <!-- 마무리 -->
     <div class="ra-end retake-section" style="display:block;padding:0">

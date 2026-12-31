@@ -294,3 +294,32 @@ body button,body input,body select,body textarea{font-family:inherit}
 @media(prefers-reduced-motion:reduce){.sc-t i,.rj-btn{transition:none}}
 #resultsContent.ra .sub-card :is(.sub-sub,summary){color:#0B2A5B}
 @media(max-width:400px){.rj-btn:not(.is-top){padding:10px 14px;font-size:15px}}
+
+/* 결과 첫 화면: 나에게 맞는 AI 3개 */
+.rs-ai{margin:26px 0 0;color:#0B2A5B}
+.rs-ai h2{margin:0 0 12px;color:var(--ri);font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.25}
+.rs-ai ol{list-style:none;margin:0;padding:6px 28px;border-radius:32px;background:#fff}
+.rs-ai li+li{border-top:1px solid #D3E0DC}
+.rs-ai li>*{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;padding:16px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.rs-ai b{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.2}.rs-ai span{grid-column:1;font-size:17px;font-weight:700;line-height:1.4}.rs-ai small{grid-column:1;font-size:15px;line-height:1.5;color:#44597A}
+.rs-ai i{grid-column:2;grid-row:1/4;align-self:center;font-style:normal;font-size:20px}
+.rs-ai li>*:hover b{color:#1F4FE0}.rs-ai li>*:focus-visible{outline:3px solid #1F4FE0;outline-offset:2px;border-radius:12px}
+/* 접는 카드 */
+#resultsContent.ra details.jai-card{display:block;padding:0;border-radius:36px;background:#EDF6F3;scroll-margin-top:16px}#resultsContent.ra details.jai-card.is-first{background:#F6C9B8}
+.jai-card>summary,.rj-more>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px}
+.jai-card>summary{padding:26px 40px}.jai-card>summary h4{margin:0}.jai-card>summary span{grid-column:1;font-size:17px;font-weight:600}
+.jai-card>summary::-webkit-details-marker,.rj-more>summary::-webkit-details-marker{display:none}
+.jai-card>summary::after,.rj-more>summary::after{content:"+";grid-column:2;grid-row:1/3;font-size:30px;line-height:1;font-weight:500}
+.jai-card[open]>summary::after,.rj-more[open]>summary::after{content:"\2212"}
+.jai-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 40px;padding:0 40px 36px}
+#resultsContent.ra details.rj-more{background:none;border-radius:0;margin-top:28px}.rj-more>summary{padding:10px 0;font-size:17px;font-weight:700;color:#BFE7F0}.rj-more .rj-grid{margin-top:8px}
+.jai-card>summary:focus-visible,.rj-more>summary:focus-visible{outline:3px solid #1F4FE0;outline-offset:-3px;border-radius:28px}.rj-more>summary:focus-visible{outline-color:#F6C9B8}
+#resultsContent.ra .ra-fold .apg-section{padding:0;margin:0}
+@media(max-width:820px){
+  .rs-shape{height:min(25svh,56vw)!important}.rs-in{gap:4px!important;padding-top:4px}
+  .rs-text .rb-kicker{font-size:16px;margin-bottom:6px}.rs-text .rb-name{font-size:clamp(34px,9.6vw,54px);margin-bottom:10px}.rs-text .rb-quote{font-size:17px;margin-bottom:0}.rs-text .rb-job{margin-top:8px}
+  .rs-ai{margin-top:20px}.rs-ai h2{font-size:20px}.rs-ai ol{padding:4px 20px;border-radius:28px}.rs-ai li>*{padding:13px 0}.rs-ai b{font-size:20px}.rs-ai span{font-size:16px}
+  .jai-card>summary{padding:20px 22px}.jai h4{font-size:21px}.jai-in{grid-template-columns:minmax(0,1fr);padding:0 22px 26px}
+}
+.rs-ai>p{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ri)}
+#resultsContent.ra details.rj-more{padding:0}#resultsContent.ra .rj-more>summary{padding:10px 0}

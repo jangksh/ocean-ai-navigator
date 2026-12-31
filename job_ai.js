@@ -299,5 +299,26 @@
     'N-': { use: w('걱정이 많아지면 AI에게 계속 되묻기 쉬워요. 같은 질문은 두 번까지만 하고, 중요한 것은 사람에게 물으세요.', 'When you worry, it is easy to keep asking AI. Ask the same thing twice at most, then ask a person.', 'Cuando te preocupas es fácil preguntar sin parar. Haz la misma pregunta dos veces como máximo y luego consulta a una persona.'),
       ask: w('문제없는 부분을 먼저 말하고, 고칠 것은 급한 순서로 알려 줘.', 'Start with what is fine, then list fixes by urgency.', 'Empieza por lo que está bien y luego ordena los arreglos por urgencia.') }
   };
-  window.JOB_AI = { tools: TOOLS, jobs: J, style: STYLE };
+  // 직업을 고르기 전에 보여 주는 AI. 성향(높음 +, 낮음 -)마다 하나씩, 점수가 뚜렷한 성향부터 3개를 고른다. 유형 페이지도 같이 쓴다.
+  // 각 언어 = [할 일, 한 줄 이유]
+  function g(tool, ko, en, es) { return { tool: tool, ko: ko, en: en, es: es }; }
+  var GENERAL = {
+    'O+': g('Perplexity', ['새로운 분야 알아보기', '답에 출처 링크가 붙어서 궁금한 것을 이어서 파고들기 좋아요.'], ['Explore a new subject', 'Answers come with source links, so you can keep following your curiosity.'], ['Explorar un tema nuevo', 'Responde con enlaces a sus fuentes, así puedes seguir tu curiosidad.']),
+    'O-': g('Microsoft 365 Copilot', ['쓰던 엑셀과 워드에서 바로 쓰기', '새 앱을 배우지 않고 익숙한 문서 안에서 쓸 수 있어요.'], ['Add AI to Excel and Word', 'It works inside files you already know, with no new app to learn.'], ['Sumar IA a Excel y Word', 'Funciona en los archivos que ya conoces, sin aprender otra app.']),
+    'C+': g('Notion AI', ['할 일과 기록 정리하기', '메모와 일정을 한곳에 모아 두고 찾거나 요약할 수 있어요.'], ['Organize tasks and notes', 'Keep notes and plans in one place, then search or summarize them.'], ['Ordenar tareas y notas', 'Reúne notas y planes en un solo lugar, y luego búscalos o resúmelos.']),
+    'C-': g('ChatGPT', ['큰일을 작은 단계로 나누기', '“지금 할 것 하나만” 물으면 시작이 쉬워져요.'], ['Break a big job into steps', 'Ask for “just the next step” and starting gets easier.'], ['Dividir algo grande en pasos', 'Pide “solo el siguiente paso” y empezar será más fácil.']),
+    'E+': g('Gemini', ['말하면서 생각 정리하기', '음성으로 주고받으며 아이디어를 다듬을 수 있어요.'], ['Think out loud', 'Talk an idea through by voice and shape it as you go.'], ['Pensar en voz alta', 'Conversa por voz y ve dando forma a la idea.']),
+    'E-': g('Claude', ['긴 글을 차분히 다듬기', '문서를 올리고 글로 주고받으며 혼자서도 초안을 고칠 수 있어요.'], ['Work through long writing', 'Upload a document and improve the draft in writing, at your own pace.'], ['Trabajar textos largos', 'Sube un documento y mejora el borrador por escrito, a tu ritmo.']),
+    'A+': g('Canva', ['함께 볼 자료 만들기', '링크로 공유해서 여럿이 같이 고칠 수 있어요.'], ['Make something to share', 'Send a link and edit it together.'], ['Crear algo para compartir', 'Envía un enlace y edítenlo juntos.']),
+    'A-': g('ChatGPT', ['보내기 전에 말투 점검하기', '받는 사람에게 어떻게 읽힐지 미리 물어볼 수 있어요.'], ['Check your tone before sending', 'Ask how your message will land with the reader.'], ['Revisar el tono antes de enviar', 'Pregunta cómo lo tomará quien lo lea.']),
+    'N+': g('Perplexity', ['결정 전에 반대 근거 찾기', '놓친 위험을 출처와 함께 확인할 수 있어요.'], ['Find the case against your plan', 'See risks you may have missed, with sources.'], ['Buscar argumentos en contra', 'Descubre riesgos que quizá no viste, con fuentes.']),
+    'N-': g('Gemini Notebook', ['내 자료 안에서만 답 받기', '답마다 원문 위치를 눌러 확인할 수 있어 마음이 놓여요.'], ['Get answers from your own files', 'Click through to the source passage and check each answer.'], ['Obtener respuestas de tus archivos', 'Abre el pasaje de origen y comprueba cada respuesta.'])
+  };
+  // keys: 뚜렷한 성향부터 ['C+','E-',…] → 도구가 겹치지 않게 3개
+  function pick(keys) {
+    var seen = {}, out = [];
+    keys.forEach(function (k) { var x = GENERAL[k]; if (x && out.length < 3 && !seen[x.tool]) { seen[x.tool] = 1; out.push({ k: k, x: x }); } });
+    return out;
+  }
+  window.JOB_AI = { tools: TOOLS, jobs: J, style: STYLE, general: GENERAL, pick: pick };
 })();

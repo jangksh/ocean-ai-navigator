@@ -64,6 +64,9 @@ getPersonasByJobGroup(jobGroup) // 직업군 전체 페르소나 조회
 3. **Loading** → 4단계 애니메이션 (3.2초)
 4. **Results** → 유형 → OCEAN 점수 막대 → 성향 리포트 → 이메일 → 친구 비교 → 직업 선택 → 그 직업의 AI·쓰는 법·4주 계획 (`jobSectionHTML`, `jobAIHTML`, 데이터 `job_ai.js`). 할 일 순서는 성향 점수로 정렬한다(편집 기준)
 
+- 결과 첫 화면에 AI 3개(`heroAIHTML`)를 먼저 보여 준다. 직업이 없으면 `JOB_AI.pick()`(성향별 1개), 있으면 그 직업의 할 일 상위 3개. 직업 카드는 첫 장만 펼치고 나머지는 접는다.
+- 유형 페이지의 '3줄 요약 + AI 3개 + 접기' 구성은 `build_type_pages.js`의 `SHORT_TYPES`에 든 유형에만 적용된다(현재 11010 시안). 블로그는 `.brief`, `details.fold`, `.env` 표를 쓴다(시안: openness-careers-bigfive).
+
 ## 주요 변수/함수 (index.html)
 | 이름 | 설명 |
 |------|------|
